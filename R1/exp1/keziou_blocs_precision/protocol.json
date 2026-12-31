@@ -1,0 +1,62 @@
+{
+  "name": "exp1_keziou_blocked_float32_float64",
+  "date": "2026-12-22",
+  "scope": "Main Exp1 cases only, original identity initialization, standardization, independence reference and optimization settings; no other method is retrained.",
+  "N": 4000,
+  "D": 2,
+  "profiles": [
+    "A",
+    "B",
+    "C"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "dtypes": [
+    "float64",
+    "float32"
+  ],
+  "checkpoints": [
+    30,
+    120
+  ],
+  "expected_trajectories": 120,
+  "expected_endpoints": 240,
+  "block_rows": 256,
+  "blocked_operations": [
+    "_copula_density_t",
+    "_grad_copula_t"
+  ],
+  "unmodified_operations": "Original marginal CDF and derivative, bandwidths, centering/scaling, independence gradient and learning-rate schedule. All 4000 reference observations enter each kernel sum. No CDF reflection, subsampling, whitening or separator normalization is added.",
+  "float32_guard": "Retain the original k_i > 1e-300 branch test in the working dtype. Evaluate the quotient with denominator 1 on the unselected branch instead of constructing 0/0. In float32 the threshold rounds to zero; no new positive density or bandwidth floor is introduced. Validate outputs against the native float32 code before running.",
+  "learning_rate": 1.0,
+  "schedule_power": 0.8,
+  "theta_pair": 0.0,
+  "cpu_threads": 6,
+  "tf32": false,
+  "order": "Profile, seed, alternate float64/float32 order by case index. Both precisions use the same generated float64 observations, cast inside the timed fit.",
+  "timing": "Synchronized CUDA. Method time includes input conversion, internal centering/scaling, identity initialization, updates and checkpoint output transfer. Excludes data generation, trajectory recording, metrics and file I/O. Endpoint 120 excludes the intermediate checkpoint 30 export. Operational wall time and peak allocated/reserved CUDA memory are also recorded. Archived time_outer is a historical comparator with a distinct measurement campaign.",
+  "validation": "Before campaign: original Exp1 code lock, dense-versus-blocked kernels and gradients in both precisions on independent small data, and training parity with the original CUDA loop. For every campaign endpoint, compare float64 B and metrics against the archived original; stop on B error > 1e-8 or SNR error > 1e-5. Float32 versus float64 deviations are outcomes and are never used to select a dtype, checkpoint, or seed.",
+  "statistics": "Report every result and paired difference. Exploratory paired t tests for SNR and Amari across 3 profiles x 2 checkpoints form one Holm family of 12. Pooled inference first averages the three profiles within each seed; 2 metrics x 2 checkpoints form a separate Holm family of 4. Pointwise 95% confidence intervals. No statistical or numerical equivalence claim from a nonsignificant difference.",
+  "failures": "Preserve all results/errors. Stop after any execution error or float64 archive mismatch; no automatic retries. STOP_AFTER_RUN requests an orderly stop after the current trajectory. Completed trajectories are reused on resume.",
+  "outputs": "Separate JSON, NPZ trajectories, CSV summaries, paired contrasts, report and final integrity audit. Original methods, protocol, results, manuscript and supplement are not modified."
+}

@@ -1,0 +1,4 @@
+Control,Difference,95% CI,W/L/T,"p, Holm paired t","p, Holm Wilcoxon"
+Independence reference,14.73,"[10.85, 18.61]",19/1/0,5.56 × 10^-7,2.86 × 10^-5
+Without clipping,0.00,"[0.00, 0.00]^*",0/0/20,1^*,1^*
+Without normalization,-4.01,"[-9.31, 1.29]",10/10/0,0.259,0.905

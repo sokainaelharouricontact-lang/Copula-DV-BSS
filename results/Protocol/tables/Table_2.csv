@@ -1,0 +1,14 @@
+Parameter,Value
+Batch size,1024
+Separator updates,800
+Critic steps per separator update,1
+Learning rate (critic and separator),10^-3
+Optimizer,Adam
+Critic hidden units,128
+Critic architecture,Three hidden ReLU layers and a linear output layer
+Output clipping,"[-8,8]"
+Gradient clipping,Global norm clipped to 5
+Learning-rate scheduler,"MultiStepLR, milestone at separator update 300, γ=0.1"
+Row normalization,Enabled
+Internal target-copula sampler seed,1234
+Preprocessing,"Channel standardization, followed by whitening for Copula-DV BSS"

@@ -1,0 +1,114 @@
+{
+  "name": "Exp2 successor: 80 remaining Keziou harmonization fits",
+  "prepared_date": "2026-12-22",
+  "scope": "20 matched full +20 matched subsampled +20 parametric latent +20 quantile; historical beta64 retained; independent beta sensitivity study reused separately.",
+  "N": 4000,
+  "D": 2,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "latent_seed_offset": 1830000000,
+  "expected_fits": {
+    "matched": 40,
+    "latent": 20,
+    "quantile": 20,
+    "total": 80
+  },
+  "numerics": {
+    "separator_and_output_kernel_dtype": "float32",
+    "block_rows": 256,
+    "blocking": "Reuse exact validated Exp2 blocked.py for copula density and its derivative. All reference observations retained; marginal operations remain dense at N=4000. Distinct from the fully blocked large-N Exp5 preparation.",
+    "latent_reference_dtype": "float64 evaluation, score cast back to separator dtype. Parametric finite differences remain NumPy float64; empirical beta evaluation remains Torch float64. Declare mixed precision for latent fits.",
+    "beta_reason": "Preserve original 1e-8 clipping and logsumexp mixture. 1-1e-8 rounds to 1 in float32. Promote u BEFORE reflection/subtraction, keep exact original clipping, and cast the final reference score, not the reference constants.",
+    "cpu_threads": 1,
+    "interop_threads": 1,
+    "TF32": false,
+    "hardware": "RTX 2060, same Python3.10/CUDA environment"
+  },
+  "matched": {
+    "references": "Original FGM theta0.9, original 20 Table4 datasets",
+    "methods": [
+      "full",
+      "mini"
+    ],
+    "mini_batch": 1024,
+    "mini_sampling": "Fresh uniform subset without replacement per update, torch.Generator CUDA seed42; original full-data centering/scaling and current-batch bandwidths.",
+    "budgets_seconds": [
+      4.1553913003299385,
+      8.310782600659877,
+      16.621565201319754
+    ],
+    "minimum_updates": 120,
+    "time": "Original phase2 scope: setup, transfer, internal standardization, initialization, sampling and synchronized updates. Extra diagnostics/export between updates excluded and separately counted.",
+    "selection": "Last completed iterate at or before each fixed budget. No interpolation, no source scores. Continue until both120 updates and largest budget are reached.",
+    "reuse": "Original DV matched_time.csv, W trajectory and original data; verify status, data hash, protocol, timing environment and selected iteration. No new DV training. Reused measurements come from another session, disclosed.",
+    "max_updates": 100000
+  },
+  "latent": {
+    "methods": [
+      "parametric"
+    ],
+    "data": "Unchanged latent_melange_historique.prepare, seeds1830000000..19, historical Table4 mixing, original identity B0 in whitened input coordinates. Frozen calibration and independent held-out test reused.",
+    "reference": "Same archived parametric family/parameter and empirical beta ranks. No re-estimation, no new family selection, no mini-batch variant added.",
+    "budget": "Per seed, max of the two archived Copula-DV fit times, exactly as historical S6/S7.",
+    "time": "Historical beta_adapter.fit scope: elapsed wall time includes module/reference setup and internal trajectory recording; imports and external calibration/data preparation/scoring excluded. Last iterate with recorded duration<=cap. Same convention retained rather than silently harmonizing to phase2.",
+    "reuse": "DV_beta, DV_parametric and FastICA outcomes and B matrices, plus calibration. Independent test used only after fitting.",
+    "max_updates": 100000,
+    "reused_beta": "Original dense float64 Keziou_beta scores/costs retained in primary latent comparison. Forty beta precision trajectories reported separately; not imported as this campaign timing records."
+  },
+  "quantile": {
+    "methods": [
+      "full"
+    ],
+    "updates": 30,
+    "data": "Unchanged controle_generation_historique.make_pair and observations, identical FGM uniforms, marginal-quantile approximation, A and seeds. Rank arm checked against Table4 archive by generator.",
+    "reuse": "Rank Keziou float32 30-update endpoints from completed precision campaign; both arms of archived CopulaDV and FastICA. Only quantile Keziou rerun.",
+    "evaluation": "Original metric functions on fitting realization reconstructed from W; track original float64 results descriptively, do not select precision by SNR."
+  },
+  "optimization": "Original step1/k^0.8, identity, adaptive historical bandwidths. Keep CDF and survival-reference conventions. No tuning, source-based stopping or checkpoint selection.",
+  "validation": {
+    "offline": "AST, paths, complete reusable inputs, metadata, 1300 prior protected hashes and manuscript hashes. No torch/numpy import, no experiments.",
+    "before_run": "Fresh isolated validation process per block. Original-vs-block kernel and gradient parity in float64/32 on independent N257 (block remainder). Eight native full updates versus instrumented full, mini with batch=N equals full, float64 reproducibility of selected archived states. Latent reference-score parity (including u at 0/1), eight-update dense-vs-blocked float64 and float32-vs64 controls. Quantile seed0 float64 reproduction at30 updates. Any failed gate stops, no automatic tolerance changes.",
+    "primitive_tolerances": {
+      "float64_atol": 1e-11,
+      "float64_rtol": 1e-10,
+      "float32_atol": 5e-06,
+      "float32_rtol": 5e-05
+    },
+    "latent_float32_state_atol": 0.002,
+    "latent_float32_state_rtol": 0.005,
+    "historical_SNR_gate_dB": 1e-05,
+    "scope": "Numerical controls do not prove all float32 trajectories match float64, particularly when a faster version takes more updates. Keep all outcomes.",
+    "amendment": "Beta is not a new-fit arm. Keep the original failed beta gate and STOP, with no changed tolerance. Parametric controls use the original same-family thresholds. Reuse successful matched gate with matching original manifest. Quantile gate remains required."
+  },
+  "statistics": {
+    "matched": "Published primary family6 paired SNR t tests: 3budgets x 2Keziou variants. Secondary Amari tests in a separate family6. Pointwise95% CIs, raw and Holm p-values, wins/losses/ties and individual differences.",
+    "latent": "Same published family5 paired SNR contrasts: DVbeta-DVparametric; DV-Keziou for each reference; DV-FastICA for each reference. Secondary Amari family5. Pointwise95% CIs; counts>=30dB descriptive.",
+    "quantile": "Same family3 SNR paired quantile-minus-rank tests for DV, Keziou and FastICA; pointwise95% CIs; TOST +/-1dB retained unadjusted as archived. Changes in DV gain are descriptive secondary paired contrasts.",
+    "missing": "Keep failures. Descriptive partial output allowed; block inference only after every planned fit of that block succeeds. No invented scores or dropping failed seeds."
+  },
+  "execution": "Serial, fresh child per fit; same independent matrix warmup and two-update N128 method warmup as the original planned worker. One thread, no TF32. New STOP applies here only; original STOP retained.",
+  "costs": "Record selected time, full trajectory time including budget-crossing step, wall time, preparation/scoring separately, per-case memory peaks and calibration provenance. Historical DV timing reuse explicitly disclosed. No claim of identical sessions.",
+  "duration_basis": "40 matched trajectories x16.62s =11.1min;40 latent fits about6min from archived caps;20 quantile fits about45s. Warmup, process startup, data generation, validation and analysis add overhead. Not measured for the new adapter.",
+  "protected": "Original methods/protocols/results/manuscript unchanged. New files and outputs only in this folder; state-of-progress entry may be updated.",
+  "scope_of_choice": "Scope decided after the completed 20-seed beta precision sensitivity study, before observing any result of these 80 fits. No choice based on future comparative SNR."
+}

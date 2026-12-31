@@ -1,0 +1,7 @@
+Reference,Batch,RMSE to fixed critic (12 states),RMSE to KL (9 states)
+Shared ranks,256,0.120062,0.246850
+Shared ranks,1024,0.066225,0.194245
+Shared ranks,4096,0.037490,0.171736
+Independent reference,256,0.099688,0.233435
+Independent reference,1024,0.053988,0.185068
+Independent reference,4096,0.030647,0.168155

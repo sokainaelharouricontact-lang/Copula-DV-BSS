@@ -1,0 +1,11 @@
+Exp.,Main stress factor,Scientific question,Principal comparison
+Exp. 1,Independent-copula reference,Does the proposed formulation behave coherently when the target copula is the independence copula?,"Copula-DV BSS θ=0 vs. DV-ICA, classical ICA, neural ICA, and Keziou 2014"
+Exp. 2,Dependent FGM benchmark,How does separation compare across methods and dependent-source constructions?,Copula-DV BSS vs. ICA baselines and Keziou; generation control; shared-factor parametric/beta references; matched time
+Exp. 3,Component ablation,"How do the reference, numerical safeguards and critic settings affect recovery?","Reference, clipping, normalization and log-determinant ablations; critic width, batch size; DV/NWJ/InfoNCE"
+Exp. 4,Target-copula specification and calibration,How does recovery depend on misspecification and on externally calibrated or output-estimated references?,Matched-Kendall references; assumed FGM parameters; external parameter calibration; parameter/family estimation from outputs
+Exp. 5,Number of samples N,How do the mini-batch DV and direct copula-divergence costs behave as N changes?,Copula-DV BSS vs. Keziou 2014 at fixed updates and matched time
+Exp. 6,Number of sources D,How does dimension affect recovery and cost at fixed pairwise dependence?,"Gumbel, τ=0.5: exact/independence references, full/subsampled Keziou, FastICA and JADE"
+Exp. 7,Dependence strength,How does recovery vary near the FGM boundary and under stronger dependence?,"Copula-DV BSS vs. Keziou under FGM, Clayton, Gumbel and Student-t dependence; fixed updates and matched time"
+Exp. 8,Copula family and marginal profile,"How do reference family, marginals and computation affect relative recovery?",Copula-DV BSS and full/subsampled Keziou at fixed updates and matched time
+Exp. 9,Controlled speech,What is the effect of the reference on real speech with imposed amplitude dependence?,"Four Copula-DV BSS references, full/subsampled Keziou, FastICA, JADE, SOBI and AMUSE"
+Exp. 10,Dependence-aware methods,How do different structural assumptions affect individual-source recovery?,"Clayton and quadratic chains: Copula-DV BSS (exact/estimated parameter), Keziou, OnlineBCA, TCA and FastICA"

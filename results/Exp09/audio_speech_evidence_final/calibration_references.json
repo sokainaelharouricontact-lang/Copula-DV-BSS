@@ -1,0 +1,18 @@
+{
+  "speech_unmodulated": {
+    "rho": 0.003183909723379227,
+    "seconds": 0.08616790000087349,
+    "calibration_inputs": [
+      "a51623433911192d0105d8f886e1d22af83c37b5ab203afb878f4873f8c60f94",
+      "632ca7121590d36e14f0d787b5a12bc9a67ce2f7210252e575c9af6f2185bf63"
+    ]
+  },
+  "speech_shared_gain": {
+    "rho": 0.00601697082421736,
+    "seconds": 0.07613950000086334,
+    "calibration_inputs": [
+      "a51623433911192d0105d8f886e1d22af83c37b5ab203afb878f4873f8c60f94",
+      "632ca7121590d36e14f0d787b5a12bc9a67ce2f7210252e575c9af6f2185bf63"
+    ]
+  }
+}

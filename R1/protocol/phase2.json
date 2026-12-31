@@ -1,0 +1,184 @@
+{
+  "status": "fixed_before_experimental_results",
+  "scope": "Requested phase 2 only. Existing manuscript and files outside R1 are read-only.",
+  "data": {
+    "N": 4000,
+    "D": [
+      2,
+      5
+    ],
+    "seeds_D2": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "seeds_D5": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "generator": "unchanged make_dependent_scenario_nd; D2 checked against existing Exp2",
+    "theta": "0.9 / binomial(D,2)",
+    "cond_max": 15.0,
+    "rotations_added": false
+  },
+  "shared": {
+    "device": "cuda",
+    "serial": true,
+    "cpu_threads": 1,
+    "initialization": "original identity in each algorithm's original preprocessing coordinates",
+    "prior": "same exact FGM parameter for all methods",
+    "reference_sources_in_training": false,
+    "selection": "last completed iterate, never highest SNR",
+    "reference_evaluation": "after training"
+  },
+  "copula": {
+    "steps_original": 800,
+    "batch": 1024,
+    "hidden": 128,
+    "lr": 0.001,
+    "milestones": [
+      300
+    ],
+    "gamma": 0.1,
+    "torch_seed": 42,
+    "copula_seed": 1234,
+    "dtype": "float32",
+    "output_clip": 8,
+    "grad_clip": 5,
+    "row_normalization": true
+  },
+  "keziou": {
+    "steps_original": 30,
+    "min_extended_steps": 120,
+    "learning_rate": 1.0,
+    "schedule_power": 0.8,
+    "dtype": "float64",
+    "bandwidth": "unchanged Silverman formulas, recomputed each update and recorded",
+    "preprocessing": "original centering and scaling; no added whitening",
+    "row_normalization": false,
+    "mini_batch": 1024,
+    "mini_sampling": "uniform without replacement, dedicated generator seeded 42",
+    "mini_estimator": "same complete kernel estimator recomputed within the subsample; biased approximation of full-data gradient, not an author-provided stochastic algorithm",
+    "paper_step_audit": {
+      "D": 2,
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "learning_rate": 0.1,
+      "schedule_power": 0.0,
+      "reason": "constant step explicitly used in Keziou 2014, not tuned on current results"
+    }
+  },
+  "timing": {
+    "calibration": "three warmed Copula-DV 800-step fits on original D2 seed0; use only median method time, never scores",
+    "T": "median calibration time",
+    "budgets": [
+      "T/2",
+      "T",
+      "2T"
+    ],
+    "includes": "method preprocessing, tensor transfer, initialization, sampling, gradient computation, optimizer updates, per-update CUDA synchronization",
+    "excludes": "one-time Python imports/CUDA context warm-up, trace serialization and true-source evaluation",
+    "also_recorded": "actual wall time including trace instrumentation",
+    "completion": "continue until both minimum iteration count AND 2T method time have been reached",
+    "safety": "10000 steps maximum; incomplete endpoints reported, not extrapolated",
+    "comparison": "last completed state at or before each time, record actual used time and unused budget; no interpolation of future SNR"
+  },
+  "iteration_checkpoints": [
+    0,
+    30,
+    60,
+    120,
+    300,
+    800,
+    1600,
+    3200
+  ],
+  "sensitivity": {
+    "D": [
+      2,
+      5
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "batch_sizes": [
+      256,
+      512,
+      1024,
+      2048
+    ],
+    "critic_widths": [
+      64,
+      128,
+      256
+    ],
+    "depth": "unchanged three hidden layers",
+    "one_factor_at_a_time": true,
+    "steps": 800,
+    "report": "fixed updates and common available time budgets, no winning setting selected"
+  },
+  "estimators": {
+    "D": 2,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "names": [
+      "DV",
+      "NWJ",
+      "InfoNCE_PQ"
+    ],
+    "reference": "same rank-matched copula Q for all; never substitute independent product-marginal negatives",
+    "InfoNCE_PQ": "general two-distribution contrastive classification: one P sample vs m Q samples, same shared Q pool for each positive; clearly labelled InfoNCE-type, not the standard mutual-information objective",
+    "finite_sample_warning": "shared rank-matched batches are dependent; population lower-bound guarantees do not directly apply"
+  },
+  "reference_diagnostic": {
+    "purpose": "requested low-dimensional objective/gradient check with an exactly calculable divergence; not a new recovery benchmark",
+    "family": "bivariate Gaussian copula, tau=0.30 as in existing multi-copula experiments; Gaussian marginals allow exact KL",
+    "parameter_path": "Y=R(phi) S with phi in [-pi/2,pi/2]; exact source-coordinate path is oracle evaluation only",
+    "angles": 13,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "critic_steps": 800,
+    "reference": "analytic KL between correlation matrices; autograd checked by central finite differences",
+    "gradient": "frozen learned critic, original rank-matching pathwise gradient; average independent evaluation batches",
+    "warning": "Gaussian sources have nonidentifiability; do not claim uniqueness or generalize this reference check to FGM"
+  },
+  "statistics": "paired differences by seed; mean, SD, 95% paired t confidence interval for 20-seed D2 main comparisons; Holm adjustment across planned time-budget comparisons; 5-seed analyses explicitly exploratory",
+  "source_fidelity": "Keziou kernel and gradient functions imported unchanged; new loops validated against original Keziou and Copula-DV before benchmarks"
+}

@@ -1,0 +1,9 @@
+{
+  "marginal_density_floor_activations": 0,
+  "marginal_CDF_outside_unit_interval": 0,
+  "gaussian_reference_CDF_clip_activations": 0,
+  "negative_named_or_grid_minimum_estimates": 25,
+  "minimum_recorded_population_KL": -4.3518758815410287e-16,
+  "baseline_negative_grid_cells": 1,
+  "counts_interpretation": "Counts over cached numerical row/sample evaluations; reused directions are not independent experiments."
+}

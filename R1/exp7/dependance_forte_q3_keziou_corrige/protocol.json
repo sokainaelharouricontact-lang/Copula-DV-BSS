@@ -1,0 +1,39 @@
+{
+  "name": "Exp. 7 part 2 - E3: Keziou 2014 with corrected CDF orientation",
+  "reason": "The Keziou audit (R1/exp7/audit_keziou_20261221) showed that the printed Eq. (10) and the historical code use a survival-CDF form; for the non radially symmetric Clayton and Gumbel references this is equivalent to a reflected start. In this block Copula-DV BSS also received a schedule selected beforehand, so Keziou receives the setting frozen in the audit. Other experiments keep the historical Keziou (no change of either method there).",
+  "cases": "same 360 cases as E1/E2: Clayton, Gumbel, Student-t4; tau 0.40/0.55/0.70; D = 2, 5; seeds 0-19; N = 4000; same generator and mixing",
+  "setting": {
+    "name": "forward_003",
+    "cdf": "forward",
+    "lr": 0.03,
+    "power": 0.0,
+    "h": 1.0,
+    "H": 1.0,
+    "start": "identity",
+    "precision": "float64 full batch",
+    "bandwidths": "Silverman, recomputed each update"
+  },
+  "setting_origin": "selected on development seed 221200701 at tau 0.55 (Amari), frozen in audit outputs/selection_frozen.json before confirmation on seeds 221200711-221200713; no overlap with campaign seeds; no further tuning",
+  "budget": "until the Copula-DV wall-clock time at 1600 updates of the same case (E1), at least 60 updates; every iterate and time recorded",
+  "endpoints": [
+    "30 updates",
+    "60 updates",
+    "last iterate within DV 800-update time",
+    "last iterate within DV 1600-update time (primary)",
+    "best iterate with true sources (optimistic bound only)"
+  ],
+  "gates_before_campaign": [
+    "reproduce the archived audit runs D2 Clayton, D5 Gumbel, D5 Student-t (60 updates) within 1e-7",
+    "forward gradient at -B equals minus the E2 gradient at B (relative 1e-8)",
+    "seconds per update recorded"
+  ],
+  "primary_analysis": "paired CopulaDV(1600) - KeziouCorrected(@1600 time), SNR and Amari, Holm over 18 cells each",
+  "secondary_analysis": [
+    "CopulaDV(800) - KeziouCorrected(@800 time), Holm 18",
+    "KeziouCorrected - KeziouHistorical at the 1600 time, SNR and Amari, Holm 18",
+    "gain 1600 vs 60 updates",
+    "post-fit criterion diagnostic: criterion at the matched iterate vs at the true separator"
+  ],
+  "not_changed": "E1 Copula-DV, FastICA and E2 historical Keziou results are read only; historical Keziou is reported in the supplement as a convention/step control",
+  "limits": "setting chosen at tau 0.55 only and applied unchanged to all tau and D; Student-t is invariant to the orientation change (only the step differs); results are reported whatever their direction"
+}

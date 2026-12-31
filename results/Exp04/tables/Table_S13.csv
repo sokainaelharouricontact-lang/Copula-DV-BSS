@@ -1,0 +1,5 @@
+D,Reference,SNR (dB),Amari,Reference θ
+2,Exact FGM,39.96 ± 4.94,0.0155,0.900
+2,Calibrated FGM,41.08 ± 5.62,0.0155,0.882
+5,Exact FGM,26.55 ± 2.31,0.0230,0.090
+5,Calibrated FGM,26.23 ± 2.26,0.0236,0.085

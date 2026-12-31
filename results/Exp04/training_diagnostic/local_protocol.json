@@ -1,0 +1,70 @@
+{
+  "title": "Local target-misspecification diagnostic on the exact Table 6 benchmark",
+  "date": "2026-12-20",
+  "status": "Exploratory diagnostic of an already examined benchmark; analysis choices frozen before this diagnostic, not a new confirmatory separation campaign.",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "N": 4000,
+  "theta": 0.9,
+  "tau": 0.2,
+  "mixing": "Call the original experience_2.benchmark_utils.make_dense_mixing_matrix after the original source generator, in the original RNG stream. Diagonal-dominant generator and cond(A)<15. Retain each EXACT matrix, verify all original scenario digests. Never substitute Gaussian mixing.",
+  "source_generation": "Original Laplace/modulated-tanh generator with empirical rank rearrangement, including original sample standardization. No replacement by population quantiles.",
+  "preprocessing": "Original observation standardization and whitening. True separator is inverse(method_mixing), with positive row normalization. Independent diagnostic batches use this same fitted transform and the same A.",
+  "references": [
+    "FGM",
+    "Gaussian",
+    "AMH",
+    "Independence"
+  ],
+  "criterion": "Forward KL between a binned empirical output copula and integrated reference cell probabilities. This is NOT the trained neural DV loss, NOT an exact population KL and NOT a global-minimum certificate.",
+  "bins": [
+    10,
+    20,
+    30,
+    40
+  ],
+  "primary_bins": 30,
+  "coarse_degrees": {
+    "min": -20,
+    "max": 20,
+    "step": 1
+  },
+  "refine_degrees": {
+    "radius": 1,
+    "step": 0.1
+  },
+  "grid_selection": "Primary KL30 minimum per reference on coarse grid then reference-specific local refinement clipped to [-20,20]. Also examine KL10/20/40 minima on the common union of evaluated points, as sensitivity. All choices use original data only and are written before assessment generation. No SNR selection. No sign or permutation quotient is imposed on the criteria.",
+  "determinant_exclusion": 1e-06,
+  "independent_assessment": {
+    "blocks": 20,
+    "samples_per_block": 4000,
+    "rng_entropy_prefix": 20261220,
+    "stream": 741,
+    "description": "20 independent re-generations using the SAME original source generator, each N=4000 with empirical standardization; same archived mixing matrix and train preprocessing. Evaluate fixed diagnostic choices on 40000 and 80000 pooled observations and separately on each 4000-observation block. These are diagnostic observations only, not a change to the historical training protocol."
+  },
+  "inference": "Primary endpoint: KL30(selected diagnostic point)-KL30(true) on pooled 80000 independent assessment observations, one value per original seed and reference. Four two-sided paired t-tests versus zero, one for each reference, corrected jointly by Holm. Pointwise t95% CI; signs of the difference always retained. Independent assessment blocks and grid candidates are NOT additional independent experimental seeds. Resolution and block-size checks descriptive. No population-gradient or neural-convergence claim.",
+  "metrics": "Original correlation-based assignment and original SNR/Amari evaluated only after diagnostic selections. Also worst-source SNR and row-angle offsets. SNR at exact separator has a numerical ceiling; do not interpret it as attained trained performance.",
+  "numerics": "Reference cell masses: analytic FGM/AMH/independence CDF, Gaussian Plackett integral with Gauss-Legendre64, compared to32 and an independent conditional-probability quadrature. Rank positions (rank-0.5)/N, no density pseudocount. Different histogram resolutions and assessment sizes retained.",
+  "historical_final_separators": "Original Exp12 runner writes metrics but no separator matrices or critic checkpoints. Do not reconstruct or substitute endpoints from another experiment and do not retrain to obtain them.",
+  "execution": "Python3.10; one CPU thread; no CUDA calculation, no training. Temporary Windows sleep inhibition while running. Results are append-only by completed seed. STOP_AFTER_RUN stops after the current seed. Resume skips completed seeds. Errors retained and stop the run. Protected original files and submission files hashed before/after. No manuscript changes."
+}

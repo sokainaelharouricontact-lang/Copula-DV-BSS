@@ -1,0 +1,92 @@
+{
+  "name": "exp3_extended_ablation_det_reg_and_sign_aware_init",
+  "version": 1,
+  "purpose": "Extend the ablation of Exp. 3 with two candidate components of the revised method: (a) a log|det B| barrier (det_reg option of the original code) that guarantees invertibility, and (b) the sign-aware initialization validated in R1/exp2/selection_signes_validation. Both are evaluated with the original mixing generator of the paper and with a dense Gaussian mixing generator for which identity initialization is known to fall into the wrong sign basin.",
+  "data": {
+    "generator": "R1/source_snapshot/experience_4.make_dependent_scenario_nd(N=4000, D, seed, cond_max=15, theta) = exactly the Exp. 2 / Table 6 scenarios (also stored in R1/outputs/datasets).",
+    "theta": "FGM, theta = 0.9 for D=2 and 0.9/(D(D-1)/2) = 0.09 for D=5 (pairwise FGM).",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "mixings": {
+      "original": "A from the original generator (diagonal 1+0.25U(-1,1), off-diagonal 0.45U(-1,1), cond<15).",
+      "dense_normal": "Same sources S; A replaced by i.i.d. N(0,1) entries drawn from numpy default_rng([seed, 61]) until cond(A)<15. D=2 only."
+    },
+    "validation_and_test": "Independent source realizations from build_dependent_sources with default_rng([seed, 9101]) (validation) and default_rng([seed, 9102]) (test), mixed with the same A and preprocessed with the training standardization and whitening.",
+    "preprocessing": "Channel standardization with training parameters, then whitening fitted on the training observations (whiten_observations_np), as in the published Exp. 2 and Table 6."
+  },
+  "training": "Original run_copula_dv (R1/source_snapshot/methodes/copula_dv_method.py), unchanged except one in-memory substitution of the identity initialization line so that an initial B can be passed. 800 updates, hidden 128, batch 1024, lr 1e-3, default milestones, row normalization, torch_seed 42, copula_seed 1234 (the Table 6 settings), FGM target with the generating theta. The patched runner is checked to give bit-identical results to the original when no initial B is passed.",
+  "variants": {
+    "identity_l0": "Original method (identity initialization, det_reg = 0).",
+    "identity_l1e-3": "Identity initialization, det_reg = 1e-3.",
+    "identity_l1e-2": "Identity initialization, det_reg = 1e-2.",
+    "identity_l1e-1": "Identity initialization, det_reg = 1e-1.",
+    "signaware_l0": "Sign-aware initialization (FastICA on whitened training data, oriented; two sign classes B0 and diag(-1,1)B0 trained; class with the smaller KL10 on the validation observations selected), det_reg = 0. D=2 only.",
+    "signaware_l1e-2": "Same with det_reg = 1e-2. D=2 only."
+  },
+  "cells": [
+    {
+      "D": 2,
+      "mixing": "original",
+      "variants": [
+        "identity_l0",
+        "identity_l1e-3",
+        "identity_l1e-2",
+        "identity_l1e-1",
+        "signaware_l0",
+        "signaware_l1e-2"
+      ]
+    },
+    {
+      "D": 2,
+      "mixing": "dense_normal",
+      "variants": [
+        "identity_l0",
+        "identity_l1e-3",
+        "identity_l1e-2",
+        "identity_l1e-1",
+        "signaware_l0",
+        "signaware_l1e-2"
+      ]
+    },
+    {
+      "D": 5,
+      "mixing": "original",
+      "variants": [
+        "identity_l0",
+        "identity_l1e-3",
+        "identity_l1e-2",
+        "identity_l1e-1"
+      ]
+    }
+  ],
+  "selection_rule": "KL10: KL divergence between the empirical rank copula of the validation outputs on a 10x10 grid and the exact FGM(0.9) cell probabilities, as in R1/exp2/selection_signes_validation. Ties: native class. No source, mixing matrix or SNR is used by the selection.",
+  "primary_metric": "SNR (dB) on the training observations, as in Table 6. Secondary: SNR on the independent test realization, Amari index, success rate SNR >= 30 dB (D=2), sign consistency, smallest singular value and condition number of B, log|det B|.",
+  "statistics": "Paired comparisons of every variant with identity_l0 within each cell: mean difference with 95% t interval, two-sided paired t-test and Wilcoxon signed-rank test, Holm correction over the variants of the cell. Success rates with Wilson 95% intervals.",
+  "reproduction_gate": "Before the campaign: identity_l0, original mixing, D=2, seed 0 must reproduce the Table 6 / Exp. 2 value 37.982 dB within 0.05 dB; otherwise the run stops.",
+  "fixed_rules": [
+    "Frozen before any fit; protocol_lock.json stores SHA256 of this file, the study code and the snapshot method files.",
+    "Every fit is kept, including failures; no retry with other settings.",
+    "The det_reg values and the selection rule are fixed here and are not tuned on the results.",
+    "One GPU job at a time; nothing else heavy running."
+  ]
+}

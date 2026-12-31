@@ -1,0 +1,111 @@
+{
+  "name": "Dimension scalability: Gumbel constant Kendall",
+  "date": "2026-12-27",
+  "N": 4000,
+  "dimensions": [
+    2,
+    3,
+    5,
+    8,
+    10
+  ],
+  "family": "gumbel",
+  "tau": 0.5,
+  "parameter": 2.0,
+  "seeds": [
+    2312232000,
+    2312232001,
+    2312232002,
+    2312232003,
+    2312232004,
+    2312232005,
+    2312232006,
+    2312232007,
+    2312232008,
+    2312232009,
+    2312232010,
+    2312232011,
+    2312232012,
+    2312232013,
+    2312232014,
+    2312232015,
+    2312232016,
+    2312232017,
+    2312232018,
+    2312232019
+  ],
+  "pilot_seed": 2312271000,
+  "methods": [
+    "DV",
+    "DV_independence",
+    "Keziou_full",
+    "Keziou_subs",
+    "FastICA",
+    "JADE"
+  ],
+  "total_fits": 600,
+  "pilot_fits": 30,
+  "data": {
+    "sources": "Alternating Laplace and tanh-normal, direct population quantiles; standardized sources",
+    "mixing": "Historical diagonal U(.75,1.25), off-diagonal U(-.45,.45), condition number <15; no general diagonal dominance claim",
+    "evaluation": "Fitting observations; same observations for all methods within seed and dimension; not nested across dimensions"
+  },
+  "dv": {
+    "updates": 1600,
+    "critic_updates": 3,
+    "milestone": 1400,
+    "gamma": 0.1,
+    "learning_rate": 0.001,
+    "hidden": 128,
+    "batch": 1024,
+    "dtype": "float32",
+    "initialization": "Identity after whitening",
+    "seed": "Historical implementation neural seed42, reference RNG1234; data seed varies",
+    "independence": "Same DV implementation with FGM parameter0, not the separate DV-ICA implementation"
+  },
+  "keziou": {
+    "updates": 120,
+    "endpoints": [
+      30,
+      60,
+      120
+    ],
+    "setting": {
+      "name": "lr010",
+      "lr": 0.1,
+      "power": 0,
+      "h": 1,
+      "H": 1
+    },
+    "selection": "Global selected setting from completed independent Kaggle development; subsampling transfers same fixed rule without claiming separately optimized",
+    "dtype": "float64",
+    "cdf": "Increasing CDF, derivative consistently reflected",
+    "block_rows": 256,
+    "subsample": 1024,
+    "initialization": "Identity after standardization",
+    "reference_score": "Existing clipped finite-difference exact multidimensional Gumbel density score"
+  },
+  "analysis": {
+    "primary": "Final fixed endpoints DV1600 Keziou120 classical final",
+    "secondary": "DV800 Keziou30/60, descriptive only",
+    "Holm": "50 primary comparisons jointly: 5 dimensions x 5 competitors x 2 metrics(SNR,Amari)",
+    "metrics": [
+      "SNR",
+      "source-aligned SNR",
+      "Amari",
+      "abs correlation",
+      "source-aligned MSE",
+      "time",
+      "peak allocated GPU memory"
+    ],
+    "pairing": "20 paired seeds per dimension; do not pool dimensions as independent replicates",
+    "no_matched_time_ranking": true
+  },
+  "limitations": [
+    "Correct reference and known family for primary DV and Keziou",
+    "Gumbel-specific dimension study, no universal dependence claim",
+    "Identity in method-specific coordinates differs",
+    "Subsample setting not separately optimized",
+    "Pilot excluded from final20"
+  ]
+}

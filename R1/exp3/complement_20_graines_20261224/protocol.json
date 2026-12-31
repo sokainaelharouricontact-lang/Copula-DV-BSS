@@ -1,0 +1,146 @@
+{
+  "name": "Exp3 capacity and batch sensitivity: extension to twenty paired seeds",
+  "prepared_date": "2026-12-24",
+  "scope": "Critic capacity and mini-batch size comparisons, Section S3.2.",
+  "N": 4000,
+  "dimensions": [
+    2,
+    5
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "new_seeds": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "configurations": [
+    {
+      "name": "h64_b1024",
+      "hidden": 64,
+      "batch": 1024,
+      "extend": true
+    },
+    {
+      "name": "h128_b256",
+      "hidden": 128,
+      "batch": 256,
+      "extend": true
+    },
+    {
+      "name": "h128_b512",
+      "hidden": 128,
+      "batch": 512,
+      "extend": true
+    },
+    {
+      "name": "h128_b2048",
+      "hidden": 128,
+      "batch": 2048,
+      "extend": true
+    },
+    {
+      "name": "h128_b1024",
+      "hidden": 128,
+      "batch": 1024,
+      "extend": false
+    },
+    {
+      "name": "h256_b1024",
+      "hidden": 256,
+      "batch": 1024,
+      "extend": false
+    }
+  ],
+  "expected_new_fits": 120,
+  "expected_reused_endpoints": 120,
+  "expected_final_endpoints": 240,
+  "data": "Reuse the exact archived R1/outputs/datasets/D{D}_seed{seed}.npz arrays. Historical diagonally dominant mixing, FGM theta=0.9 at D=2 and pairwise FGM theta=0.09 at D=5. Dependence strength is not held constant across dimensions.",
+  "training": {
+    "runner": "R1/src/training.py:train, imported unchanged",
+    "method": "DV",
+    "updates": 800,
+    "learning_rate": 0.001,
+    "milestones": [
+      300
+    ],
+    "gamma": 0.1,
+    "critic_steps": 1,
+    "critic_hidden_layers": 3,
+    "torch_seed": 42,
+    "copula_seed": 1234,
+    "output_clip": 8.0,
+    "gradient_clip": 5.0,
+    "row_normalization": true,
+    "initialization": "identity after observed-data whitening",
+    "dtype": "float32",
+    "device": "RTX 2060 CUDA",
+    "cpu_threads": 1,
+    "TF32": false
+  },
+  "selection": "Exactly update 800. No source-based checkpoint, early stopping, hyperparameter selection or best-SNR selection. Sources are used only for offline evaluation after training.",
+  "reuse": "Seeds 0-4 for all configurations come from phase2. Width128/batch1024 and width256/batch1024 already have 20 compatible results, including core-study additions. Use the matrix and metrics at update 800, not the end of longer archived trajectories. reuse_index.json fixes every source.",
+  "statistics": {
+    "paired_unit": "data seed within dimension",
+    "primary_metric": "SNR(dB)",
+    "capacity_family": "Four two-sided paired t tests: width64 and width256 minus width128, at D=2 and D=5, batch1024. One Holm family of four.",
+    "batch_family": "Six two-sided paired t tests: batch256,512,2048 minus batch1024, at D=2 and D=5, width128. One Holm family of six.",
+    "secondary": "The corresponding Amari tests use separate Holm families of four and six. Correlation, MSE and timing are descriptive.",
+    "sensitivity": "Two-sided Wilcoxon signed-rank sensitivity tests, corrected within the same family sizes separately from paired t tests. All-zero differences receive p=1 for bookkeeping.",
+    "intervals": "Pointwise 95% paired t intervals, not simultaneous. Report all individual differences, raw and adjusted p-values, wins/losses/ties and actual sample counts.",
+    "ties": {
+      "SNR(dB)": 1e-10,
+      "Amari": 1e-12
+    },
+    "direction": "variant minus default. Positive favors the variant for SNR; negative for Amari.",
+    "status": "The first five seeds and other existing results have already been examined. This is an extension of an existing study, not an independent unseen-data confirmation. No new settings chosen from its results.",
+    "failures": "Preserve every error and partial attempt; stop at first failure. No automatic retry, deletion, substitution or summary presented as 20 complete pairs when fewer are available. Final analysis requires all 240 endpoints."
+  },
+  "timing": "Fixed 800-update comparison only. Synchronized fitting time includes internal preprocessing, sampling and optimization; excludes added trajectory serialization and source evaluation. Also save wall time. Historical and new timings come from different sessions and are descriptive, not a fresh matched-time comparison. No new matched-time trajectories are requested.",
+  "validation": {
+    "before_training": "Verify input and code SHA256, reuse provenance, dataset dimensions and finite values, import paths, Python3.10/torch/CUDA/RTX2060, no other computational campaign, orchestration unit tests.",
+    "short_replays": "At launch only: replay the first 30 updates of seed0 for each of the eight extended configuration/dimension cells. Compare against archived matrices, with atol=1e-6 and rtol=1e-6. No complete five-seed rerun; controls are separate from the 120 new fits.",
+    "replay_snr_tolerance_db": 0.01,
+    "replay_amari_tolerance": 0.0001,
+    "failure": "Stop, save traceback and FAILED.json; no fallback or tolerance widening."
+  },
+  "resume": "Use the same launcher. Completed results are verified and skipped. Interrupted attempts remain on disk; only the unfinished case is rerun. STOP_AFTER_RUN stops between fits. -Resume archives a voluntary stop marker. FAILED.json must never be bypassed automatically.",
+  "analysis": "Automatic after all 120 new fits succeed. Export 240 individual endpoints, width/batch summaries, paired differences/tests, trajectories and costs, figures and report. Never edit the manuscript automatically.",
+  "estimated_minutes": [
+    30,
+    45
+  ],
+  "estimate_basis": "Existing fixed-update fits take about 8-12 seconds each; approximately20 minutes for120 new fits, plus startup, validation, recording and offline analysis. Excludes waiting for another campaign."
+}

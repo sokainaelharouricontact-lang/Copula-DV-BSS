@@ -1,0 +1,51 @@
+{
+  "status": "fixed before these additional D5 fits",
+  "reviewer": "R1 additional source dimension in bivariate sensitivity/estimator experiments",
+  "D": 5,
+  "N": 4000,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "true_theta": 0.09,
+  "assumed_theta_ratio_grid": [
+    0.0,
+    0.2,
+    0.4,
+    0.6,
+    0.8,
+    0.9,
+    0.95,
+    0.99,
+    0.999
+  ],
+  "parameter": "theta_assumed=ratio/binomial(5,2); same relative admissible grid as D2, fixed generating sources theta=.09",
+  "estimators": [
+    "NWJ",
+    "InfoNCE_PQ"
+  ],
+  "iterations": 800,
+  "batch": 1024,
+  "width": 128,
+  "source_and_mixing": "unchanged original generator, no rotations or selected mixtures",
+  "comparison": "fixed update count, shared architecture and seeds; no claim of equal wall time; DV true-reference baseline is the core D5 normalized run",
+  "InfoNCE": "same general P-versus-Q construction as phase2, not conventional independent-marginal mutual information or a certified finite-batch KL bound"
+}

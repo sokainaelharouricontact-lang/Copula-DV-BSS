@@ -1,0 +1,14 @@
+# Versions recorded in results/Protocol/environment.json (Python 3.10.4).
+numpy==1.23.5
+scipy==1.14.1
+pandas==2.2.3
+torch==2.5.1
+# Additional packages imported by analysis and audio scripts (versions not recorded).
+matplotlib
+scikit-learn
+statsmodels
+sympy
+threadpoolctl
+mir_eval
+pesq
+pystoi

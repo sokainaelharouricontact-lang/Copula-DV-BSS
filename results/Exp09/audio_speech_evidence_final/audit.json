@@ -1,0 +1,13 @@
+{
+  "complete": true,
+  "successful_fits": 1000,
+  "missing": 0,
+  "protected_files": 362,
+  "statistical_family_counts": {
+    "fixed_36": 36,
+    "primary_36": 36,
+    "secondary_72": 72
+  },
+  "protocol_sha256": "df758ac43f5d1c11ce01d2ded3782730924df5db2db2416ce069e73d3699c625",
+  "manifest_sha256": "5432778d799bfbd08ca6bda42473395558e9487987892946bbbbe5369cfb2a7a"
+}

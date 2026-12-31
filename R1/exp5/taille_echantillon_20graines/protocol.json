@@ -1,0 +1,31 @@
+{
+  "name": "exp5_sample_size_20_seeds_matched_time",
+  "prepared_utc": "2026-12-19",
+  "comments": {
+    "R4.4": "Non-monotone behaviour across sample sizes in Table 8 should be explained; five seeds are too few.",
+    "R2": "Constant runtime reflects the fixed update budget; compare under matched computational resources."
+  },
+  "design": {
+    "D": 2,
+    "copula": "FGM, theta = 0.9 (Kendall tau = 0.2)",
+    "N": [
+      1000,
+      2000,
+      5000,
+      7000
+    ],
+    "seeds": "0-19, Table 4 generator (experience_2.build_dependent_sources and make_dense_mixing_matrix, cond < 15); at N = 4000 the generator reproduces the Table 4 datasets (checked by validate)",
+    "preprocessing": "Channel standardization; whitening for Copula-DV BSS, as in Table 4"
+  },
+  "methods": {
+    "CopulaDV": "Identity start, 800 updates, batch 1024, width 128, Adam 1e-3, milestone 300, torch seed 42, copula seed 1234, FGM target theta 0.9, final iterate.",
+    "Keziou": "Original full-batch descent (float64, step 1/(k+1)^0.8, FGM theta 0.9), identity start; every iterate and its elapsed time recorded. The instrumented loop is checked against _run_keziou_ica_torch at 30 updates before the campaign."
+  },
+  "endpoints": {
+    "original_budget": "Copula-DV at 800 updates; Keziou at 30 updates (as in the submitted Table 8).",
+    "matched_time": "Keziou at its last iterate completed within the Copula-DV wall-clock time of the same seed and N (same GPU)."
+  },
+  "scoring": "Fitting realization, as in Tables 4 and 8 (SNR, Amari, |r|). True sources never used for fitting or stopping.",
+  "analysis": "Mean +/- SD, minimum and number of seeds below 30 dB per N; paired Copula-DV minus Keziou at both endpoints (8 contrasts, Holm); consecutive-N paired differences for each method at its original budget (6 contrasts, Holm).",
+  "estimated_duration_minutes": 60
+}

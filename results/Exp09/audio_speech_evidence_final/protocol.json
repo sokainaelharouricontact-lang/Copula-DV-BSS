@@ -1,0 +1,145 @@
+{
+  "name": "speech_only_10s_confirmation_20261226",
+  "D": 2,
+  "sample_rate": 8000,
+  "conditions": [
+    "speech_unmodulated",
+    "speech_shared_gain"
+  ],
+  "pairs": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "mix_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "methods": [
+    "DV_calibration",
+    "DV_joint",
+    "DV_independence",
+    "DV_test_reference",
+    "Keziou_full",
+    "Keziou_mini",
+    "FastICA",
+    "JADE",
+    "SOBI",
+    "AMUSE"
+  ],
+  "expected_cases": 100,
+  "expected_fits": 1000,
+  "data": {
+    "source": "LibriSpeech dev-clean, 10-second excerpts in results/Exp09/data",
+    "speech_seconds": 10,
+    "selection": "Two calibration pairs and ten test pairs. Shared gain alpha = 0.3.",
+    "speech_conditions": "Use archived unmodulated/shared_gain arrays, not a new modulation. The two conditions have exactly the same source identity and mixing matrix.",
+    "mixing": "Original experience_7 make_audio_mixing_matrix unchanged: off-diagonal uniform [-0.55,0.55], diagonal uniform [0.75,1.25], cond(A)<12. Seeds 0..4 reused across recordings and conditions.",
+    "evaluation": "Separate calibration recordings; fitting and recovery scoring on each held-out recording pair. No independent within-recording test split and no supervised checkpoint selection. Unseen pairs refer to calibration transfer, not to unseen samples for a fitted separator."
+  },
+  "reference": {
+    "family": "Gaussian, prespecified approximation, not claimed to be the true audio copula",
+    "calibration": "Gaussian rank pseudo-likelihood on the two calibration pairs, ranks computed separately within each recording and equal recording weights. Parameters frozen before confirmation; calibration cost reported separately.",
+    "joint": "At every outer iteration estimate Gaussian rho from all current recovered mixtures, before critic/separator updates; hold rho fixed during those updates. No source data, mixing matrix, validation SNR or source orientation. Alternating empirical variant, no joint-objective or identification guarantee.",
+    "independence": "Same DV critic/optimizer with Gaussian rho=0; reference ablation, not relabelled as the separately implemented DV-ICA baseline.",
+    "test_reference": "Gaussian rho estimated from the test sources. Explicitly oracle-assisted diagnostic DV only, never eligible as a practical method or for choosing settings. It is not an exact-copula oracle.",
+    "symmetry": "One identity start in each implementation's coordinates. No FastICA initialization, sign search, restarts or source-based orientation. Gaussian reference allows simultaneous sign reversal and permutation, not arbitrary single-source sign changes."
+  },
+  "dv": {
+    "fixed_updates": 800,
+    "batch": 1024,
+    "hidden": 128,
+    "lr": 0.001,
+    "milestones": [
+      300
+    ],
+    "gamma": 0.1,
+    "critic_steps": 1,
+    "clip": 8.0,
+    "gradient_clip": 5.0,
+    "dtype": "float32"
+  },
+  "keziou": {
+    "block_rows": 256,
+    "mini_batch": 1024,
+    "lr": 0.08,
+    "schedule_power": 0.0,
+    "dtype": "float32",
+    "reference_score_dtype": "float64",
+    "cdf": "historical survival orientation; Gaussian global-reflection symmetry applies",
+    "bandwidth": "unchanged original rules, recomputed at each update",
+    "parameter_origin": "Original real-audio DEFAULT_KEZIOU_CONFIG: constant step 0.08. No import of the synthetic strong-dependence tuning.",
+    "full": "All N observations in every kernel operation; query blocking is not subsampling.",
+    "mini": "1024 observations resampled without replacement within each update; distinct subsampled variant."
+  },
+  "preprocessing": "All observations centered/standardized by the common mixing loader. DV observed-data whitening; Keziou original internal centering/scaling without extra whitening; classical methods own preprocessing. These are not identical coordinate initializations.",
+  "classical": {
+    "FastICA": "local original, max_iter=3000, tol=1e-4, unit-variance whitening",
+    "JADE": "local original bivariate implementation",
+    "SOBI": "unmodified local EEGLAB sobi.m, 100 delayed covariance matrices, portable Octave; startup/I-O reported separately",
+    "AMUSE": "existing local definition: observed-data whitening, symmetrized lag-one covariance eigendecomposition; eigenvalues descending"
+  },
+  "timing": {
+    "device": "DV and both Keziou variants on the same RTX2060 CUDA; classical algorithms CPU one thread. Report device beside each time; no CPU/CUDA speedup claim.",
+    "budget_rule": "Reuse T=9.23579889996472 s from the original timing-only calibration pilot, with T/2 and 2T. No new budget selection.",
+    "trajectory": "One trajectory per fit. Preserve all three frozen short deadlines. DV reaches at least 800 updates. Both Keziou variants reach at least 30 updates when mixing seed is 0 (one case per pair), otherwise at least one update. All iterative fits also reach 2T. Fixed endpoints never selected by recovery scores.",
+    "clock": "Synchronized fitting time includes preprocessing, initialization, sampling, copula re-estimation, bandwidths, reference arithmetic and updates. Excludes diagnostic recording, metrics, process setup and disk I/O; report all those operational costs separately.",
+    "deadline": "Last finite completed state at or before the deadline, including identity state when already available. No interpolation or scoring-based choice. Report update counts and missing coverage, never substitute an over-budget state.",
+    "overshoot": "Final budget-crossing update counts in total operational cost but is not used at an earlier deadline.",
+    "max_updates": 100000,
+    "worker_timeout_seconds": 3600
+  },
+  "metrics": [
+    "SNR_dB",
+    "SI_SDR_dB",
+    "BSS_SDR_dB",
+    "BSS_SIR_dB",
+    "BSS_SAR_dB",
+    "Amari",
+    "MSE_source_aligned",
+    "MSE_legacy",
+    "abs_r",
+    "SIR_linear_dB",
+    "condition_W",
+    "peak_allocated_bytes"
+  ],
+  "evaluation_detail": "All inexpensive metrics at three deadlines and recorded fixed-update endpoints. BSS-Eval mir_eval 0.8.2 with 512-tap filters only at the primary deadline (and final one-shot CPU estimates). Export per-source values and permutation. BSS-Eval and scale-only SI-SDR are distinct; long filters may hide instantaneous mixing errors. Scores are offline after endpoint decisions are saved. Amendment 2026-12-24 before any campaign fit: BSS-Eval uses centered sources and centered estimates, consistently with preprocessing and other metrics; removes a DC mismatch in the identity check. Thresholds unchanged. Amendment 2026-12-25: all inexpensive metrics at Keziou 1/5/10/30 checkpoints; BSS-Eval additionally at the fixed endpoint (DV800, Keziou30, final classical) on seed 0 only. Actual elapsed times and iterations accompany each endpoint. Descriptive worst-source SI-SDR and BSS metrics are exported as well; no extra significance tests.",
+  "statistics": {
+    "unit": "Mean of the five mixing-seed scores within each source pair. Ten independent pairs per condition, never 50 independent replicates. Speech conditions reuse pairs; no pooled test across conditions.",
+    "primary": "DV_calibration versus each of nine other configurations, SI_SDR_dB and Amari, at T: 2*9*2=36 two-sided paired t tests in one Holm family. Oracle and alternating-reference contrasts explicitly secondary in interpretation despite common multiplicity control.",
+    "secondary_time": "T/2 and 2T, same contrasts and metrics: 72 tests, separate Holm family.",
+    "bss": "BSS SDR/SIR/SAR descriptive per source/pair; no additional unplanned significance claims.",
+    "intervals": "Pointwise 95% paired t intervals, exact sign-flip sensitivity across 10 pair differences (1024 sign patterns); Holm-adjust both tests in their respective complete families, do not choose the more favorable test.",
+    "wins": "Pair-level wins/losses/ties, thresholds 1e-10 dB and 1e-12 Amari; per-fit wins descriptive only.",
+    "failure": "All failures kept. No invented scores. If any of five fits is missing, that pair's mean unavailable. Inferential tests require all ten pairs; missing tests retain p=1 slot for Holm and are marked untested. Stop on first unexpected failure; no automatic retry.",
+    "fixed_update": "Separate 36-test Holm family, one predetermined mixing seed (0) per recording pair. Do not average this endpoint over five mixes."
+  },
+  "diagnostics": "Raw/amplitude/envelope Kendall and Spearman, before/after shared gain. Gaussian cross-entropy and empirical CDF discrepancy on unseen pairs; no assumption that near-zero signed rho means independence. Full per-source recovery and initialization/final W retained. No causal explanation for the historical 16.7 dB gap is claimed from a new-data experiment alone.",
+  "scope_limits": "Instantaneous noiseless D2 mixtures. No new noise/reverberation/time-varying/high-dimensional study. No promise of realistic unknown-room recovery or fully identified blind copula estimation. Existing historical table remains separate.",
+  "fixed_update_comparison": {
+    "mix_seed": 0,
+    "cases": 20,
+    "dv_updates": 800,
+    "keziou_updates": 30,
+    "keziou_checkpoints": [
+      1,
+      5,
+      10,
+      30
+    ],
+    "endpoint": "fixed",
+    "selection": "First mixing-seed index fixed before confirmation; all ten pairs in each of the two conditions. No recovery-based subset selection.",
+    "scope": "Secondary fixed-update comparison, unequal measured runtimes, not a convergence claim. The short-time comparison continues to use all five mixes per pair.",
+    "statistics": "One predefined mix per pair; ten pairs per condition. 36 additional paired tests (9 comparisons x 2 conditions x SI-SDR/Amari), a separate Holm family; paired t and exact sign-flip sensitivity. Intermediate Keziou checkpoints descriptive only."
+  }
+}

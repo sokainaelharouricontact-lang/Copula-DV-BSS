@@ -1,0 +1,90 @@
+{
+  "purpose": "Exploratory Keziou audit, not a replacement for the frozen campaign",
+  "dimensions": [
+    2,
+    5
+  ],
+  "families": [
+    "clayton",
+    "gumbel",
+    "student_t4"
+  ],
+  "tau": 0.55,
+  "N": 4000,
+  "development_seeds": [
+    221200701
+  ],
+  "confirmation_seeds": [
+    221200711,
+    221200712,
+    221200713
+  ],
+  "development_updates": 30,
+  "confirmation_updates": 60,
+  "settings": [
+    {
+      "name": "historical",
+      "cdf": "survival",
+      "lr": 1.0,
+      "power": 0.8,
+      "h": 1.0,
+      "H": 1.0
+    },
+    {
+      "name": "paper_step",
+      "cdf": "survival",
+      "lr": 0.1,
+      "power": 0.0,
+      "h": 1.0,
+      "H": 1.0
+    },
+    {
+      "name": "forward_01",
+      "cdf": "forward",
+      "lr": 0.1,
+      "power": 0.0,
+      "h": 1.0,
+      "H": 1.0
+    },
+    {
+      "name": "forward_decay",
+      "cdf": "forward",
+      "lr": 0.1,
+      "power": 0.8,
+      "h": 1.0,
+      "H": 1.0
+    },
+    {
+      "name": "forward_003",
+      "cdf": "forward",
+      "lr": 0.03,
+      "power": 0.0,
+      "h": 1.0,
+      "H": 1.0
+    },
+    {
+      "name": "forward_hhalf",
+      "cdf": "forward",
+      "lr": 0.1,
+      "power": 0.0,
+      "h": 0.5,
+      "H": 1.0
+    },
+    {
+      "name": "forward_Hhalf",
+      "cdf": "forward",
+      "lr": 0.1,
+      "power": 0.0,
+      "h": 1.0,
+      "H": 0.5
+    }
+  ],
+  "initialization": "identity",
+  "preprocessing": "historical observation standardization",
+  "selection": "Minimize mean final Amari over six development cells among the five forward-CDF settings; ties by mean SNR then name. One common setting, frozen before confirmation. Development source scores are used for tuning; confirmation scores are not.",
+  "cdf": "Increasing CDF is chosen for consistency with the forward generating reference, not from recovery scores. Survival and paper-step controls remain separate.",
+  "checkpoint": "Fixed final iteration, no source-based stopping or checkpoint selection",
+  "confirmation": "Historical and selected setting, paired on three fresh seeds per cell; descriptive pilot, no population superiority claim",
+  "preservation": "All campaign code, original methods, manuscript and campaign result files hashed before/after",
+  "stop": "STOP_AFTER_RUN in this directory stops after a completed fit; no retries or deletions"
+}

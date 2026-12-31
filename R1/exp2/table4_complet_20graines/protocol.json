@@ -1,0 +1,184 @@
+{
+  "name": "exp2_table4_complete_historical_benchmark",
+  "version": 1,
+  "prepared_on": "2026-12-10",
+  "scope": "Prepare only. No fit, smoke test, validate command or analysis executed at preparation.",
+  "N": 4000,
+  "D": 2,
+  "generating_copula": "FGM",
+  "theta": 0.9,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "datasets": "R1/outputs/datasets/D2_seed{seed}.npz",
+  "existing_results": "R1/exp2/outputs/per_seed.csv",
+  "existing_methods": [
+    "Copula-DV BSS (FGM target)",
+    "Keziou 2014 (30 it.)",
+    "Keziou 2014 (120 it.)",
+    "Copula-DV BSS (independence target)",
+    "FastICA",
+    "JADE"
+  ],
+  "methods": {
+    "dvica": {
+      "label": "DV-ICA",
+      "module": "methodes.standard_dv_method",
+      "function": "run_standard_dv",
+      "device": "cuda",
+      "whiten": true,
+      "torch_seed": "fixed_42",
+      "config": {
+        "num_epochs": 8000,
+        "lr": 0.001,
+        "batch_size": 1024,
+        "hidden_dim": 128,
+        "log_every": 2000,
+        "verbose": false,
+        "return_best": false
+      }
+    },
+    "anica": {
+      "label": "ANICA-linear",
+      "module": "methodes.anica_method",
+      "function": "run_anica",
+      "device": "cuda",
+      "whiten": true,
+      "torch_seed": "scenario_seed",
+      "config": {
+        "num_epochs": 8000,
+        "batch_size": 2048,
+        "lr": 0.0005,
+        "disc_updates": 5,
+        "rec_scaling": 1.0,
+        "ind_scaling": 0.1,
+        "log_every": 1000,
+        "task": "linear",
+        "hidden_dim": 64,
+        "return_best": false,
+        "verbose": false
+      }
+    },
+    "ddica": {
+      "label": "DDICA",
+      "module": "methodes.ddica_method",
+      "function": "run_ddica",
+      "device": "cuda",
+      "whiten": true,
+      "torch_seed": "scenario_seed",
+      "config": {
+        "num_epochs": 1200,
+        "batch_size": 256,
+        "lr": 0.002,
+        "weight_decay": 1e-05,
+        "sigma": 0.7,
+        "alpha": 1.01,
+        "log_every": 100,
+        "whiten_reg": 0.0001,
+        "verbose": false
+      }
+    },
+    "gbica": {
+      "label": "GB-ICA",
+      "module": "methodes.gb_ica_method",
+      "function": "run_gb_ica",
+      "device": "cuda",
+      "whiten": true,
+      "torch_seed": "scenario_seed",
+      "config": {
+        "num_epochs": 1000,
+        "batch_size": 1024,
+        "mine_steps_per_E": 7,
+        "lr_encoder": 0.0005,
+        "lr_mine": 0.0005,
+        "hidden_dim": 64,
+        "mine_layers": 7,
+        "max_exp_val": 10.0,
+        "reg_whiten": 0.0001,
+        "log_every": 200,
+        "return_best": false,
+        "verbose": false
+      }
+    },
+    "radical": {
+      "label": "RADICAL",
+      "module": "methodes.radical_method",
+      "function": "run_radical",
+      "device": "cpu",
+      "whiten": false,
+      "torch_seed": "not_applicable",
+      "config": {
+        "K": 40,
+        "reps": 6,
+        "stdev": 0.175
+      }
+    }
+  },
+  "method_order": [
+    "radical",
+    "dvica",
+    "anica",
+    "ddica",
+    "gbica"
+  ],
+  "execution": {
+    "python": "python",
+    "python_version": "3.10",
+    "gpu_contains": "RTX 2060",
+    "cpu_threads": 1,
+    "torch_interop_threads": 1,
+    "torch_float32_matmul_precision": "high",
+    "serial_workers": true,
+    "expected_new_fits": 100,
+    "reused_existing_rows": 120,
+    "expected_final_rows": 220,
+    "stop_on_first_error": true,
+    "retry_errors": false,
+    "output_directory": "outputs"
+  },
+  "design_notes": [
+    "Use the actual archived X_np, S_np, A_eff_np arrays; never regenerate or substitute independent Exp1 samples.",
+    "This extends historical same-sample Exp2, not the later direct-quantile sign-aware train/validation/test confirmation.",
+    "Preserve each method's original preprocessing and training budget, including original internal splits. Budgets are not matched.",
+    "DV-ICA retains torch_seed=42 for every scenario; ANICA, DDICA, GB-ICA and RADICAL use the scenario seed.",
+    "Use original bivariate GB-ICA, not the multivariate port.",
+    "True sources enter the unchanged original logging routines only. return_best=False; no test-SNR checkpoint, tuning or practical selection.",
+    "The six existing Table4 rows are reused read-only. Old five-seed missing-method CSVs remain historical evidence, not automatically reused: no complete per-fit dataset/code fingerprint and incomplete RNG/device metadata.",
+    "Run all five added methods on all 20 paired seeds. Future runs from this folder may be resumed only with matching frozen hashes.",
+    "One CPU thread matches the R1 phase2 execution setting; timing extrapolations from Exp1 used six threads and are approximate.",
+    "No manuscript or reviewer response is automatically edited. A standalone LaTeX table is produced after completion."
+  ],
+  "analysis": {
+    "primary_metrics": [
+      "SNR(dB)",
+      "Amari"
+    ],
+    "primary_reference": "Copula-DV BSS (FGM target)",
+    "primary_test": "two-sided paired t test",
+    "holm_family": "10 reference-versus-comparator contrasts times 2 metrics = 20 hypotheses, fixed before execution",
+    "confidence_intervals": "pointwise 95% Student t intervals on paired differences, not simultaneous intervals",
+    "wins": "higher SNR, lower Amari; tie tolerance 1e-12",
+    "missing_results": "retain every error; withhold a paired test unless all 20 pairs are available; untestable hypotheses use p=1 for the fixed Holm family",
+    "success_threshold_snr_db": 30,
+    "timing": "report new method-call and operational times separately; do not fabricate missing runtimes for existing rows or claim matched-time fairness"
+  }
+}

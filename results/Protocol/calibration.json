@@ -1,0 +1,32 @@
+{
+  "T_seconds": 8.310782600659877,
+  "budgets_seconds": [
+    4.1553913003299385,
+    8.310782600659877,
+    16.621565201319754
+  ],
+  "calibration": [
+    {
+      "repeat": 0,
+      "method_seconds": 8.565928101364989,
+      "wall_seconds": 8.929727600014303
+    },
+    {
+      "repeat": 1,
+      "method_seconds": 8.310782600659877,
+      "wall_seconds": 8.663930199982133
+    },
+    {
+      "repeat": 2,
+      "method_seconds": 8.227562600397505,
+      "wall_seconds": 8.588982899964321
+    }
+  ],
+  "selection_uses_scores": false,
+  "hardware": "NVIDIA GeForce RTX 2060",
+  "torch": "2.5.1+cu118",
+  "python": "3.10.4",
+  "device": "cuda",
+  "cpu_threads": 1,
+  "protocol_sha256": "beac879415909af93684d6de78128f342a2361531b0ddaffea19b53616a56563"
+}

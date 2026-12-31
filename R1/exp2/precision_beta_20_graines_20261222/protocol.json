@@ -1,0 +1,56 @@
+{
+  "name": "Keziou empirical-beta precision sensitivity, 20 original paired cases",
+  "date": "2026-12-22",
+  "scope": "Beta reference only; extension of the three-seed diagnostic after inspection of its results. Exploratory sensitivity study, not a retry or successful replacement of the original validation gate.",
+  "seeds": [
+    1830000000,
+    1830000001,
+    1830000002,
+    1830000003,
+    1830000004,
+    1830000005,
+    1830000006,
+    1830000007,
+    1830000008,
+    1830000009,
+    1830000010,
+    1830000011,
+    1830000012,
+    1830000013,
+    1830000014,
+    1830000015,
+    1830000016,
+    1830000017,
+    1830000018,
+    1830000019
+  ],
+  "precisions": [
+    "float64",
+    "float32"
+  ],
+  "dtype_definition": "float32 means mixed precision: separator and output KDE in float32, beta reference and reflection 1-u in float64, final score cast back. Reference clipping remains 1e-8.",
+  "reference": "Unchanged archived empirical beta ranks, Ncal=4000. Float64 is the numerical comparator, not an oracle for highest SNR.",
+  "inputs": "Same historical latent prepare/references, Ntrain=Ntest=4000, D=2, identity in whitened coordinates and Table4 mixing generator. No new data or parameter tuning.",
+  "endpoints": [
+    "exactly 30 updates",
+    "last completed update within original per-seed max of the two archived Copula-DV times"
+  ],
+  "execution": "Use unchanged complements_keziou_float32.numerics.fit; min_updates=30,max_updates=500,budgets=original. One trajectory supplies both endpoints. Alternate precision order by seed parity. Serial execution, one process for the session, one independent CUDA warmup at session start, as in pilot.",
+  "reuse": "Reuse six beta trajectories of seeds1830000000..2 only after method hashes, environment, data hashes, budget, endpoint index and reevaluated metrics agree. No pilot excluded based on outcome. Sessions differ and are reported explicitly.",
+  "planned_trajectories": 40,
+  "planned_reused": 6,
+  "planned_new": 34,
+  "timing": "Original latent adapter recording-inclusive synchronized elapsed time; data/calibration preparation and external scoring excluded. Full diagnostic wall time and memory peaks separately reported. Time-matched differences include different update counts and are not pure rounding effects.",
+  "selection": "No source-based selection, stopping, precision choice by seed or hyperparameter search. Keep all outcomes, including failures and unfavorable differences.",
+  "analysis": {
+    "description": "Individual SNR, Amari, correlation, minimum singular value, conditioning, step count, times, memory. Mean/SD/median/minimum and descriptive count SNR>=30.",
+    "paired": "float32 minus float64; pointwise paired t 95% CIs. Four exploratory paired tests: SNR and Amari at each of two endpoints; one Holm family4. No claim of equivalence from nonsignificance. Numerical sign counts use tolerance1e-9; |SNR difference|>0.01 or >1dB are descriptive only, not acceptance criteria.",
+    "cohorts": "Show full20, prior pilot3 and new17 separately to disclose extension after pilot. Formal exploratory contrasts use all20 and must not be presented as preregistered before the pilot.",
+    "failures": "Stop on first numerical/runtime error and retain it. No automatic retry, deletion or changed tolerance. Complete-cohort analysis requires all40 trajectories."
+  },
+  "protection": "Original methods, manuscript, prior results, campaign validation thresholds/error and campaign STOP_AFTER_RUN unchanged. New outputs only here; ETAT_AVANCEMENT_R1.md may be updated.",
+  "estimated_minutes": [
+    10,
+    15
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "fixed_before_reference_runs": true,
+  "reason": "R2 and R4 request a low-dimensional quantitative objective/gradient comparison and landscape, separate from recovery tests",
+  "analytic_family": "bivariate Gaussian, rho=sin(pi*0.30/2)",
+  "rotation_angles_degrees": [
+    -90,
+    -75,
+    -60,
+    -45,
+    -30,
+    -15,
+    0,
+    15,
+    30,
+    45,
+    60,
+    75,
+    90
+  ],
+  "training_seeds": [
+    0,
+    1,
+    2
+  ],
+  "training_N": 4000,
+  "critic_steps": 800,
+  "critic_width": 128,
+  "train_batch": 1024,
+  "eval_batch_sizes": [
+    256,
+    512,
+    1024,
+    2048
+  ],
+  "eval_repeats": 32,
+  "reference_modes": [
+    "original_shared_rank_matching",
+    "independent_exact_gaussian_Q"
+  ],
+  "FGM_landscape": {
+    "data_seed": 0,
+    "theta": 0.9,
+    "N": 4000,
+    "source_coordinate_rows": "[cos(a),sin(a)]; [sin(b),cos(b)]",
+    "angles_degrees": "17 equally spaced values from -60 to 60",
+    "reference": "empirical original Keziou KDE criterion, not exact KL",
+    "singular": "skip abs(det(M))<1e-6"
+  },
+  "oracle_critic": "evaluate Gaussian log p/q on independent samples to check the sampling and exact-reference path; never used in separation training",
+  "interpretation": "restricted critic and finite-batch diagnostics; no general identifiability proof"
+}

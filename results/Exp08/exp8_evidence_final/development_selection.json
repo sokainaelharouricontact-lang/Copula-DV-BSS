@@ -1,0 +1,22 @@
+{
+  "fingerprint": "6a1bf7cd70f9c5fa1339885e2dcc9ecb1e2cebc9073cdfb99d34777a7ee97c67",
+  "selection": {
+    "Keziou_full": {
+      "rule": "constant_01",
+      "settings": {
+        "lr": 0.1,
+        "power": 0.0
+      },
+      "mean_development_Amari": 0.040771830329116396
+    },
+    "Keziou_mini": {
+      "rule": "historical",
+      "settings": {
+        "lr": 1.0,
+        "power": 0.8
+      },
+      "mean_development_Amari": 0.06327647423155032
+    }
+  },
+  "interpretation": "Supervised hyperparameter development on two separate seeds (24 cases), not a confirmatory significance test. Provisional on Kaggle hardware; time-budget rankings may change on RTX2060. No final campaign automatically launched."
+}

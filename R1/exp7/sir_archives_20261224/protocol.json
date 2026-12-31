@@ -1,0 +1,37 @@
+{
+  "scope": "Section 3.8 and S7.4. SIR is computed from archived separator states.",
+  "source_campaign": "R1/exp7/keziou_blocs_cloture_20261222",
+  "reference_analysis": "R1/SOUMISSION_R1/exp7_evidence/individual.csv",
+  "cases": 560,
+  "fits": 1120,
+  "seeds_per_cell": 20,
+  "metrics": {
+    "name": "SIR_linear_dB",
+    "definition": "For centered S and G = W[permutation] A_eff, target_i = G_ii S_i and interference_i = sum_{j != i} G_ij S_j. SIR_i = 10 log10(sum target_i^2 / sum interference_i^2). The case score is the arithmetic mean of source scores in dB.",
+    "dependence": "The interference is summed before squaring; all empirical cross-covariances between interfering sources are retained. Target and interference need not be orthogonal. This is a linear-mixture component-power ratio, not an orthogonal projection-based SIR.",
+    "assignment": "Reuse the original maximum-total-absolute-correlation assignment for evaluation only. No optimization over SIR or over checkpoints.",
+    "numerical_floor_energy": 1e-30,
+    "reference_implementation": "R1/exp8/keziou_blocs_actualisation_20261223/training.py: metrics"
+  },
+  "endpoints": "All existing DV and Keziou endpoints in the completed campaign JSONs; include fixed and matched-time points and continuations. Historical fits and clipping diagnostics are not mixed into the current comparison.",
+  "statistics": {
+    "status": "Retrospective additional metric, specified before computing SIR; does not replace or alter the original SNR/Amari families",
+    "test": "Two-sided paired t-test across 20 seeds; pointwise t-based 95% confidence interval",
+    "holm_families": {
+      "fgm_primary_SIR": "20 comparisons: DV800 minus Keziou_fixed30 and Keziou_matched_short, at each of 10 theta levels",
+      "strong_primary_SIR": "18 comparisons: DV1600 minus Keziou_matched_long, 3 copulas x 3 tau x 2 dimensions",
+      "fgm_long_SIR": "5 comparisons: DV3200 minus Keziou_matched_long at theta >= 0.9"
+    },
+    "ties_dB": 1e-10,
+    "summary": "Mean, sample standard deviation (ddof=1), median and minimum across 20 case-level SIR scores; retain individual source scores and worst-source scores"
+  },
+  "validation": [
+    "Validate existing code locks and saved dataset hashes",
+    "Check X_centered = S_centered A_eff^T and separator coordinates",
+    "Reproduce published SNR and Amari for every endpoint with original pure-NumPy evaluation helpers",
+    "Compare direct signal-power SIR with independent covariance-quadratic-form evaluation",
+    "Check correlated-interference, exact recovery, row scaling and permutation cases",
+    "Verify all source, code and manuscript fingerprints unchanged after analysis"
+  ],
+  "execution": "CPU float64, one BLAS thread, below-normal priority on Windows, no torch or CUDA import"
+}

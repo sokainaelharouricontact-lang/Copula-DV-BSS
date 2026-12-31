@@ -1,0 +1,54 @@
+{
+  "created_utc": "2026-12-20T14:45:17.108536+00:00",
+  "status": "retrospective_reanalysis",
+  "metric": "snr_db",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "targets": [
+    "FGM",
+    "Gaussian",
+    "AMH"
+  ],
+  "contrasts": [
+    "FGM minus Gaussian",
+    "FGM minus AMH"
+  ],
+  "tests": [
+    "two-sided paired t-test",
+    "two-sided exact Wilcoxon signed-rank test"
+  ],
+  "holm_family_size": 4,
+  "holm_scope": "Both tests for both contrasts jointly; no additional target contrasts or metrics in this family.",
+  "alpha": 0.05,
+  "intervals": "Pointwise 95% Student-t confidence intervals for the mean paired differences, not simultaneous intervals.",
+  "missing_or_error_rows": "Stop; no deletion or imputation.",
+  "training": "None; read archived results only.",
+  "prespecified": false,
+  "source_hashes": {
+    "article5_2/article5_2/Exp12_bad_copula/results_exp12_bad_copula.csv": "aec447db5bcba3e6fb8fbc1c70062e0a6def59aa2bd7bdb7f988f678614b94a2",
+    "article5_2/article5_2/Exp12_bad_copula/summary_exp12_bad_copula.csv": "0878fb344bf94565d65331d21ded878e56086a6bab415f78cd17deeee500615b",
+    "article5_2/article5_2/Exp12_bad_copula/final_table_exp12_bad_copula.csv": "c231f5262c84c2f629d73f95ac1d8ca6964d022cb162cfcfaaf19d41ec063f34",
+    "article5_2/article5_2/Exp12_bad_copula/config_exp12.py": "4d21f53383fb12b61fe6c861847ba740a0e92b2b0b74495d636f15a31817ecd3",
+    "article5_2/article5_2/Exp12_bad_copula/run_exp12_bad_copula.py": "9a5bb8bfb6dd33d4c0a3821c9bea865a246fca27c6a762473f10aaf1be175148"
+  }
+}

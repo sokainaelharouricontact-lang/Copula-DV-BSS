@@ -1,0 +1,14 @@
+{
+  "seed": 1800000019,
+  "arm": "quantile",
+  "candidate": "true",
+  "sign_class": "native",
+  "repeat": 0,
+  "started_utc": "2026-12-08T11:33:07.726082+00:00",
+  "status": "ok",
+  "DV_test": -0.008922398090362549,
+  "DV_fit": 0.007855236530303955,
+  "seconds": 4.250660700000481,
+  "state_sha256": "97cfa414dfa65fe695235b5ce30ce92d43f63175921b7b2d4afabe6a11aceacd",
+  "finished_utc": "2026-12-08T11:33:11.998545+00:00"
+}

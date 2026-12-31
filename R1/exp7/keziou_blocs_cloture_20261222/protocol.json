@@ -1,0 +1,99 @@
+{
+  "name": "Exp7 paired closure: fresh Copula-DV and blocked Keziou",
+  "version": 2,
+  "date": "2026-12-22",
+  "expected_fits": {
+    "fgm": 400,
+    "strong": 720,
+    "total": 1120
+  },
+  "query_block_rows": 256,
+  "cpu_threads": 1,
+  "required_gpu": "RTX 2060",
+  "fgm": {
+    "dtype": "float32",
+    "cdf": "historical",
+    "lr": 1.0,
+    "power": 0.8,
+    "min_updates": 30
+  },
+  "strong": {
+    "dtype": "float64",
+    "cdf": "forward",
+    "lr": 0.03,
+    "power": 0.0,
+    "min_updates": 60,
+    "setting": "forward_003"
+  },
+  "strong_precision_reason": "Keep the precision of the independently frozen audit setting. Float32 is a separate diagnostic, not asserted unusable, not chosen by test SNR. No automatic precision switch.",
+  "data": "560 immutable paired datasets in jobs.json. Same original generators, 20 seeds/cell, N4000 and identity start after native preprocessing. FGM10 theta levels D2. Strong3 families x3 tau xD2/D5. Scores on fitting realizations; no new validation/test split. archived_budgets are estimation inputs only, never runtime budgets.",
+  "reuse": "All historical results retained as archived. Reuse FastICA and critic/clipping diagnostics only in the new comparison; fresh DV supplies both the scores and time budgets. No archived runtime fallback.",
+  "stopping": "DV fixed800/3200 FGM, fixed1600 strong (also endpoint800). Keziou min30 FGM/min60 strong, then first completion beyond new DV maximum fitting time. With a failed DV extension use available short endpoint; if DV supplies no endpoint retain only fixed Keziou results. No SNR-based stopping or selection.",
+  "timing": "Both methods: synchronized GPU wall intervals including whitening/standardization, input transfer, initialization and updates. Exclude imports, source generation, independent warm-up, extra separator copies/archival, external diagnostics and disk I/O. Record complete worker/session costs separately. Each pair executes DV then Keziou in fresh sequential processes on the same GPU; restart may span sessions, timestamps retained. Keziou budgets come only from the paired newly timed DV file with matching dataset hash.",
+  "reference_warmup": "Prepare supplied-density machinery on three fixed interior points before fitting, without training data or fitting. Record warm-up cost separately.",
+  "numerical_validation": {
+    "fgm": "N257 primitives and composite gradient vs dense in float32/64. N4000 seed0 theta0/0.9/0.999: blocked64 first30 states vs archived dense64 <=1e-7; blocked32 vs64 SNR<=0.05dB and Amari<=1e-5. Stop rather than relax thresholds or switch precision automatically.",
+    "strong": "N257 D2/D5, all three families and tau0.4/0.55/0.7: blocked64 vs dense64 forward gradient rtol1e-8 atol1e-9. Reproduce six archived audit seed221200711 trajectories at tau0.55,60 updates, max state error1e-7. Reflection gradient gate1e-8 on three configurations. Three float32-vs64 60-update diagnostics report finite/nonfinite results and recovery differences without changing production precision.",
+    "scope": "Small-N and selected-case controls, not a universal equivalence guarantee. Numerical gates require explicit future execution; preparation tests do not execute them. Separate locks by part; no relock.",
+    "dv": "Fresh timed DV vs archived separators and objectives on three FGM and six strong pilot cases: W absolute1e-5, objective1e-4. Required before part lock; never silently accept divergence or switch to old scores."
+  },
+  "failure": "Preserve traceback, partial traces and existing terminal results. Continue after numerical/OOM errors, crash or timeout. Stop on integrity, dependency, environment or programming errors. No automatic retry, deletion, modified seed or optimization budget. STOP_AFTER_RUN stops between cases.",
+  "statistics": {
+    "fgm_primary_SNR": "20 paired tests: ten theta x fixed30/matched_short, one Holm family, as S6.",
+    "fgm_secondary_Amari": "Separate Holm20 over the same endpoints.",
+    "fgm_long": "Separate Holm5 families: DV3200 minus matched_long SNR; same Amari; Keziou matched_long minus fixed30 SNR.",
+    "strong_primary": "Separate Holm18 for SNR and Amari: DV1600 minus Keziou matched_long.",
+    "strong_secondary": "Separate Holm18 families for DV800 minus matched_short SNR/Amari, new minus historical Keziou matched_long SNR/Amari, and Keziou matched_long minus fixed60 SNR.",
+    "missing": "Inferential p-values and pointwise95% t intervals only with 20 valid pairs. Keep missing planned slots as computational p=1 for correction, display missing tests as NA. No failure imputation; incomplete groups descriptive.",
+    "interpretation": "New-vs-historical Keziou contrasts combine CDF, step, blocking and number of updates; they do not isolate a single cause. Different source/mixing realizations across theta do not by themselves establish independence of common-seed groups.",
+    "retained_DV": "Archived diagnostics/clipping retained separately; fresh fixed endpoints supply paired comparisons and prolongation gains. Old numerical results must not be mixed with new runtimes.",
+    "oracle": "Best observed Keziou SNR within each matched horizon is an explicit retrospective bound, never the practical estimator. Original S6 full-trajectory oracle diagnostic is retained separately for comparability.",
+    "fgm_DV_prolongation": "Separate Holm5 over fresh DV3200 minus DV800 SNR; pointwise intervals, no use of archived DV in new paired tests.",
+    "strong_DV_prolongation": "Separate Holm18 over fresh DV1600 minus DV800 SNR."
+  },
+  "integration": "Reconcile Table9 and S18-S21 using fresh paired DV/Keziou. Archived results and critic/clipping diagnostics remain distinctly identified; no article edit before results. Strong block uses fresh DV and blocked audited Keziou plus archived FastICA.",
+  "expected_datasets": {
+    "fgm": 200,
+    "strong": 360,
+    "total": 560
+  },
+  "worker_timeout_seconds": {
+    "dv": 300,
+    "keziou": 900
+  },
+  "amendment": "Fresh DV fits were used for matched-time comparisons.",
+  "dv": {
+    "fgm": {
+      "dtype": "float32",
+      "batch": 1024,
+      "hidden": 128,
+      "lr": 0.001,
+      "milestones": [
+        300
+      ],
+      "critic_steps": 1,
+      "torch_seed": 42,
+      "copula_seed": 1234,
+      "record_every": 20,
+      "initialization": "identity after original whitening",
+      "clip": 8.0,
+      "updates": "800;3200 for theta>=0.9"
+    },
+    "strong": {
+      "dtype": "float32",
+      "batch": 1024,
+      "hidden": 128,
+      "lr": 0.001,
+      "milestones": [
+        1400
+      ],
+      "critic_steps": 3,
+      "torch_seed": 42,
+      "copula_seed": 1234,
+      "record_every": 20,
+      "initialization": "identity after original whitening",
+      "clip": 8.0,
+      "updates": "1600 with endpoint800"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "classification": "Retrospective analysis of existing results; no training or selection of configurations.",
+  "experimental_unit": "Data seed, paired across variants; seeds 0 through 19.",
+  "primary_family": "Three full-minus-ablation SNR comparisons at D=2; two-sided paired t tests with Holm across three hypotheses.",
+  "sensitivity_family": "Same three SNR contrasts by exact Wilcoxon signed-rank test; Holm separately across three hypotheses.",
+  "degenerate_case": "All-zero clipping differences are reported explicitly; p=1 is assigned for multiplicity bookkeeping, not a fitted t statistic.",
+  "intervals": "Pointwise 95% t intervals for paired mean differences. Simultaneous Bonferroni intervals for three primary contrasts also archived.",
+  "secondary_metrics": "Amari, MSE and matched correlation remain descriptive in the manuscript. Nine secondary t contrasts have a separate Holm correction in the archive.",
+  "secondary_normalization_family": "Two SNR comparisons (normalization on minus off) at D=2 and D=5, Holm across dimensions.",
+  "estimator_family": "Four SNR contrasts (DV minus NWJ or InfoNCE P/Q at D=2 or D=5), as in the archived analysis.",
+  "capacity_family": "Four archived SNR contrasts, width128 minus width64 or width256 at D=2 or D=5, paired on the common seeds and Holm across four. Width64 and batch sweeps have five seeds; widths128/256 have twenty.",
+  "conditioning": "B is in whitened coordinates. Every recorded iteration 0..800 is included. Relative sigma thresholds: sqrt(eps_float32), 1e-3, 1e-2; numerical rank threshold D*eps_float32.",
+  "frequency_intervals": "Two-sided exact 95% binomial interval within each 20-seed group, no pooling across correlated groups.",
+  "quantile": "Empirical tenth percentile using linear interpolation; minima and correlations are descriptive.",
+  "conditioning_association": "Spearman association of final SNR with maximum condition number across iterations; descriptive, not causal.",
+  "scope": "Complete component ablation only in bivariate Laplace-tanh FGM. D=5 adds normalization and estimator diagnostics with pairwise FGM theta=0.09; not fixed dependence strength or a full multifactor ablation.",
+  "selection": "Archived final 800-update iterates, no selection using true-source SNR.",
+  "software": {
+    "python": "3.10.4",
+    "numpy": "1.23.5",
+    "pandas": "2.2.3",
+    "scipy": "1.14.1",
+    "matplotlib": "3.10.1"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "name": "exp7_part2_strong_tail_dependence_selected_schedule",
+  "prepared_utc": "2026-12-20",
+  "comments": {
+    "R4.4": "Evaluate Clayton, Gumbel and Student-t with Kendall tau 0.4-0.7; report Amari (and SIR) as functions of tau; more seeds and corrected paired tests; ICA already reaches 18-26 dB in the weak FGM regime.",
+    "R4.1": "Sources created by FGM rank rearrangement mirror the reference construction; add latent-variable dependence.",
+    "R1-E2": "Add at least one other number of sources (e.g. 5) and other source generators.",
+    "R4.2/R2/R3": "Direct copula-divergence baseline at matched time budgets; convergence under increasing budgets."
+  },
+  "design": {
+    "families": [
+      "clayton",
+      "gumbel",
+      "student_t4"
+    ],
+    "kendall_tau": [
+      0.4,
+      0.55,
+      0.7
+    ],
+    "parameters": "Clayton theta = 2 tau/(1-tau); Gumbel theta = 1/(1-tau); Student-t equicorrelation rho = sin(pi tau/2), df = 4",
+    "D": [
+      5,
+      2
+    ],
+    "N": 4000,
+    "seeds": "0-19",
+    "generator": "R1/remaining direct_sources, unchanged: latent-variable copula draws, population inverse CDFs (Laplace / tanh-normal), no empirical rank rearrangement; Table 4 mixing generator (cond < 15)",
+    "prescribed_dependence": "The family and parameter are given to Copula-DV BSS and Keziou 2014, as in the whole article (method setting, not a limitation)."
+  },
+  "E1": {
+    "CopulaDV": "Schedule selected beforehand in the independent D = 10 schedule study (R1/dv_schedule_search_D10, development seeds 300000-300004, confirmation seeds 400000-400019; also confirmed at D = 3, 5, 8, 10 in R1/dv_multidimension_validation): 3 critic updates per separator update, learning rate x0.1 after 1400 updates, 1600 updates. Same critic 3x128, Adam 1e-3, batch 1024, identity start, row normalization, gradient clip 5. entrainement_q3.py is training_search.train with the reference family and parameter as arguments. Same schedule at D = 2 and D = 5. Endpoints 400, 800, 1200, 1600 updates; separator recorded at every update.",
+    "schedule_reason": "A first attempt with the article schedule (decay after 300 updates, 3200 updates; R1/exp7/dependance_forte) was still improving by about 8 dB between 2400 and 3200 updates at D = 5 on its first 4 runs and was stopped; these 4 runs are kept.",
+    "reproduction_gate": "checks_e1: with family Gumbel and parameter 2.0, the training function reproduces the archived DV_selected separators of dv_multidimension_validation D5 seed500000 (max abs difference 1e-5) and the learning rate changes exactly after update 1400.",
+    "data_check": "tau 0.4 and 0.7: FastICA must reproduce the archived strong-block value (0.01 dB), which verifies the data. The archived article-schedule Copula-DV result at 800 updates is stored alongside for reference.",
+    "FastICA": "Same call as the strong block (classical, random_state = seed, max_iter 2000), computed for every case.",
+    "order": "D = 5 then D = 2; one fresh process per (D, family)."
+  },
+  "E2": {
+    "Keziou": "Original full-batch descent (float64, step 1/(k+1)^0.8, identity start, same reference copula and parameter). Bivariate Gumbel: original code path. Clayton, Student-t and Gumbel at D = 5: the same descent and kernel functions, with the reference log-density supplied by densites_copules.py and its score taken by the same central finite differences as the original code.",
+    "density_checks": "validate: closed-form Clayton and Student-t equal statsmodels (D = 2 and 5); symbolic Archimedean machinery reproduces closed-form Clayton; Gumbel D = 2 equals statsmodels; Gumbel D = 5 equals the mixed fifth derivative of its CDF (finite differences, relative error < 2%); bivariate masses equal 1 (2%).",
+    "gpu_checks": "Before E2: supplied-density gradient equals the original bivariate Gumbel gradient (relative 1e-5, two separators); the instrumented loop reproduces _run_keziou_ica_torch at 30 updates (1e-8); one run per family and dimension is finite.",
+    "budget": "Until the Copula-DV wall-clock time at 1600 updates of the same case, every iterate and time recorded. Endpoints: 30 updates; last iterate within the Copula-DV time at 800 updates; last iterate within the Copula-DV time at 1600 updates; best iterate chosen with the true sources (optimistic upper bound only).",
+    "timing_scope": "Keziou time includes the CPU evaluation of the supplied reference density; Copula-DV time is the method time recorded by the unchanged training function."
+  },
+  "scoring": "Fitting realization; SNR, Amari, |r|, source-aligned MSE, condition number. SIR equals SNR for these noiseless instantaneous mixtures and is not reported separately.",
+  "analysis": {
+    "cells": "18 cells = 2 dimensions x 3 families x 3 tau",
+    "primary_keziou": "Paired Copula-DV(1600) minus Keziou(at the 1600-update time), SNR and Amari, Holm over 18 each; paired Copula-DV(800) minus Keziou(at the 800-update time), Holm over 18.",
+    "primary_fastica": "Paired Copula-DV(1600) minus FastICA, SNR and Amari, Holm over 18 each.",
+    "convergence": "Copula-DV 1600 minus 800 updates (Holm over 18), runs losing more than 3 dB; Keziou long minus 30 updates (Holm over 18).",
+    "descriptive": "Copula-DV(1600) minus the Keziou best iterate chosen with the true sources."
+  },
+  "estimated_duration_hours": {
+    "E1": 3.5,
+    "E2": 3.5
+  }
+}

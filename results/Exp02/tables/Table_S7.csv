@@ -1,0 +1,6 @@
+Contrast,Δ,95% CI,p (Holm),W/L
+DV beta–parametric,2.76,"[1.05, 4.46]",0.006,18/2
+"DV–Keziou, beta",7.75,"[3.26, 12.24]",0.006,18/2
+"DV–Keziou, parametric",-3.40,"[-6.69, -0.10]",0.044,7/13
+DV beta–FastICA,9.50,"[5.04, 13.96]",0.001,19/1
+DV parametric–FastICA,6.74,"[3.14, 10.35]",0.004,17/3

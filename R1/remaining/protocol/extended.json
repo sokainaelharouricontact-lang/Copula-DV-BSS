@@ -1,0 +1,74 @@
+{
+  "status": "fixed before extended campaign fits; validation uses separate tiny numerical checks",
+  "scope": "Remaining reviewer experimental requests. Manuscript and original project remain unchanged.",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "N": 4000,
+  "preprocessing": "same observed-data centering/scaling and method-specific whitening as original project",
+  "source_access": "unmixed test sources only evaluated after fitting; no best-SNR checkpoint or sign choice for training",
+  "initialization": "original per-method defaults, recorded explicitly; never ground-truth separator",
+  "timing": {
+    "device": "CUDA for neural and kernel comparison; CPU classical runtimes reported separately",
+    "serial": "All same-device fits serial; equal-time studies also wait for the CPU TCA campaign. Fixed-update-only studies may overlap independent CPU TCA, and their times are descriptive only.",
+    "budgets_seconds": [
+      4.1553913003299385,
+      8.310782600659877,
+      16.621565201319754
+    ],
+    "selection": "last completed iterate at or before budget, never interpolation from future states",
+    "includes": "preprocessing, initialization and full update including synchronization",
+    "excludes": "recording, source scoring, process imports and one-time JIT/context warmup",
+    "wall_time_also_saved": true,
+    "warmup": "Independent throwaway normal data, actual N4000 and each tested D; full batch sizes and complete updates of every method before timing. No score enters warmup or budget choice."
+  },
+  "estimated_prior": {
+    "D": [
+      2,
+      5
+    ],
+    "generating_theta": "0.9/binomial(D,2)",
+    "variants": [
+      "separate_calibration_FGM",
+      "joint_FGM"
+    ],
+    "calibration": "independent original-generator realization seed 10000+seed; only its sources used for separate-calibration reference fit",
+    "joint": "at each separator iteration estimate theta by rank pseudo-likelihood on recovered observations, then alternate critic and separator updates with that parameter fixed",
+    "D2_extra": "joint AIC selection among independence, FGM, Gaussian, AMH and Gumbel; one fitted parameter each except independence",
+    "updates": 800,
+    "claim_limit": "joint estimation is an experimental variant, not a proof of identification; independent calibration is semi-blind information"
+  },
+  "statistics": {
+    "paired_unit": "data/mixing seed",
+    "interval": "95% paired t intervals; distributions and win counts also reported",
+    "multiple_testing": "Holm within each planned study contrast family",
+    "failures": "all retained and counted; paired statistics identify complete-pair count",
+    "no_selection": "all parameter values and source profiles are retained"
+  },
+  "limitations": "These experiments cannot establish the missing identifiability or estimator-consistency theorems. Common finite compute does not certify baseline convergence. New generated mechanisms are controlled synthetic experiments, not unknown real acoustics.",
+  "GBICA_author_port": {
+    "label": "publication authors notebook port to PyTorch, not bit-identical TF1",
+    "source": "https://github.com/wiskott-lab/gradient-based-ica-GrICA",
+    "fidelity": "all-i-vs-rest shared MINE, seven64 layers, leakyReLU.2, fixed permutations, fifty power-iteration whitening, full batch, NAdam.005, critic L2 .001/2; original notebook 2001 estimator steps cap",
+    "differences": "framework and floating point/RNG implementation; no claim of exact TensorFlow numerical parity"
+  }
+}

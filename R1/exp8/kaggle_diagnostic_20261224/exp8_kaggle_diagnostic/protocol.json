@@ -1,0 +1,128 @@
+{
+  "name": "exp8_kaggle_diagnostic_only",
+  "date": "2026-12-24",
+  "families": [
+    "gaussian",
+    "amh",
+    "gumbel"
+  ],
+  "profiles": [
+    "laplace_tanh",
+    "student_bpsk",
+    "uniform_saw",
+    "logistic_bimodal"
+  ],
+  "methods": [
+    "Keziou_full",
+    "Keziou_mini"
+  ],
+  "development_seeds": [
+    241209101,
+    241209102
+  ],
+  "validation_seed": 241209991,
+  "warmup_seed": 241209992,
+  "N": 4000,
+  "D": 2,
+  "kendall_tau": 0.3,
+  "block_rows": 256,
+  "budget_seconds": 8.310782600659877,
+  "rules": {
+    "historical": {
+      "lr": 1.0,
+      "power": 0.8
+    },
+    "constant_01": {
+      "lr": 0.1,
+      "power": 0.0
+    },
+    "constant_003": {
+      "lr": 0.03,
+      "power": 0.0
+    }
+  },
+  "expected_development_fits": 192,
+  "expected_forward_fits": 144,
+  "expected_survival_controls": 48,
+  "selection": "For each Keziou variant, minimize mean Amari on all 24 development cases at the fixed budget. Truth used for supervised development only, never for checkpoint selection. No family-specific choices.",
+  "tie_tolerance": 1e-12,
+  "tie_priority": [
+    "historical",
+    "constant_01",
+    "constant_003"
+  ],
+  "trajectory_updates": 4,
+  "trajectory_B_atol": {
+    "float64": 1e-07,
+    "float32": 0.0005
+  },
+  "primitive_tolerances": {
+    "float64": [
+      1e-10,
+      1e-09
+    ],
+    "float32": [
+      5e-06,
+      5e-05
+    ]
+  },
+  "gradient_relative_tolerance": 1e-05,
+  "metric_tolerances": {
+    "SNR_dB": 0.05,
+    "Amari": 0.0001
+  },
+  "precision": "float32 kernels/separator with float64 reference score; compare to float64 before development; stop on failed tolerances, no automatic fallback.",
+  "metrics": "SNR, correlation, legacy output-scale MSE, Amari, descriptive linear-decomposition SIR, conditioning, alignment, fitting/wall time, memory, iterates. All finite and unfavorable results retained.",
+  "stopping": "Any failed validation, missing budget endpoint, nonfinite fit, exception or OOM stops and preserves FAILED.json. No retry, exclusion, score substitution or tolerance change. All 192 successful development fits required for selection.",
+  "scope": "Diagnostic and supervised development only. No final-data seeds 0..19, no Copula-DV fitting, no final 720-fit comparison. No hypothesis testing on two seeds; pooled descriptive means are not independent repetitions.",
+  "timing": "One GPU, one CPU thread, TF32 disabled. Reuse original synchronized fitting clock including preprocessing and sampling; recording/evaluation excluded and wall cost retained. A budget-crossing iterate is never selected. Kaggle times and time-budget choices need local confirmation before RTX2060 use.",
+  "resume": "Only identical package and recorded software/GPU configuration. Run lock prevents concurrent execution. A resumed session is logged; timings remain descriptive. STOP_AFTER_RUN stops before the next fit. No automatic retries after failure.",
+  "training_config": {
+    "methods_detail": {
+      "CopulaDV": {
+        "fixed_updates": 1000,
+        "batch_size": 1024,
+        "hidden_dim": 128,
+        "lr": 0.001,
+        "milestones": [
+          300
+        ],
+        "gamma": 0.1,
+        "critic_steps": 1,
+        "clip": 8.0,
+        "gradient_clip": 5.0,
+        "torch_seed": 42,
+        "copula_seed": 1234
+      },
+      "Keziou_full": {
+        "fixed_updates": 30,
+        "batch_size": 4000,
+        "lr": 1.0,
+        "schedule_power": 0.8,
+        "dtype": "float32"
+      },
+      "Keziou_mini": {
+        "fixed_updates": 30,
+        "batch_size": 1024,
+        "lr": 1.0,
+        "schedule_power": 0.8,
+        "dtype": "float32",
+        "sampling": "Uniform subset without replacement within each update, resampled independently across updates using a dedicated torch generator seeded at 42. Full-data centering/scaling is fixed at setup; kernel bandwidths use the current subset. This is a distinct subsampled variant."
+      }
+    },
+    "budgets_seconds": [
+      4.1553913003299385,
+      8.310782600659877,
+      16.621565201319754
+    ],
+    "numerics": {
+      "query_block_rows": 256,
+      "separator_kernel_dtype": "float32",
+      "reference_score_dtype": "float64",
+      "label": "mixed32: separator/kernels float32; finite-difference target log-density score float64, cast back to float32",
+      "cdf": "historical survival orientation, unchanged",
+      "division_guard": "Same selected branch with safe denominator; no new positive floor",
+      "parameter_selection": "No outcome-based precision, CDF, bandwidth, budget or hyperparameter selection"
+    }
+  }
+}

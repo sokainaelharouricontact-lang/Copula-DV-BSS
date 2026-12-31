@@ -1,0 +1,128 @@
+{
+  "name": "exp8_profiles_fixed_updates_and_matched_time",
+  "prepared_date": "2026-12-21",
+  "scope": "Preparation only; execution requires an explicit run command. Original sources, methods and manuscript remain unchanged.",
+  "families": [
+    "gaussian",
+    "amh",
+    "gumbel"
+  ],
+  "profiles": [
+    "laplace_tanh",
+    "student_bpsk",
+    "uniform_saw",
+    "logistic_bimodal"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "N": 4000,
+  "D": 2,
+  "kendall_tau": 0.3,
+  "cond_max": 15.0,
+  "generator": "Unmodified make_multi_copula_scenario_d2 from R1/remaining/source_snapshot/experience_6/run_exp6_multi_copula.py. Rank rearrangement; original diagonally dominant mixing generator. Seeds 0--4 overlap the historical study; 5--19 extend it.",
+  "methods": [
+    "CopulaDV",
+    "Keziou_full",
+    "Keziou_mini"
+  ],
+  "methods_detail": {
+    "CopulaDV": {
+      "fixed_updates": 1000,
+      "batch_size": 1024,
+      "hidden_dim": 128,
+      "lr": 0.001,
+      "milestones": [
+        300
+      ],
+      "gamma": 0.1,
+      "critic_steps": 1,
+      "clip": 8.0,
+      "gradient_clip": 5.0,
+      "torch_seed": 42,
+      "copula_seed": 1234
+    },
+    "Keziou_full": {
+      "fixed_updates": 30,
+      "batch_size": 4000,
+      "lr": 1.0,
+      "schedule_power": 0.8,
+      "dtype": "float64"
+    },
+    "Keziou_mini": {
+      "fixed_updates": 30,
+      "batch_size": 1024,
+      "lr": 1.0,
+      "schedule_power": 0.8,
+      "dtype": "float64",
+      "sampling": "Uniform subset without replacement within each update, resampled independently across updates using a dedicated torch generator seeded at 42. Full-data centering/scaling is fixed at setup; kernel bandwidths use the current subset. This is a distinct subsampled variant."
+    }
+  },
+  "preprocessing": "The same standardized observations are supplied to all methods. External observed-data whitening is performed separately inside each timed call for all three methods, as in the historical family/profile benchmark. Both Keziou variants then apply their original internal centering/scaling once. No oracle whitening or source-based initialization.",
+  "initialization": "Identity in each method's preprocessed coordinates. No FastICA, restarts, sign selection or hyperparameter search.",
+  "reference": "Correct source-generating family and parameter for all methods. This is an oracle-reference benchmark, not calibration or joint estimation.",
+  "budgets_seconds": [
+    4.1553913003299385,
+    8.310782600659877,
+    16.621565201319754
+  ],
+  "primary_budget_seconds": 8.310782600659877,
+  "budget_origin": "Existing R1/remaining/protocol/extended.json; not chosen from results of this campaign.",
+  "trajectory": "One trajectory per case/method, continued until both the largest time budget and the fixed-update endpoint are reached. DV keeps the historical milestone 300 even beyond 1000 updates. Fixed-update and time-budget endpoints are distinct analyses. A guard of 100000 updates stops incomplete fits, never silently substitutes an endpoint.",
+  "selection": "Last finite state completed at or before each time budget. No future-state interpolation and no SNR-based checkpoint. Sources are supplied to evaluation only after all endpoint decisions are fixed.",
+  "timing": "One fresh worker process per family; all fits serial on RTX 2060. Independent full-size warmup; one PyTorch/BLAS thread, TF32 disabled. Synchronized method time includes whitening, initialization, sampling, bandwidth calculations and updates. Diagnostic recording, scoring and I/O are excluded and accounted separately; total wall time is also saved. The final budget-crossing update is counted in total cost but cannot be selected at an earlier budget.",
+  "run_order": "Family, profile, seed; rotate method order by (profile_index*20+seed) modulo 3. The same frozen order is used on resume; completed fits are not recomputed.",
+  "metrics": [
+    "SNR_dB",
+    "Amari",
+    "abs_r",
+    "MSE_legacy",
+    "SIR_linear_dB",
+    "sigma_min_B",
+    "condition_B",
+    "condition_W"
+  ],
+  "SIR_definition": "After the historical correlation-based permutation, use the known linear gain W*A_eff: target is the diagonal gain times its source; interference is the sum of off-diagonal source contributions. Report the mean component power ratio in dB. With dependent sources this is a descriptive linear decomposition, not a general BSS-Eval claim.",
+  "alignment": "Historical sign/scale/permutation alignment retained for recovery metrics. Additionally report whether its required signs preserve the reference: Gaussian allows global reflection and permutation; AMH and Gumbel at these positive parameters allow permutation but not global reflection. This diagnostic never alters training or endpoint selection.",
+  "statistics": {
+    "paired_unit": "Seed within each family/profile cell. Across cells, any pooled inference first averages differences within the 20 seed groups.",
+    "primary": "Two-sided paired t tests for DV versus each Keziou variant on SNR and Amari, at the primary budget: 12 cells x 2 comparators x 2 metrics = 48 hypotheses, one Holm family.",
+    "secondary_budgets": "Other two budgets: 96 hypotheses in a separate explicitly secondary Holm family.",
+    "fixed_updates": "DV at 1000 versus full-batch Keziou at 30: 24 hypotheses, a distinct Holm family. Mini at 30 remains descriptive.",
+    "intervals": "Pointwise 95% t intervals of paired differences, explicitly not simultaneous intervals. Raw and Holm-adjusted p-values and every paired difference are exported.",
+    "direction": "Signed differences always DV minus comparator; positive favors DV for SNR, negative favors DV for Amari.",
+    "ties": {
+      "SNR_dB": 1e-10,
+      "Amari": 1e-12
+    },
+    "success_threshold": "SNR >= 30 dB, descriptive only.",
+    "failures": "Keep failed records and partial trajectories; no automatic retries or deletion. No invented replacement scores. Descriptive summaries disclose valid/failed counts. Tests require all 20 pairs. Missing hypotheses retain their family slot at p=1 for multiplicity calculation and are marked unavailable, not reported as tested.",
+    "pooled": "Family/global summaries are descriptive; no unplanned pooled significance tests. Do not count profiles sharing a seed as independent replicates."
+  },
+  "checks": "Offline validation performs no model fitting. At a future run, numerical parity checks on independent small data precede the campaign. The 60 historical cases are rechecked at fixed endpoints against the archived SNR/Amari; tolerances 0.01 dB and 1e-6. A mismatch is saved and stops the campaign. The old results are never silently combined with a different protocol.",
+  "reproducibility": "Frozen SHA256 manifest of code, protocol, imported source files and historical CSVs. Per-case generated data hashes and arrays, all separator states, timing traces, environments and errors are archived.",
+  "resume": "STOP_AFTER_RUN is checked before the next method. Successful or already failed records are not rerun. After any error, inspect the error and explicitly resolve the stop request; no automatic error retry.",
+  "expected_cases": 240,
+  "expected_fits": 720,
+  "timed_compute_seconds_lower_estimate": 11967.526944950223,
+  "duration_limit": "Estimate, not a deadline or measured duration. Logging, boundary updates, numerical checks, warmup, and a fixed endpoint taking longer than the largest time budget can increase wall time."
+}

@@ -1,0 +1,21 @@
+{
+  "name": "exp2_shared_factor_table4_mixing",
+  "prepared_utc": "2026-12-18",
+  "question": "Reviewer 4, comment 1(d): recovery of sources whose dependence comes from a shared latent factor, under the Table 4 mixing and initialization.",
+  "seeds": "1830000000-1830000019 (the confirmation seeds of Supplementary Section S2.2)",
+  "sources": "S1 = 0.6 Z + e1, S2 = 0.9 Z + e2 (Z, e1 Laplace(0, 1/sqrt 2), e2 uniform on [-sqrt 3, sqrt 3]); training stream 20 and held-out test stream 21, identical to the archived confirmation.",
+  "references": "Archived external calibration of the confirmation, read only: empirical beta from 4000 calibration ranks, and the parametric family and parameter selected on independent calibration data.",
+  "changes_from_S2_2": {
+    "mixing": "Historical Table 4 generator (eye + 0.45 U(-1,1) off-diagonal, diagonal 1 + 0.25 U(-1,1), cond < 15), drawn from the same per-seed stream (seed, 10) as the dense matrices.",
+    "start": "Single identity start in whitened coordinates for Copula-DV BSS and Keziou; no candidates, no selection."
+  },
+  "methods": {
+    "DV_beta / DV_parametric": "Copula-DV BSS with the archived fit_dv (800 updates, width 128, batch 1024, Adam 1e-3, torch seed = seed, copula seed = seed + 100000).",
+    "Keziou_beta / Keziou_parametric": "Adapted Keziou (beta_adapter.fit), time cap = the larger of the two DV fit times of the seed, last iterate within the cap.",
+    "FastICA": "random_state = seed, max_iter 2000, tol 1e-4, on the whitened training data."
+  },
+  "evaluation": "Held-out test sources; SNR and Amari as in S2.2. True sources never used for fitting.",
+  "analysis": "Mean +/- SD; paired contrasts DV beta - DV parametric, DV - Keziou (each reference), DV - FastICA (each reference); pointwise 95% t intervals, Holm over the five contrasts.",
+  "reporting": "Primary shared-factor result in the main text; the archived dense-mixing, eight-candidate confirmation is kept in the supplement as a robustness check.",
+  "estimated_duration_minutes": 15
+}

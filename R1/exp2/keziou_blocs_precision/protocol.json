@@ -1,0 +1,62 @@
+{
+  "name": "exp2_keziou_blocked_float32_float64",
+  "date": "2026-12-22",
+  "scope": "Table 4 FGM benchmark only. Reuse archived observations and mixing matrices. No other method, matched-time study, latent-factor study or manuscript is changed.",
+  "N": 4000,
+  "D": 2,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "dtypes": [
+    "float64",
+    "float32"
+  ],
+  "checkpoints": [
+    30,
+    60,
+    120
+  ],
+  "expected_trajectories": 40,
+  "expected_endpoints": 120,
+  "theta_pair": 0.9,
+  "initialization": "identity",
+  "learning_rate": 1.0,
+  "schedule_power": 0.8,
+  "cpu_threads": 1,
+  "interop_threads": 1,
+  "tf32": false,
+  "block_rows": 256,
+  "blocked_operations": [
+    "_copula_density_t",
+    "_grad_copula_t"
+  ],
+  "preserved": "Original marginal CDF and its derivative, bandwidth rules, reference FGM density and gradient, centering/scaling, all 4000 observations, schedule, identity initialization. No whitening, row normalization, CDF reflection or subsampling is added.",
+  "float32_guard": "The original kernel-positive branch is retained in each dtype. Division uses denominator 1 on unselected branches to avoid constructing 0/0; there is no new positive density floor. The copied block helper is identical to the one validated in Exp1.",
+  "order": "Seed order 0 to 19. Alternate precision order by seed parity. Every trajectory reaches 120 updates; all three endpoints are recorded without selection.",
+  "data": "R1/outputs/datasets/D2_seed{seed}.npz; S_np, X_np, A_true_np and A_eff_np are reused, not regenerated.",
+  "archives": "R1/outputs/runs/D2_seed{seed}_Keziou_full_b1024_h128_lr1.0_p0.8; states.npz contains separators expressed in archived X coordinates, including internal rescaling.",
+  "timing": "Synchronized CUDA. Method time includes input conversion, internal standardization, identity initialization, updates and final output transfer. Intermediate endpoint exports, trajectory recording, evaluation and file I/O are excluded. Operational wall time and CUDA memory peaks are recorded separately. Original dense times are historical measurements, not a concurrent dense/block benchmark.",
+  "validation": "Check input hashes, dense/block density and gradients in both precisions on an independent small dataset, and eight-update parity with the native method at theta=0.9. During the campaign compare every float64 trajectory separator with the archive (max error <=1e-8) and each endpoint SNR (error <=1e-5). Stop on any violation. Float32 deviations are reported, never used for case selection or tuning.",
+  "statistics": "All individual metrics and paired float32-minus-float64 differences; pointwise 95% Student intervals and paired t tests with Holm jointly over 2 metrics (SNR, Amari) x 3 endpoints = 6 tests. For each precision separately, recompute the existing Table 4 family of 20 tests: Copula-DV FGM versus nine Table 4 comparators plus Keziou120, SNR and Amari. Keziou60 remains descriptive budget sensitivity. Report wins/losses/ties (exact zero). No equivalence claim from non-significance.",
+  "failures": "Preserve all outcomes. Stop after any error; no retry or deletion. STOP_AFTER_RUN stops after the current 120-update trajectory. Reuse completed trajectories on explicit resume. Orphan partial files block automatic resume for the affected case.",
+  "outputs": "Separate results, trajectories, logs, summaries, paired differences, tests and integrity audits. Original methods, studies, manuscripts and results remain untouched."
+}

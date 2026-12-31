@@ -1,0 +1,89 @@
+{
+  "utc": "2026-12-09T11:33:22.579636+00:00",
+  "calibration_sha256": "5c308a62a4781f68e6f5a6c9edf86ac0f27fb0625f1c971c3db431266fff38cc",
+  "candidates": [
+    {
+      "family": "independence",
+      "parameter": 0.0,
+      "parameters": 0,
+      "fit_loglik": 0.0,
+      "AIC": 0.0,
+      "validation_mean_logpdf": 0.0,
+      "seconds": 7.850000110920519e-05
+    },
+    {
+      "family": "fgm",
+      "parameter": 0.8601565135882585,
+      "parameters": 1,
+      "fit_loglik": 181.9923971496857,
+      "AIC": -361.9847942993714,
+      "validation_mean_logpdf": 0.046341398921439535,
+      "seconds": 0.0018749000009847805
+    },
+    {
+      "family": "gaussian",
+      "parameter": 0.33365467644960134,
+      "parameters": 1,
+      "fit_loglik": 234.58820765990436,
+      "AIC": -467.1764153198087,
+      "validation_mean_logpdf": 0.05812781825644021,
+      "seconds": 0.011280799999440205
+    },
+    {
+      "family": "student_t4",
+      "parameter": 0.2932982038272953,
+      "parameters": 1,
+      "fit_loglik": 198.92254092809463,
+      "AIC": -395.84508185618927,
+      "validation_mean_logpdf": 0.043972205250051445,
+      "seconds": 0.3906589999987773
+    },
+    {
+      "family": "clayton",
+      "parameter": 0.4010664871833409,
+      "parameters": 1,
+      "fit_loglik": 190.92788335001828,
+      "AIC": -379.85576670003655,
+      "validation_mean_logpdf": 0.03962735096113745,
+      "seconds": 0.004936900000757305
+    },
+    {
+      "family": "amh",
+      "parameter": 0.7261109047948671,
+      "parameters": 1,
+      "fit_loglik": 199.25650472548767,
+      "AIC": -396.51300945097535,
+      "validation_mean_logpdf": 0.04433474596442207,
+      "seconds": 0.003889300000082585
+    },
+    {
+      "family": "gumbel",
+      "parameter": 1.2346729413522997,
+      "parameters": 1,
+      "fit_loglik": 203.92451792015916,
+      "AIC": -405.8490358403183,
+      "validation_mean_logpdf": 0.054134511299477564,
+      "seconds": 0.011199099999430473
+    }
+  ],
+  "selected": {
+    "family": "gaussian",
+    "parameter": 0.33365467644960134,
+    "parameters": 1,
+    "fit_loglik": 234.58820765990436,
+    "AIC": -467.1764153198087,
+    "validation_mean_logpdf": 0.05812781825644021,
+    "seconds": 0.011280799999440205
+  },
+  "aic_selected": {
+    "family": "gaussian",
+    "parameter": 0.33365467644960134,
+    "parameters": 1,
+    "fit_loglik": 234.58820765990436,
+    "AIC": -467.1764153198087,
+    "validation_mean_logpdf": 0.05812781825644021,
+    "seconds": 0.011280799999440205
+  },
+  "seconds_parametric": 0.42478180000034627,
+  "seconds_beta": 0.0005474999998114072
+}

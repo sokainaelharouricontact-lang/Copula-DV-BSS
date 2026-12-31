@@ -1,0 +1,222 @@
+{
+  "name": "exp1_extended_independent_benchmark",
+  "version": 2,
+  "description": "Revision R1 of Exp. 1 (independent-copula reference benchmark). Exp. 1 remains a two-source control (D=2): three source-generating profiles, 20 paired seeds, a longer Keziou budget, condition-number and SIR diagnostics, Holm-corrected paired tests and a common-device (CPU) timing pass. Larger numbers of sources are studied in the dependent-source experiments.",
+  "N": 4000,
+  "cond_max": 15.0,
+  "profiles": {
+    "A": {
+      "label": "original library order (Laplace, tanh-sinusoid, Student-t, uniform+sinusoid, noisy square wave)",
+      "indices": {
+        "2": [
+          0,
+          1
+        ],
+        "5": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    "B": {
+      "label": "second half of the library (centred chi-square, logistic, two-component Gaussian mixture, noisy sawtooth, signed exponential+sinusoid)",
+      "indices": {
+        "2": [
+          5,
+          6
+        ],
+        "5": [
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      }
+    },
+    "C": {
+      "label": "mixed heavy-tailed / discrete-like / oscillatory profiles (Student-t, noisy square wave, logistic, noisy sawtooth, signed exponential+sinusoid)",
+      "indices": {
+        "2": [
+          2,
+          4
+        ],
+        "5": [
+          2,
+          4,
+          6,
+          8,
+          9
+        ]
+      }
+    }
+  },
+  "methods": [
+    "FastICA",
+    "JADE",
+    "RADICAL",
+    "Keziou 2014 (30 it.)",
+    "Keziou 2014 (120 it.)",
+    "DV-ICA",
+    "ANICA-linear",
+    "DDICA",
+    "GB-ICA",
+    "Copula-DV BSS (theta=0)"
+  ],
+  "blocks": {
+    "replication": {
+      "purpose": "Reproduce the published Table 3 (D=2, profile A, seeds 0-4) with the original configuration and original torch-seed policy.",
+      "D": [
+        2
+      ],
+      "profiles": [
+        "A"
+      ],
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "methods": [
+        "FastICA",
+        "JADE",
+        "RADICAL",
+        "Keziou 2014 (30 it.)",
+        "DV-ICA",
+        "ANICA-linear",
+        "DDICA",
+        "GB-ICA",
+        "Copula-DV BSS (theta=0)"
+      ],
+      "device": "cuda",
+      "torch_seed_policy": "original"
+    },
+    "main": {
+      "purpose": "Extended paired benchmark: D=2, three source profiles, 20 seeds, Keziou with 30 and 120 iterations.",
+      "D": [
+        2
+      ],
+      "profiles": [
+        "A",
+        "B",
+        "C"
+      ],
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "methods": "all",
+      "device": "cuda",
+      "torch_seed_policy": "per_seed"
+    },
+    "cpu_timing": {
+      "purpose": "Common-device runtime: every method executed on the same CPU with a fixed number of threads.",
+      "D": [
+        2
+      ],
+      "profiles": [
+        "A"
+      ],
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "methods": [
+        "FastICA",
+        "JADE",
+        "RADICAL",
+        "Keziou 2014 (30 it.)",
+        "DV-ICA",
+        "ANICA-linear",
+        "DDICA",
+        "GB-ICA",
+        "Copula-DV BSS (theta=0)"
+      ],
+      "device": "cpu",
+      "torch_seed_policy": "per_seed"
+    }
+  },
+  "execution_order": [
+    [
+      "replication",
+      2,
+      "A"
+    ],
+    [
+      "main",
+      2,
+      "A"
+    ],
+    [
+      "main",
+      2,
+      "B"
+    ],
+    [
+      "main",
+      2,
+      "C"
+    ],
+    [
+      "cpu_timing",
+      2,
+      "A"
+    ]
+  ],
+  "cpu_threads": 6,
+  "statistics": {
+    "reference_method": "Copula-DV BSS (theta=0)",
+    "primary_metric": "SNR(dB)",
+    "secondary_metrics": [
+      "Amari",
+      "SIR(dB)"
+    ],
+    "tests": [
+      "two-sided paired t-test",
+      "two-sided Wilcoxon signed-rank test"
+    ],
+    "multiplicity": "Holm correction across the comparisons of the reference method with every other method, separately within each (D, profile) cell and within each pooled D",
+    "alpha": 0.05,
+    "equivalence": {
+      "comparison": [
+        "Copula-DV BSS (theta=0)",
+        "DV-ICA"
+      ],
+      "metric": "SNR(dB)",
+      "margin_db": 3.0,
+      "test": "TOST with two one-sided paired t-tests at alpha=0.05 (90% CI inside the margin)"
+    }
+  },
+  "fixed_rules": [
+    "The design above is frozen before any new fit; protocol_lock.json stores its SHA256 and the SHA256 of all code files.",
+    "Mixing matrices come from the original generator (diagonal 1+0.25U(-1,1), off-diagonal 0.45U(-1,1), cond(A)<15); no extra rotation and no selection of easy mixtures.",
+    "Reference sources are used only after training, for the metrics. DV-ICA and Copula-DV BSS receive S only to log monitoring curves; return_best=False everywhere, so no checkpoint is selected with the sources.",
+    "Every result, including failures, is kept. A failed fit is never replaced by a better repetition.",
+    "Runs are executed one at a time on the GPU; no other GPU job must run during the campaign."
+  ],
+  "scope_note": "D=5 was considered and deliberately excluded before any fit: Exp. 1 is an independence control, and the effect of the number of sources is studied in the dependent-source experiments."
+}

@@ -1,0 +1,27 @@
+{
+  "purpose": "Targeted FGM separator-gradient audit; no separation or critic training; no modification of protected methods or previous outputs.",
+  "seeds": [
+    1800000000,
+    1800000009,
+    1800000019
+  ],
+  "contexts": [
+    "true fixed value-space critic repeat0",
+    "FastICA fixed value-space critic repeat0",
+    "identity trajectory epoch400",
+    "identity trajectory epoch800"
+  ],
+  "data": "Continuous FGM(.9), raw Laplace(scale1), tanh(.8Normal+.4sinPhase); archived paired-rank/quantile preprocessing and centering held fixed. Quantile-arm archives only. No context selection using SNR.",
+  "gradients": "Two independent row-angle derivatives. Both P and Q paths depend on B. Original clipped DV objective, shared ranks vs independent population-marginal reference. Reference quantiles and conditional velocities computed by numerical integration, not claimed exact.",
+  "batches": [
+    256,
+    1024,
+    4096
+  ],
+  "repeats": 32,
+  "population_levels": "KL: Sobol8192/quad256 and Sobol16384/quad512; central steps0.002 and0.001radians. Independent second scramble at fine level. Fixed-critic population:16384/32768 and second scramble. Numerical variation is not a rigorous error bound.",
+  "reference_tables": "8193/quad256 then16385/quad512;128phase tanh law131073 points; pure projections analytic. Quantile velocity E[dZ/dangle|Z=z], with centering derivative included.",
+  "direction_checks": "Fixed angular steps0.001 and0.005 along negative normalized mean minibatch gradient, using batch4096; both integration scrambles retained. Diagnostic gradient step, not a recreation of Adam.",
+  "reporting": "All individual values, biases vs fixed critic and vs KL, RMSE, pointwise Monte-Carlo CIs conditional on critic, angles when gradient resolved, finite-difference checks, numerical precision, archive hashes, limitations. No hypothesis selection, no success guarantee. Actual archived critics reused, no oracle target selection.",
+  "compute": "Python3.10, CPU1thread, PYTHONDONTWRITEBYTECODE=1, serial. Stop on runtime error; preserve partial outputs."
+}

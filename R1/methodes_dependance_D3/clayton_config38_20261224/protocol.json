@@ -1,0 +1,141 @@
+{
+  "name": "Section 3.11 (R4.2, R4.4): comparison with BCA and TCA at D=3 and D=6, two dependence regimes as in Section 3.8",
+  "scenarios": [
+    "clayton_055",
+    "clayton_070",
+    "quadratic"
+  ],
+  "regimes": {
+    "clayton_055": "strong",
+    "clayton_070": "strong",
+    "quadratic": "weak"
+  },
+  "seeds": [
+    1912241000,
+    1912241001,
+    1912241002,
+    1912241003,
+    1912241004,
+    1912241005,
+    1912241006,
+    1912241007,
+    1912241008,
+    1912241009,
+    1912241010,
+    1912241011,
+    1912241012,
+    1912241013,
+    1912241014,
+    1912241015,
+    1912241016,
+    1912241017,
+    1912241018,
+    1912241019
+  ],
+  "seed_note": "Same 20 seeds for D=3 and D=6 (different data since D differs). At D=3 the data are identical to generateur_commun_20261224 (checked in validate); seed 1912241000 at D=3 was seen in its pilot and diagnostic. The first D=6 seed is run first as a pilot ('run 1 6') and stays in the campaign.",
+  "data": "generateur_commun_20261224/campagne.py make_data (read-only): make_dense_mixing_matrix(3, stream [seed,1], cond_max 15); sources sqrt3*(2U-1) from the Clayton chain, stream [seed,2], N 4000; test N 4000 stream [seed,4]; whitening of Experiments 1-2.",
+  "copula_dv_strong": {
+    "num_epochs": 1600,
+    "batch_size": 1024,
+    "hidden_dim": 128,
+    "lr": 0.001,
+    "milestones": [
+      1400
+    ],
+    "critic_steps": 3,
+    "return_best": false,
+    "torch_seed": 42,
+    "copula_seed": 1234,
+    "verbose": false
+  },
+  "copula_dv_weak": {
+    "num_epochs": 1600,
+    "batch_size": 1024,
+    "hidden_dim": 128,
+    "lr": 0.001,
+    "milestones": [
+      300
+    ],
+    "critic_steps": 1,
+    "return_best": false,
+    "torch_seed": 42,
+    "copula_seed": 1234,
+    "verbose": false
+  },
+  "keziou_strong": {
+    "setting": "forward_003",
+    "cdf": "increasing (u -> 1-u, dF -> -dF, bandwidths unchanged)",
+    "step": "constant 0.03",
+    "dtype": "float64",
+    "query_block_rows": 256,
+    "start": "identity",
+    "min_updates": 60,
+    "stopping": "first update beyond the paired Copula-DV fitting time",
+    "primary_endpoint": "last state within the paired Copula-DV time",
+    "secondary_endpoint": "60 updates"
+  },
+  "keziou_weak": {
+    "setting": "Experiments 1-2",
+    "cdf": "historical survival convention",
+    "step": "1/(k+1)^0.8",
+    "dtype": "float32",
+    "query_block_rows": 256,
+    "start": "identity",
+    "min_updates": 120,
+    "stopping": "first update beyond the paired Copula-DV fitting time",
+    "primary_endpoint": "last state within the paired Copula-DV time",
+    "secondary_endpoints": "30 and 120 updates"
+  },
+  "baselines": {
+    "bca": "OnlineBCA, authors' code, 20 passes, seed 42",
+    "tca": "authors' code under Octave",
+    "fastica": "independence reference, random_state=seed, max_iter 2000, tol 1e-4"
+  },
+  "statistics": "Use the 19 confirmation seeds for Tables 12 and S34. The full 20-seed summaries include the setting-selection seed.",
+  "interpretation_rules": "Configuration per regime follows the rule fixed beforehand in Section 3.8; the failure of the default configuration in the strong regime (pilot of generateur_commun_20261224) is reported. The quadratic tree is the fair control for BCA/TCA (their conditions hold in the samples), not an answer to R4.4. No SNR-based selection, no restart, no reseeding.",
+  "dimensions": [
+    3,
+    6
+  ],
+  "bca": "OnlineBCA(D, D), authors' code, 20 passes, seed 42",
+  "corner_diagnostic": "Pair-corner occupancy of the true sources: for every pair, share in each of the 4 corner cells (10% x 10%); independence 0.01. Replaces the 8-cell D=3 diagnostic, which is not meaningful at D=6.",
+  "methods": [
+    "dv",
+    "keziou",
+    "bca",
+    "tca",
+    "fastica",
+    "dv_joint"
+  ],
+  "confirmation_seeds": [
+    1912241001,
+    1912241002,
+    1912241003,
+    1912241004,
+    1912241005,
+    1912241006,
+    1912241007,
+    1912241008,
+    1912241009,
+    1912241010,
+    1912241011,
+    1912241012,
+    1912241013,
+    1912241014,
+    1912241015,
+    1912241016,
+    1912241017,
+    1912241018,
+    1912241019
+  ],
+  "joint_estimation": {
+    "every_updates": 25,
+    "keep_batches": 8,
+    "dev_seed": 1912249100,
+    "description": "Copula-DV BSS with the copula parameter estimated jointly with the separator: family and chain structure known, parameter unknown. Same configuration, budget, seeds and identity start as dv. The original run_copula_dv is unchanged; its reference-batch builder is wrapped. Estimate on the first recovered mini-batch, then every 25 separator updates on the last 8 recovered mini-batches (about 8192 outputs). Clayton chain: mean absolute Kendall tau of adjacent output pairs, clipped to [0.02, 0.95]. Quadratic chain: theta = 25 * mean_k mean_i q(u_i,k-1) q(u_i,k), clipped to [-1, 1] (population moment identity E[q(U)^2] = 1/5; no unbiasedness claim for empirical ranks and clipped estimates).",
+    "development": "Exploratory test on the separate seed 1912249100 (outputs/test_dv_joint): final estimates approached the generating values in five of six pilot cases; convergence is not established; D=6 Clayton 0.70 estimate 0.540 vs 0.70. No setting chosen after the test; the design is the one tested."
+  },
+  "amendment_20261224_joint": "Author's decision after 66 results of the five original methods (D=3 Clayton 0.55, 10-11 seeds; D=6 pilot seed) and after the exploratory joint-estimation test on a separate seed: add dv_joint to every case; existing results unchanged. Pre-declared analysis: primary on 19 confirmation seeds 1912241001-019 (seed 1912241000 was the development/pilot seed), complement on all 20 seeds. Families with Holm, SNR and Amari separately: F1 dv minus Keziou/BCA/TCA/FastICA (strong 16, weak 8); F2 dv_joint minus the same (strong 16, weak 8); F3 dv minus dv_joint (6). BCA/TCA third-party code (.py/.m files, not the Octave installation) fingerprinted at validate in outputs/third_party_manifest.json and checked at analyze. Wording: the quadratic chain fills the pairwise corner regions and is closer to the BCA assumptions; this does not certify every BCA condition at D=6.",
+  "analysis_scope_note": "The analysis amendment follows 66 existing results. The primary 19-seed subset excludes the original pilot but is not an entirely unseen confirmatory cohort. Legacy output identifiers confirm19 are retained for compatibility.",
+  "timing_scope_note": "Keziou time cap is paired to dv (exact reference), not dv_joint. Joint estimation cost is included in its measured fitting time; joint-versus-Keziou is not a matched-time comparison."
+}

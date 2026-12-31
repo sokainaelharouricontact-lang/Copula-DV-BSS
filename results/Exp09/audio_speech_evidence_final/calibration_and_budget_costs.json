@@ -1,0 +1,89 @@
+{
+  "references": {
+    "speech_unmodulated": {
+      "rho": 0.003183909723379227,
+      "seconds": 0.08616790000087349,
+      "calibration_inputs": [
+        "a51623433911192d0105d8f886e1d22af83c37b5ab203afb878f4873f8c60f94",
+        "632ca7121590d36e14f0d787b5a12bc9a67ce2f7210252e575c9af6f2185bf63"
+      ]
+    },
+    "speech_shared_gain": {
+      "rho": 0.00601697082421736,
+      "seconds": 0.07613950000086334,
+      "calibration_inputs": [
+        "a51623433911192d0105d8f886e1d22af83c37b5ab203afb878f4873f8c60f94",
+        "632ca7121590d36e14f0d787b5a12bc9a67ce2f7210252e575c9af6f2185bf63"
+      ]
+    }
+  },
+  "budgets": {
+    "T_seconds": 9.23579889996472,
+    "budgets_seconds": [
+      4.61789944998236,
+      9.23579889996472,
+      18.47159779992944
+    ],
+    "calibration_fit_seconds": [
+      9.23579889996472,
+      9.282690600033675,
+      9.144174800094333
+    ],
+    "scores_used": false,
+    "protocol_sha256": "df758ac43f5d1c11ce01d2ded3782730924df5db2db2416ce069e73d3699c625",
+    "source_protocol_sha256": "292331f6b10064367bae5025c6aa21fc2b57d269427d18846a3d79bb37abf079",
+    "reused_from": "GITHUB_ROOT\\R1\\SOUMISSION_R1\\audio_experience_7\\revision\\outputs\\budgets_frozen.json"
+  },
+  "pilot_estimate": {
+    "expected_fits": 1000,
+    "extrapolated_worker_hours": 10.981009776111913,
+    "planning_hours_with_overhead": [
+      12.079110753723105,
+      16.47151466416787
+    ],
+    "reused_completed_speech_pilot": [
+      {
+        "path": "GITHUB_ROOT\\R1\\SOUMISSION_R1\\audio_experience_7\\revision\\outputs\\pilot\\calibration_speech_shared_gain_p01_s00_AMUSE",
+        "result_sha256": "4c7996cc749145780790b9f241edfbd42118256ea7d003a4453f3a5ab3b58242"
+      },
+      {
+        "path": "GITHUB_ROOT\\R1\\SOUMISSION_R1\\audio_experience_7\\revision\\outputs\\pilot\\calibration_speech_shared_gain_p01_s00_DV_calibration",
+        "result_sha256": "3bb5281c74e0f350516c4466e40a216e832598c7dfd2730d8bcb6e35a0311aa0"
+      },
+      {
+        "path": "GITHUB_ROOT\\R1\\SOUMISSION_R1\\audio_experience_7\\revision\\outputs\\pilot\\calibration_speech_shared_gain_p01_s00_DV_independence",
+        "result_sha256": "e912cfa4a4ab6d55bf3e0bd26439598183298d1b0ba1f4dce3800f4a1d0eecad"
+      },
+      {
+        "path": "GITHUB_ROOT\\R1\\SOUMISSION_R1\\audio_experience_7\\revision\\outputs\\pilot\\calibration_speech_shared_gain_p01_s00_DV_joint",
+        "result_sha256": "a84398945465ef36d4031f139a4143b0943dc859d893b5dbbe23228ff709071a"
+      },
+      {
+        "path": "GITHUB_ROOT\\R1\\SOUMISSION_R1\\audio_experience_7\\revision\\outputs\\pilot\\calibration_speech_shared_gain_p01_s00_DV_test_reference",
+        "result_sha256": "6b61e88d29a003d438e838e910d625fe5f4792d36cbddbe99a1bbf0d2b225ca0"
+      },
+      {
+        "path": "GITHUB_ROOT\\R1\\SOUMISSION_R1\\audio_experience_7\\revision\\outputs\\pilot\\calibration_speech_shared_gain_p01_s00_FastICA",
+        "result_sha256": "63c8310320747c55ec32f7064a213f84795939448a5ec73aa6342476d1ed1913"
+      },
+      {
+        "path": "GITHUB_ROOT\\R1\\SOUMISSION_R1\\audio_experience_7\\revision\\outputs\\pilot\\calibration_speech_shared_gain_p01_s00_JADE",
+        "result_sha256": "178d64082506e67e45b9277b12237f3ecdb181f2c8a6be7b97961b5bbe6146ac"
+      },
+      {
+        "path": "GITHUB_ROOT\\R1\\SOUMISSION_R1\\audio_experience_7\\revision\\outputs\\pilot\\calibration_speech_shared_gain_p01_s00_Keziou_full",
+        "result_sha256": "c83dabc9a5bf235e17c49ab9d17ca631b657de94d1acbc2cf260436f5dfea888"
+      },
+      {
+        "path": "GITHUB_ROOT\\R1\\SOUMISSION_R1\\audio_experience_7\\revision\\outputs\\pilot\\calibration_speech_shared_gain_p01_s00_Keziou_mini",
+        "result_sha256": "b5a68b71dfe582a846f2da35cbd9d58ea64588ba027fd094ad7de3ffa2092dc2"
+      },
+      {
+        "path": "GITHUB_ROOT\\R1\\SOUMISSION_R1\\audio_experience_7\\revision\\outputs\\pilot\\calibration_speech_shared_gain_p01_s00_SOBI",
+        "result_sha256": "f3fd8a76da388a54a42bd99b520b7fb9cdd43883cbb7f55a1fed84eb7cc69849"
+      }
+    ],
+    "confirmation_started": false,
+    "scope": "Same recordings, code, references, seeds and settings. Removed music condition only; unmodulated speech timing extrapolated from shared-gain pilot."
+  }
+}

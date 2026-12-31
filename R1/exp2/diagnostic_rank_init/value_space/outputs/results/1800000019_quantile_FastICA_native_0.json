@@ -1,0 +1,14 @@
+{
+  "seed": 1800000019,
+  "arm": "quantile",
+  "candidate": "FastICA",
+  "sign_class": "native",
+  "repeat": 0,
+  "started_utc": "2026-12-08T11:33:39.232261+00:00",
+  "status": "ok",
+  "DV_test": 0.038604993373155594,
+  "DV_fit": 0.0677250325679779,
+  "seconds": 4.511239800000112,
+  "state_sha256": "0edf02d700991f8f10295e8031f62844e5e238956fc9eaa7088fb0d9c7362775",
+  "finished_utc": "2026-12-08T11:33:43.766374+00:00"
+}

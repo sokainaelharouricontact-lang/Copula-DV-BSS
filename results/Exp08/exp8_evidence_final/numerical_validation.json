@@ -1,0 +1,1494 @@
+{
+  "utc": "2026-12-25T13:57:29.723480+00:00",
+  "all_checks_passed": true,
+  "environment": {
+    "utc": "2026-12-25T13:54:02.658775+00:00",
+    "python": "3.10.4 (tags/v3.10.4:9d38120, Mar 23 2022, 23:13:41) [MSC v.1929 64 bit (AMD64)]",
+    "torch": "2.5.1+cu118",
+    "cuda": "11.8",
+    "gpu": "NVIDIA GeForce RTX 2060",
+    "threads": 1
+  },
+  "checks": [
+    {
+      "name": "gaussian/float64/False/increasing_CDF",
+      "passed": true,
+      "details": {
+        "max_error": 2.7755575615628914e-16,
+        "atol": 1e-10,
+        "rtol": 1e-09
+      }
+    },
+    {
+      "name": "gaussian/float64/False/sign_equivalence",
+      "passed": true,
+      "details": {
+        "max_error": 2.2493118478905672e-13,
+        "atol": 1e-10,
+        "rtol": 1e-09
+      }
+    },
+    {
+      "name": "gaussian/float64/True/increasing_CDF",
+      "passed": true,
+      "details": {
+        "max_error": 2.7755575615628914e-16,
+        "atol": 1e-10,
+        "rtol": 1e-09
+      }
+    },
+    {
+      "name": "gaussian/frozen_bandwidth_derivative",
+      "passed": true,
+      "details": {
+        "relative_error": 3.28503961705127e-09
+      }
+    },
+    {
+      "name": "gaussian/float64/True/sign_equivalence",
+      "passed": true,
+      "details": {
+        "max_error": 2.2493118478905672e-13,
+        "atol": 1e-10,
+        "rtol": 1e-09
+      }
+    },
+    {
+      "name": "gaussian/float64/CDF/dense_blocks",
+      "passed": true,
+      "details": {
+        "max_error": 0.0,
+        "atol": 1e-10,
+        "rtol": 1e-09
+      }
+    },
+    {
+      "name": "gaussian/float64/dCDF/dense_blocks",
+      "passed": true,
+      "details": {
+        "max_error": 0.0,
+        "atol": 1e-10,
+        "rtol": 1e-09
+      }
+    },
+    {
+      "name": "gaussian/float64/gradient/dense_blocks",
+      "passed": true,
+      "details": {
+        "max_error": 0.0,
+        "atol": 1e-10,
+        "rtol": 1e-09
+      }
+    },
+    {
+      "name": "gaussian/float32/False/increasing_CDF",
+      "passed": true,
+      "details": {
+        "max_error": 1.1920928955078125e-07,
+        "atol": 5e-06,
+        "rtol": 5e-05
+      }
+    },
+    {
+      "name": "gaussian/float32/False/sign_equivalence",
+      "passed": true,
+      "details": {
+        "max_error": 1.4901161193847656e-08,
+        "atol": 5e-06,
+        "rtol": 5e-05
+      }
+    },
+    {
+      "name": "gaussian/float32/True/increasing_CDF",
+      "passed": true,
+      "details": {
+        "max_error": 1.1920928955078125e-07,
+        "atol": 5e-06,
+        "rtol": 5e-05
+      }
+    },
+    {
+      "name": "gaussian/float32/True/sign_equivalence",
+      "passed": true,
+      "details": {
+        "max_error": 1.4901161193847656e-08,
+        "atol": 5e-06,
+        "rtol": 5e-05
+      }
+    },
+    {
+      "name": "gaussian/float32/CDF/dense_blocks",
+      "passed": true,
+      "details": {
+        "max_error": 0.0,
+        "atol": 5e-06,
+        "rtol": 5e-05
+      }
+    },
+    {
+      "name": "gaussian/float32/dCDF/dense_blocks",
+      "passed": true,
+      "details": {
+        "max_error": 0.0,
+        "atol": 5e-06,
+        "rtol": 5e-05
+      }
+    },
+    {
+      "name": "gaussian/float32/gradient/dense_blocks",
+      "passed": true,
+      "details": {
+        "max_error": 0.0,
+        "atol": 5e-06,
+        "rtol": 5e-05
+      }
+    },
+    {
+      "name": "DV_native_control_gaussian/finite_complete",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "gaussian/DV_native",
+      "passed": true,
+      "details": {
+        "max_error": 0.0,
+        "atol": 1e-05,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "amh/float64/False/increasing_CDF",
+      "passed": true,
+      "details": {
+        "max_error": 2.7755575615628914e-16,
+        "atol": 1e-10,
+        "rtol": 1e-09
+      }
+    },
+    {
+      "name": "amh/float64/False/sign_equivalence",
+      "passed": true,
+      "details": {
+        "max_error": 5.366262989525694e-12,
+        "atol": 1e-10,
+        "rtol": 1e-09
+      }
+    },
+    {
+      "name": "amh/float64/True/increasing_CDF",
+      "passed": true,
+      "details": {
+        "max_error": 2.7755575615628914e-16,
+        "atol": 1e-10,
+        "rtol": 1e-09
+      }
+    },
+    {
+      "name": "amh/frozen_bandwidth_derivative",
+      "passed": true,
+      "details": {
+        "relative_error": 7.011128649050142e-10
+      }
+    },
+    {
+      "name": "amh/float64/True/sign_equivalence",
+      "passed": true,
+      "details": {
+        "max_error": 5.366262989525694e-12,
+        "atol": 1e-10,
+        "rtol": 1e-09
+      }
+    },
+    {
+      "name": "amh/float64/CDF/dense_blocks",
+      "passed": true,
+      "details": {
+        "max_error": 0.0,
+        "atol": 1e-10,
+        "rtol": 1e-09
+      }
+    },
+    {
+      "name": "amh/float64/dCDF/dense_blocks",
+      "passed": true,
+      "details": {
+        "max_error": 0.0,
+        "atol": 1e-10,
+        "rtol": 1e-09
+      }
+    },
+    {
+      "name": "amh/float64/gradient/dense_blocks",
+      "passed": true,
+      "details": {
+        "max_error": 0.0,
+        "atol": 1e-10,
+        "rtol": 1e-09
+      }
+    },
+    {
+      "name": "amh/float32/False/increasing_CDF",
+      "passed": true,
+      "details": {
+        "max_error": 1.1920928955078125e-07,
+        "atol": 5e-06,
+        "rtol": 5e-05
+      }
+    },
+    {
+      "name": "amh/float32/False/sign_equivalence",
+      "passed": true,
+      "details": {
+        "max_error": 2.9802322387695312e-08,
+        "atol": 5e-06,
+        "rtol": 5e-05
+      }
+    },
+    {
+      "name": "amh/float32/True/increasing_CDF",
+      "passed": true,
+      "details": {
+        "max_error": 1.1920928955078125e-07,
+        "atol": 5e-06,
+        "rtol": 5e-05
+      }
+    },
+    {
+      "name": "amh/float32/True/sign_equivalence",
+      "passed": true,
+      "details": {
+        "max_error": 2.9802322387695312e-08,
+        "atol": 5e-06,
+        "rtol": 5e-05
+      }
+    },
+    {
+      "name": "amh/float32/CDF/dense_blocks",
+      "passed": true,
+      "details": {
+        "max_error": 0.0,
+        "atol": 5e-06,
+        "rtol": 5e-05
+      }
+    },
+    {
+      "name": "amh/float32/dCDF/dense_blocks",
+      "passed": true,
+      "details": {
+        "max_error": 0.0,
+        "atol": 5e-06,
+        "rtol": 5e-05
+      }
+    },
+    {
+      "name": "amh/float32/gradient/dense_blocks",
+      "passed": true,
+      "details": {
+        "max_error": 0.0,
+        "atol": 5e-06,
+        "rtol": 5e-05
+      }
+    },
+    {
+      "name": "DV_native_control_amh/finite_complete",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "amh/DV_native",
+      "passed": true,
+      "details": {
+        "max_error": 0.0,
+        "atol": 1e-05,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "gumbel/float64/False/increasing_CDF",
+      "passed": true,
+      "details": {
+        "max_error": 2.7755575615628914e-16,
+        "atol": 1e-10,
+        "rtol": 1e-09
+      }
+    },
+    {
+      "name": "gumbel/float64/False/sign_equivalence",
+      "passed": true,
+      "details": {
+        "max_error": 1.1086687123906813e-12,
+        "atol": 1e-10,
+        "rtol": 1e-09
+      }
+    },
+    {
+      "name": "gumbel/float64/True/increasing_CDF",
+      "passed": true,
+      "details": {
+        "max_error": 2.7755575615628914e-16,
+        "atol": 1e-10,
+        "rtol": 1e-09
+      }
+    },
+    {
+      "name": "gumbel/frozen_bandwidth_derivative",
+      "passed": true,
+      "details": {
+        "relative_error": 3.0268055984521516e-09
+      }
+    },
+    {
+      "name": "gumbel/float64/True/sign_equivalence",
+      "passed": true,
+      "details": {
+        "max_error": 1.1086687123906813e-12,
+        "atol": 1e-10,
+        "rtol": 1e-09
+      }
+    },
+    {
+      "name": "gumbel/float64/CDF/dense_blocks",
+      "passed": true,
+      "details": {
+        "max_error": 0.0,
+        "atol": 1e-10,
+        "rtol": 1e-09
+      }
+    },
+    {
+      "name": "gumbel/float64/dCDF/dense_blocks",
+      "passed": true,
+      "details": {
+        "max_error": 0.0,
+        "atol": 1e-10,
+        "rtol": 1e-09
+      }
+    },
+    {
+      "name": "gumbel/float64/gradient/dense_blocks",
+      "passed": true,
+      "details": {
+        "max_error": 0.0,
+        "atol": 1e-10,
+        "rtol": 1e-09
+      }
+    },
+    {
+      "name": "gumbel/float32/False/increasing_CDF",
+      "passed": true,
+      "details": {
+        "max_error": 1.1920928955078125e-07,
+        "atol": 5e-06,
+        "rtol": 5e-05
+      }
+    },
+    {
+      "name": "gumbel/float32/False/sign_equivalence",
+      "passed": true,
+      "details": {
+        "max_error": 5.960464477539063e-08,
+        "atol": 5e-06,
+        "rtol": 5e-05
+      }
+    },
+    {
+      "name": "gumbel/float32/True/increasing_CDF",
+      "passed": true,
+      "details": {
+        "max_error": 1.1920928955078125e-07,
+        "atol": 5e-06,
+        "rtol": 5e-05
+      }
+    },
+    {
+      "name": "gumbel/float32/True/sign_equivalence",
+      "passed": true,
+      "details": {
+        "max_error": 5.960464477539063e-08,
+        "atol": 5e-06,
+        "rtol": 5e-05
+      }
+    },
+    {
+      "name": "gumbel/float32/CDF/dense_blocks",
+      "passed": true,
+      "details": {
+        "max_error": 0.0,
+        "atol": 5e-06,
+        "rtol": 5e-05
+      }
+    },
+    {
+      "name": "gumbel/float32/dCDF/dense_blocks",
+      "passed": true,
+      "details": {
+        "max_error": 0.0,
+        "atol": 5e-06,
+        "rtol": 5e-05
+      }
+    },
+    {
+      "name": "gumbel/float32/gradient/dense_blocks",
+      "passed": true,
+      "details": {
+        "max_error": 0.0,
+        "atol": 5e-06,
+        "rtol": 5e-05
+      }
+    },
+    {
+      "name": "DV_native_control_gumbel/finite_complete",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "gumbel/DV_native",
+      "passed": true,
+      "details": {
+        "max_error": 0.0,
+        "atol": 1e-05,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "gaussian_Keziou_full_float64_False/finite_complete",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "gaussian_Keziou_full_float64_True/finite_complete",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "gaussian/Keziou_full/float64/trajectory_dense_blocks",
+      "passed": true,
+      "details": {
+        "max_error": 0.0,
+        "atol": 1e-07,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "gaussian_Keziou_full_float64_precision30/finite_complete",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "gaussian_Keziou_full_float32_False/finite_complete",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "gaussian_Keziou_full_float32_True/finite_complete",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "gaussian/Keziou_full/float32/trajectory_dense_blocks",
+      "passed": true,
+      "details": {
+        "max_error": 0.0,
+        "atol": 0.0005,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "gaussian_Keziou_full_float32_precision30/finite_complete",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "gaussian/Keziou_full/mixed64/SNR_dB",
+      "passed": true,
+      "details": {
+        "max_error": 3.762336557144863e-05,
+        "atol": 0.05,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "gaussian/Keziou_full/mixed64/Amari",
+      "passed": true,
+      "details": {
+        "max_error": 4.1241049664186846e-07,
+        "atol": 0.0001,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "gaussian_Keziou_mini_float64_False/finite_complete",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "gaussian_Keziou_mini_float64_True/finite_complete",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "gaussian/Keziou_mini/float64/trajectory_dense_blocks",
+      "passed": true,
+      "details": {
+        "max_error": 0.0,
+        "atol": 1e-07,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "gaussian_Keziou_mini_float64_precision30/finite_complete",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "gaussian_Keziou_mini_float32_False/finite_complete",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "gaussian_Keziou_mini_float32_True/finite_complete",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "gaussian/Keziou_mini/float32/trajectory_dense_blocks",
+      "passed": true,
+      "details": {
+        "max_error": 0.0,
+        "atol": 0.0005,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "gaussian_Keziou_mini_float32_precision30/finite_complete",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "gaussian/Keziou_mini/mixed64/SNR_dB",
+      "passed": true,
+      "details": {
+        "max_error": 1.9564759732304537e-06,
+        "atol": 0.05,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "gaussian/Keziou_mini/mixed64/Amari",
+      "passed": true,
+      "details": {
+        "max_error": 2.99779208678963e-08,
+        "atol": 0.0001,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "amh_Keziou_full_float64_False/finite_complete",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "amh_Keziou_full_float64_True/finite_complete",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "amh/Keziou_full/float64/trajectory_dense_blocks",
+      "passed": true,
+      "details": {
+        "max_error": 0.0,
+        "atol": 1e-07,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "amh_Keziou_full_float64_precision30/finite_complete",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "amh_Keziou_full_float32_False/finite_complete",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "amh_Keziou_full_float32_True/finite_complete",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "amh/Keziou_full/float32/trajectory_dense_blocks",
+      "passed": true,
+      "details": {
+        "max_error": 0.0,
+        "atol": 0.0005,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "amh_Keziou_full_float32_precision30/finite_complete",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "amh/Keziou_full/mixed64/SNR_dB",
+      "passed": true,
+      "details": {
+        "max_error": 1.2235399069027153e-05,
+        "atol": 0.05,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "amh/Keziou_full/mixed64/Amari",
+      "passed": true,
+      "details": {
+        "max_error": 1.0681233131304424e-07,
+        "atol": 0.0001,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "amh_Keziou_mini_float64_False/finite_complete",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "amh_Keziou_mini_float64_True/finite_complete",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "amh/Keziou_mini/float64/trajectory_dense_blocks",
+      "passed": true,
+      "details": {
+        "max_error": 0.0,
+        "atol": 1e-07,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "amh_Keziou_mini_float64_precision30/finite_complete",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "amh_Keziou_mini_float32_False/finite_complete",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "amh_Keziou_mini_float32_True/finite_complete",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "amh/Keziou_mini/float32/trajectory_dense_blocks",
+      "passed": true,
+      "details": {
+        "max_error": 0.0,
+        "atol": 0.0005,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "amh_Keziou_mini_float32_precision30/finite_complete",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "amh/Keziou_mini/mixed64/SNR_dB",
+      "passed": true,
+      "details": {
+        "max_error": 1.0032045594243755e-06,
+        "atol": 0.05,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "amh/Keziou_mini/mixed64/Amari",
+      "passed": true,
+      "details": {
+        "max_error": 7.243811883661522e-09,
+        "atol": 0.0001,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "gumbel_Keziou_full_float64_False/finite_complete",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "gumbel_Keziou_full_float64_True/finite_complete",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "gumbel/Keziou_full/float64/trajectory_dense_blocks",
+      "passed": true,
+      "details": {
+        "max_error": 0.0,
+        "atol": 1e-07,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "gumbel_Keziou_full_float64_precision30/finite_complete",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "gumbel_Keziou_full_float32_False/finite_complete",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "gumbel_Keziou_full_float32_True/finite_complete",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "gumbel/Keziou_full/float32/trajectory_dense_blocks",
+      "passed": true,
+      "details": {
+        "max_error": 0.0,
+        "atol": 0.0005,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "gumbel_Keziou_full_float32_precision30/finite_complete",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "gumbel/Keziou_full/mixed64/SNR_dB",
+      "passed": true,
+      "details": {
+        "max_error": 1.724015772452958e-05,
+        "atol": 0.05,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "gumbel/Keziou_full/mixed64/Amari",
+      "passed": true,
+      "details": {
+        "max_error": 2.26840998540645e-07,
+        "atol": 0.0001,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "gumbel_Keziou_mini_float64_False/finite_complete",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "gumbel_Keziou_mini_float64_True/finite_complete",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "gumbel/Keziou_mini/float64/trajectory_dense_blocks",
+      "passed": true,
+      "details": {
+        "max_error": 0.0,
+        "atol": 1e-07,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "gumbel_Keziou_mini_float64_precision30/finite_complete",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "gumbel_Keziou_mini_float32_False/finite_complete",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "gumbel_Keziou_mini_float32_True/finite_complete",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "gumbel/Keziou_mini/float32/trajectory_dense_blocks",
+      "passed": true,
+      "details": {
+        "max_error": 0.0,
+        "atol": 0.0005,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "gumbel_Keziou_mini_float32_precision30/finite_complete",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "gumbel/Keziou_mini/mixed64/SNR_dB",
+      "passed": true,
+      "details": {
+        "max_error": 1.303962211096632e-06,
+        "atol": 0.05,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "gumbel/Keziou_mini/mixed64/Amari",
+      "passed": true,
+      "details": {
+        "max_error": 1.7832275600593306e-08,
+        "atol": 0.0001,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "transfer_gaussian_Keziou_full_historical/finite_complete",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "gaussian/Keziou_full/historical/time_available",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "gaussian/Keziou_full/historical/Kaggle_fixed30/SNR_dB",
+      "passed": true,
+      "details": {
+        "max_error": 1.2236466488957376e-06,
+        "atol": 0.05,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "gaussian/Keziou_full/historical/Kaggle_fixed30/Amari",
+      "passed": true,
+      "details": {
+        "max_error": 1.0564868868634392e-08,
+        "atol": 0.0001,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "transfer_gaussian_Keziou_full_constant_01/finite_complete",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "gaussian/Keziou_full/constant_01/time_available",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "gaussian/Keziou_full/constant_01/Kaggle_fixed30/SNR_dB",
+      "passed": true,
+      "details": {
+        "max_error": 3.475217511095252e-06,
+        "atol": 0.05,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "gaussian/Keziou_full/constant_01/Kaggle_fixed30/Amari",
+      "passed": true,
+      "details": {
+        "max_error": 3.009740717763165e-08,
+        "atol": 0.0001,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "transfer_gaussian_Keziou_full_constant_003/finite_complete",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "gaussian/Keziou_full/constant_003/time_available",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "gaussian/Keziou_full/constant_003/Kaggle_fixed30/SNR_dB",
+      "passed": true,
+      "details": {
+        "max_error": 1.476749385886933e-06,
+        "atol": 0.05,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "gaussian/Keziou_full/constant_003/Kaggle_fixed30/Amari",
+      "passed": true,
+      "details": {
+        "max_error": 1.587289411020265e-08,
+        "atol": 0.0001,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "transfer_gaussian_Keziou_mini_historical/finite_complete",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "gaussian/Keziou_mini/historical/time_available",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "gaussian/Keziou_mini/historical/local_archived_loop_B",
+      "passed": true,
+      "details": {
+        "max_error": 0.0,
+        "atol": 0.0005,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "gaussian/Keziou_mini/historical/local_archived_loop/SNR_dB",
+      "passed": true,
+      "details": {
+        "max_error": 0.0,
+        "atol": 0.05,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "gaussian/Keziou_mini/historical/local_archived_loop/Amari",
+      "passed": true,
+      "details": {
+        "max_error": 0.0,
+        "atol": 0.0001,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "transfer_gaussian_Keziou_mini_constant_01/finite_complete",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "gaussian/Keziou_mini/constant_01/time_available",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "gaussian/Keziou_mini/constant_01/local_archived_loop_B",
+      "passed": true,
+      "details": {
+        "max_error": 0.0,
+        "atol": 0.0005,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "gaussian/Keziou_mini/constant_01/local_archived_loop/SNR_dB",
+      "passed": true,
+      "details": {
+        "max_error": 0.0,
+        "atol": 0.05,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "gaussian/Keziou_mini/constant_01/local_archived_loop/Amari",
+      "passed": true,
+      "details": {
+        "max_error": 0.0,
+        "atol": 0.0001,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "transfer_gaussian_Keziou_mini_constant_003/finite_complete",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "gaussian/Keziou_mini/constant_003/time_available",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "gaussian/Keziou_mini/constant_003/local_archived_loop_B",
+      "passed": true,
+      "details": {
+        "max_error": 0.0,
+        "atol": 0.0005,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "gaussian/Keziou_mini/constant_003/local_archived_loop/SNR_dB",
+      "passed": true,
+      "details": {
+        "max_error": 0.0,
+        "atol": 0.05,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "gaussian/Keziou_mini/constant_003/local_archived_loop/Amari",
+      "passed": true,
+      "details": {
+        "max_error": 0.0,
+        "atol": 0.0001,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "transfer_amh_Keziou_full_historical/finite_complete",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "amh/Keziou_full/historical/time_available",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "amh/Keziou_full/historical/Kaggle_fixed30/SNR_dB",
+      "passed": true,
+      "details": {
+        "max_error": 1.2179090305153295e-06,
+        "atol": 0.05,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "amh/Keziou_full/historical/Kaggle_fixed30/Amari",
+      "passed": true,
+      "details": {
+        "max_error": 1.1634192220721928e-08,
+        "atol": 0.0001,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "transfer_amh_Keziou_full_constant_01/finite_complete",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "amh/Keziou_full/constant_01/time_available",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "amh/Keziou_full/constant_01/Kaggle_fixed30/SNR_dB",
+      "passed": true,
+      "details": {
+        "max_error": 2.678779161158218e-06,
+        "atol": 0.05,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "amh/Keziou_full/constant_01/Kaggle_fixed30/Amari",
+      "passed": true,
+      "details": {
+        "max_error": 1.8471951912513163e-08,
+        "atol": 0.0001,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "transfer_amh_Keziou_full_constant_003/finite_complete",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "amh/Keziou_full/constant_003/time_available",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "amh/Keziou_full/constant_003/Kaggle_fixed30/SNR_dB",
+      "passed": true,
+      "details": {
+        "max_error": 1.1368683772161603e-13,
+        "atol": 0.05,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "amh/Keziou_full/constant_003/Kaggle_fixed30/Amari",
+      "passed": true,
+      "details": {
+        "max_error": 5.551115123125783e-17,
+        "atol": 0.0001,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "transfer_amh_Keziou_mini_historical/finite_complete",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "amh/Keziou_mini/historical/time_available",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "amh/Keziou_mini/historical/local_archived_loop_B",
+      "passed": true,
+      "details": {
+        "max_error": 0.0,
+        "atol": 0.0005,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "amh/Keziou_mini/historical/local_archived_loop/SNR_dB",
+      "passed": true,
+      "details": {
+        "max_error": 0.0,
+        "atol": 0.05,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "amh/Keziou_mini/historical/local_archived_loop/Amari",
+      "passed": true,
+      "details": {
+        "max_error": 0.0,
+        "atol": 0.0001,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "transfer_amh_Keziou_mini_constant_01/finite_complete",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "amh/Keziou_mini/constant_01/time_available",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "amh/Keziou_mini/constant_01/local_archived_loop_B",
+      "passed": true,
+      "details": {
+        "max_error": 0.0,
+        "atol": 0.0005,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "amh/Keziou_mini/constant_01/local_archived_loop/SNR_dB",
+      "passed": true,
+      "details": {
+        "max_error": 0.0,
+        "atol": 0.05,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "amh/Keziou_mini/constant_01/local_archived_loop/Amari",
+      "passed": true,
+      "details": {
+        "max_error": 0.0,
+        "atol": 0.0001,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "transfer_amh_Keziou_mini_constant_003/finite_complete",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "amh/Keziou_mini/constant_003/time_available",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "amh/Keziou_mini/constant_003/local_archived_loop_B",
+      "passed": true,
+      "details": {
+        "max_error": 0.0,
+        "atol": 0.0005,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "amh/Keziou_mini/constant_003/local_archived_loop/SNR_dB",
+      "passed": true,
+      "details": {
+        "max_error": 0.0,
+        "atol": 0.05,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "amh/Keziou_mini/constant_003/local_archived_loop/Amari",
+      "passed": true,
+      "details": {
+        "max_error": 0.0,
+        "atol": 0.0001,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "transfer_gumbel_Keziou_full_historical/finite_complete",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "gumbel/Keziou_full/historical/time_available",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "gumbel/Keziou_full/historical/Kaggle_fixed30/SNR_dB",
+      "passed": true,
+      "details": {
+        "max_error": 4.2316647608231506e-07,
+        "atol": 0.05,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "gumbel/Keziou_full/historical/Kaggle_fixed30/Amari",
+      "passed": true,
+      "details": {
+        "max_error": 8.301788700926238e-10,
+        "atol": 0.0001,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "transfer_gumbel_Keziou_full_constant_01/finite_complete",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "gumbel/Keziou_full/constant_01/time_available",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "gumbel/Keziou_full/constant_01/Kaggle_fixed30/SNR_dB",
+      "passed": true,
+      "details": {
+        "max_error": 4.481623143703928e-06,
+        "atol": 0.05,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "gumbel/Keziou_full/constant_01/Kaggle_fixed30/Amari",
+      "passed": true,
+      "details": {
+        "max_error": 5.2785862902915426e-08,
+        "atol": 0.0001,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "transfer_gumbel_Keziou_full_constant_003/finite_complete",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "gumbel/Keziou_full/constant_003/time_available",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "gumbel/Keziou_full/constant_003/Kaggle_fixed30/SNR_dB",
+      "passed": true,
+      "details": {
+        "max_error": 3.8037975116367306e-06,
+        "atol": 0.05,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "gumbel/Keziou_full/constant_003/Kaggle_fixed30/Amari",
+      "passed": true,
+      "details": {
+        "max_error": 8.188381805940281e-09,
+        "atol": 0.0001,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "transfer_gumbel_Keziou_mini_historical/finite_complete",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "gumbel/Keziou_mini/historical/time_available",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "gumbel/Keziou_mini/historical/local_archived_loop_B",
+      "passed": true,
+      "details": {
+        "max_error": 0.0,
+        "atol": 0.0005,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "gumbel/Keziou_mini/historical/local_archived_loop/SNR_dB",
+      "passed": true,
+      "details": {
+        "max_error": 0.0,
+        "atol": 0.05,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "gumbel/Keziou_mini/historical/local_archived_loop/Amari",
+      "passed": true,
+      "details": {
+        "max_error": 0.0,
+        "atol": 0.0001,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "transfer_gumbel_Keziou_mini_constant_01/finite_complete",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "gumbel/Keziou_mini/constant_01/time_available",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "gumbel/Keziou_mini/constant_01/local_archived_loop_B",
+      "passed": true,
+      "details": {
+        "max_error": 0.0,
+        "atol": 0.0005,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "gumbel/Keziou_mini/constant_01/local_archived_loop/SNR_dB",
+      "passed": true,
+      "details": {
+        "max_error": 0.0,
+        "atol": 0.05,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "gumbel/Keziou_mini/constant_01/local_archived_loop/Amari",
+      "passed": true,
+      "details": {
+        "max_error": 0.0,
+        "atol": 0.0001,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "transfer_gumbel_Keziou_mini_constant_003/finite_complete",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "gumbel/Keziou_mini/constant_003/time_available",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "gumbel/Keziou_mini/constant_003/local_archived_loop_B",
+      "passed": true,
+      "details": {
+        "max_error": 0.0,
+        "atol": 0.0005,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "gumbel/Keziou_mini/constant_003/local_archived_loop/SNR_dB",
+      "passed": true,
+      "details": {
+        "max_error": 0.0,
+        "atol": 0.05,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "gumbel/Keziou_mini/constant_003/local_archived_loop/Amari",
+      "passed": true,
+      "details": {
+        "max_error": 0.0,
+        "atol": 0.0001,
+        "rtol": 0
+      }
+    },
+    {
+      "name": "Keziou_full/time_transfer_screen",
+      "passed": true,
+      "details": {
+        "means": {
+          "local_budget": {
+            "historical": 0.08490226202071365,
+            "constant_01": 0.08444911783156828,
+            "constant_003": 0.07856115370076262
+          },
+          "kaggle_budget": {
+            "historical": 0.0845944904199802,
+            "constant_01": 0.08508319050676512,
+            "constant_003": 0.08074244370031779
+          }
+        },
+        "chosen": "constant_01",
+        "regrets": {
+          "local_budget": 0.0058879641308056535,
+          "kaggle_budget": 0.004340746806447332
+        },
+        "increase": 0.0015472173243583215,
+        "tolerance": 0.005,
+        "scope": "Three development cases only; no guarantee of globally optimal settings."
+      }
+    },
+    {
+      "name": "Keziou_mini/time_transfer_screen",
+      "passed": true,
+      "details": {
+        "means": {
+          "local_budget": {
+            "historical": 0.12913764043058476,
+            "constant_01": 0.1339814588233099,
+            "constant_003": 0.13030338889517645
+          },
+          "kaggle_budget": {
+            "historical": 0.12930071582965666,
+            "constant_01": 0.13655571703346783,
+            "constant_003": 0.1332016835799377
+          }
+        },
+        "chosen": "historical",
+        "regrets": {
+          "local_budget": 0.0,
+          "kaggle_budget": 0.0
+        },
+        "increase": 0.0,
+        "tolerance": 0.005,
+        "scope": "Three development cases only; no guarantee of globally optimal settings."
+      }
+    }
+  ],
+  "transfer_fits": 18,
+  "settings": {
+    "Keziou_full": "constant_01",
+    "Keziou_mini": "historical"
+  },
+  "scope": "Limited local transfer and numerical checks, not a repetition of 192 Kaggle fits. Fixed settings; no local automatic tuning."
+}

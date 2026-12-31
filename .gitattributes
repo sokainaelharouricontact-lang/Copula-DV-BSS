@@ -1,0 +1,5 @@
+* -text
+*.py diff=python
+*.npz binary
+*.pdf binary
+*.png binary

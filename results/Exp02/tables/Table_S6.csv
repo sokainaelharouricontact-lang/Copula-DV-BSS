@@ -1,0 +1,6 @@
+Algorithm and reference,SNR (dB),Amari,SNR ≥30,Time
+"Copula-DV BSS, beta",23.14 ± 8.72,0.105 ± 0.072,3/20,8.03
+"Copula-DV BSS, parametric",20.38 ± 6.65,0.130 ± 0.083,2/20,8.26
+"Keziou (adapted), beta",15.39 ± 3.95,0.285 ± 0.108,0/20,8.19
+"Keziou (adapted), parametric",23.78 ± 7.19,0.093 ± 0.070,3/20,8.26
+FastICA,13.64 ± 6.24,0.262 ± 0.132,0/20,0.002

@@ -1,0 +1,90 @@
+{
+  "fixed_before_runs": true,
+  "scope": "R3 fixed-source parameter misspecification; R2/R3/R4 normalization and conditioning; R4 more repetitions of estimator/capacity analyses",
+  "N": 4000,
+  "data_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "true_FGM_theta": 0.9,
+  "assumed_theta_grid": [
+    0.0,
+    0.2,
+    0.4,
+    0.6,
+    0.8,
+    0.9,
+    0.95,
+    0.99,
+    0.999
+  ],
+  "theta_grid_reason": "Exactly the effective grid of original experience_5; unlike that original experiment, hold every source and mixing realization fixed at true theta=0.9",
+  "theta_methods": [
+    "DV"
+  ],
+  "theta_interpretation": "Within-method controlled ablation, not a comparison against a newly tuned baseline; theta=0 is the independence-reference control with identical critic/optimizer",
+  "theta_steps": 800,
+  "normalization": [
+    true,
+    false
+  ],
+  "normalization_steps": 800,
+  "normalization_dimensions": [
+    2,
+    5
+  ],
+  "near_singular_reporting": "Report complete sigma_min/sigma_max distribution and thresholds sqrt(machine epsilon), 1e-3, 1e-2; thresholds are diagnostics, never fit-selection rules",
+  "additional_repetitions": {
+    "estimator_methods": [
+      "NWJ",
+      "InfoNCE_PQ"
+    ],
+    "dimensions": [
+      2
+    ],
+    "seeds": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "critic_width": 256,
+    "capacity_dimensions": [
+      2,
+      5
+    ]
+  },
+  "shared": "Same existing data, seeds, initialization, precision, optimizer, preprocessing, 800-update schedule and score definitions as phase2; no true source in fitting; no best-SNR selection",
+  "timing": "This core study primarily compares exactly 800 updates; elapsed times are descriptive and not treated as equality of computation. Separate main phase2 time comparisons remain unchanged.",
+  "statistics": "Paired differences by data seed, 95% t intervals; Holm within each explicitly defined contrast family; retain every failed or unfavorable run",
+  "reference": "NEUCOM reviews page4 fixed theta, page5 capacity/conditioning; existing experience_5 and Exp11 configurations"
+}

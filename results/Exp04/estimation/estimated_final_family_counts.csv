@@ -1,0 +1,7 @@
+D,variant,final_family,n
+2,calibration,fgm,20
+2,jointAIC,fgm,5
+2,jointAIC,gaussian,15
+2,jointFGM,fgm,20
+5,calibration,fgm,20
+5,jointFGM,fgm,20

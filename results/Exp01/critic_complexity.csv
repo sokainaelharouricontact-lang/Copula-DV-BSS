@@ -1,0 +1,6 @@
+M,Copula-DV BSS / DV-ICA critic (3x128 ReLU),GB-ICA MINE critic (7x64),ANICA-linear discriminator (64),"DDICA (kernel estimator, no critic)",linear separator B (M x M)
+2,33537,21057,257,0,4
+3,33665,25216,321,0,9
+5,33921,25344,449,0,25
+8,34305,25536,641,0,64
+10,34561,25664,769,0,100

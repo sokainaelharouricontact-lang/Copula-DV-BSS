@@ -1,0 +1,49 @@
+{
+  "name": "exp7_fgm_strength_20_seeds_matched_time_clip_diagnostic",
+  "prepared_utc": "2026-12-20",
+  "comments": {
+    "R4.4": "The drop near the FGM boundary should be explained, not only reported; five seeds are too few; paired tests corrected for multiple comparisons; results as functions of tau.",
+    "R4.2/R2/R3": "Keziou with only 30 full-batch iterations; compare at matched computational resources."
+  },
+  "design": {
+    "D": 2,
+    "N": 4000,
+    "theta_over_theta_max": [
+      0.0,
+      0.2,
+      0.4,
+      0.6,
+      0.8,
+      0.9,
+      0.95,
+      0.99,
+      0.995,
+      0.999
+    ],
+    "kendall_tau": "2 theta / 9 (theta_max = 1 at D = 2)",
+    "target": "matched: the generating FGM parameter is given to both methods (as in the submitted Exp. 7 and Table 4)",
+    "seeds": "0-19, Table 4 generator (experience_2.build_dependent_sources, then make_dense_mixing_matrix with cond < 15, one generator per seed). At theta = 0.9 the datasets are the archived Table 4 datasets (checked by validate). The FGM sampler uses rejection, so the mixing drawn after it may change with theta: comparisons across theta are unpaired.",
+    "preprocessing": "Channel standardization; whitening for Copula-DV BSS, as in Table 4"
+  },
+  "methods": {
+    "CopulaDV": "Identity start, 800 updates, batch 1024, width 128, Adam 1e-3, milestone 300, torch seed 42, copula seed 1234, critic output clip 8, final iterate. Instrumented copy of run_copula_dv checked against the original (separator and objective) before the campaign; diagnostics every 10 updates.",
+    "Keziou": "Original full-batch descent (float64, step 1/(k+1)^0.8, same FGM parameter), identity start; every iterate and its time recorded; instrumented loop checked against _run_keziou_ica_torch at 30 updates.",
+    "CopulaDV_clip16": "Diagnostic intervention only, theta in {0.9, 0.99, 0.995, 0.999}: Copula-DV with critic output clip 16, everything else identical. Not a proposed default."
+  },
+  "endpoints": {
+    "original_budget": "Copula-DV at 800 updates; Keziou at 30 updates (as in the article).",
+    "matched_time": "Keziou at its last iterate completed within the Copula-DV wall-clock time of the same (theta, seed), same GPU, fresh process per theta."
+  },
+  "reproduction_gate": "theta = 0.9 runs first; Copula-DV and Keziou (30 updates) must match the archived Table 4 SNR of every seed within 0.05 dB, otherwise the campaign stops.",
+  "scoring": "Fitting realization, as in Table 4 (SNR, |r|, MSE, Amari). True sources never used for fitting or stopping; they are used for the recorded trajectories and diagnostics only.",
+  "analysis": {
+    "primary": "Paired Copula-DV minus Keziou at each theta, for both Keziou endpoints (20 contrasts, Holm); 95% t intervals and wins out of 20.",
+    "secondary": "Copula-DV at each theta versus theta = 0.9 (Welch tests, 9 contrasts, Holm).",
+    "failure": "Run with SNR below 25 dB (threshold fixed before the campaign).",
+    "mechanism_hypothesis": "Near theta = 1 the FGM density vanishes at two corners; the critic log-ratio of a mis-separated batch then exceeds the output clip, so the separator receives no gradient from those points.",
+    "mechanism_measures": "Share of recovered-batch critic outputs at the +clip bound (mean over the last 100 updates and over the first 300 updates), by theta and for failed versus other runs; Spearman correlation between this share and the final SNR over all 200 runs.",
+    "intervention": "Copula-DV clip 16 minus clip 8, paired, at theta 0.9, 0.99, 0.995, 0.999 (4 contrasts, Holm).",
+    "decision_rule": "The clip mechanism is called supported only if (i) the share at the bound increases with theta near the boundary and is higher in failed runs, and (ii) clip 16 improves SNR significantly at theta = 0.999 without degrading theta = 0.9. Otherwise the explanation is reported as not supported."
+  },
+  "estimated_duration_minutes": 100
+}

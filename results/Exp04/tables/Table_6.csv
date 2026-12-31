@@ -1,0 +1,4 @@
+Target copula,Status,SNR (dB),MSE,Amari index,|r|,Completed runs
+FGM,Correct,39.96 ± 4.94,3.832e-4 ± 4.531e-4,0.0155 ± 0.0079,0.9998 ± 0.0002,20/20
+Gaussian,Misspecified,26.56 ± 1.95,2.575e-3 ± 1.082e-3,0.0509 ± 0.0109,0.9987 ± 0.0005,20/20
+AMH,Misspecified,37.26 ± 5.89,5.248e-4 ± 4.809e-4,0.0195 ± 0.0094,0.9997 ± 0.0002,20/20

@@ -1,0 +1,7 @@
+Reference,Parameter range,Preserving transformations
+FGM,0<|θ|<1,"I,P,-I,-P"
+Gaussian,0<|ρ|<1,"I,P,-I,-P"
+Student-t_ν,"0<|ρ|<1, 0<ν<∞","I,P,-I,-P"
+AMH,"-1<θ<1, θ≠0","I,P"
+Clayton,0<θ<∞,"I,P"
+Gumbel,1<θ<∞,"I,P"

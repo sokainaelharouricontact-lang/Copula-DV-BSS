@@ -1,0 +1,108 @@
+{
+  "contexts": 12,
+  "evaluations": 2304,
+  "seconds": 1833.5330210999964,
+  "resolved_shared_rank_directions": 9,
+  "positive_dot_product_among_resolved": 9,
+  "negative_dot_product_among_resolved": 0,
+  "max_best_finite_difference_error": 0.0030312211814125245,
+  "max_implicit_CDF_residual": 0.024106390509784748,
+  "summary": [
+    {
+      "reference": "shared_rank",
+      "batch": 256,
+      "n_contexts": 12,
+      "mean_RMSE_KL": 0.1971256397207167,
+      "mean_RMSE_KL_nonstationary": 0.24684997063221223,
+      "mean_RMSE_critic": 0.12006160608339349,
+      "mean_bias_critic": 0.019590936749230018
+    },
+    {
+      "reference": "shared_rank",
+      "batch": 1024,
+      "n_contexts": 12,
+      "mean_RMSE_KL": 0.15249043733491827,
+      "mean_RMSE_KL_nonstationary": 0.19424473182464103,
+      "mean_RMSE_critic": 0.06622455527970611,
+      "mean_bias_critic": 0.005280691715163498
+    },
+    {
+      "reference": "shared_rank",
+      "batch": 4096,
+      "n_contexts": 12,
+      "mean_RMSE_KL": 0.13445960435624008,
+      "mean_RMSE_KL_nonstationary": 0.17173574823813734,
+      "mean_RMSE_critic": 0.03748977573993778,
+      "mean_bias_critic": 0.008023106892643931
+    },
+    {
+      "reference": "population_reference",
+      "batch": 256,
+      "n_contexts": 12,
+      "mean_RMSE_KL": 0.18490416222632686,
+      "mean_RMSE_KL_nonstationary": 0.2334345964143965,
+      "mean_RMSE_critic": 0.09968793515484808,
+      "mean_bias_critic": 0.021773648033010143
+    },
+    {
+      "reference": "population_reference",
+      "batch": 1024,
+      "n_contexts": 12,
+      "mean_RMSE_KL": 0.1454753903519331,
+      "mean_RMSE_KL_nonstationary": 0.18506821232581144,
+      "mean_RMSE_critic": 0.05398796246420401,
+      "mean_bias_critic": 0.006886392488245859
+    },
+    {
+      "reference": "population_reference",
+      "batch": 4096,
+      "n_contexts": 12,
+      "mean_RMSE_KL": 0.1314239972920039,
+      "mean_RMSE_KL_nonstationary": 0.16815465048114575,
+      "mean_RMSE_critic": 0.030646703025901046,
+      "mean_bias_critic": 0.004031695373848251
+    }
+  ],
+  "finite_step_summary": [
+    {
+      "reference": "shared_rank",
+      "step": 0.001,
+      "contexts": 12,
+      "decrease_both_scrambles": 10,
+      "increase_both_scrambles": 1,
+      "mixed": 1,
+      "nonstationary_contexts": 9,
+      "nonstationary_decrease_both": 9
+    },
+    {
+      "reference": "shared_rank",
+      "step": 0.005,
+      "contexts": 12,
+      "decrease_both_scrambles": 9,
+      "increase_both_scrambles": 3,
+      "mixed": 0,
+      "nonstationary_contexts": 9,
+      "nonstationary_decrease_both": 9
+    },
+    {
+      "reference": "population_reference",
+      "step": 0.001,
+      "contexts": 12,
+      "decrease_both_scrambles": 10,
+      "increase_both_scrambles": 1,
+      "mixed": 1,
+      "nonstationary_contexts": 9,
+      "nonstationary_decrease_both": 9
+    },
+    {
+      "reference": "population_reference",
+      "step": 0.005,
+      "contexts": 12,
+      "decrease_both_scrambles": 9,
+      "increase_both_scrambles": 3,
+      "mixed": 0,
+      "nonstationary_contexts": 9,
+      "nonstationary_decrease_both": 9
+    }
+  ]
+}

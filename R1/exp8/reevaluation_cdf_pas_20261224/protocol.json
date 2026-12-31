@@ -1,0 +1,164 @@
+{
+  "name": "exp8_forward_steps_local_reevaluation",
+  "prepared_date": "2026-12-24",
+  "scope": "Increasing-CDF implementation, transfer checks and final paired evaluation (Section S8).",
+  "families": [
+    "gaussian",
+    "amh",
+    "gumbel"
+  ],
+  "profiles": [
+    "laplace_tanh",
+    "student_bpsk",
+    "uniform_saw",
+    "logistic_bimodal"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "N": 4000,
+  "D": 2,
+  "kendall_tau": 0.3,
+  "cond_max": 15.0,
+  "generator": "Archived 240 datasets from comparaison_budgets, hash checked; no regeneration of final cases.",
+  "methods": [
+    "CopulaDV",
+    "Keziou_full",
+    "Keziou_mini"
+  ],
+  "methods_detail": {
+    "CopulaDV": {
+      "fixed_updates": 1000,
+      "batch_size": 1024,
+      "hidden_dim": 128,
+      "lr": 0.001,
+      "milestones": [
+        300
+      ],
+      "gamma": 0.1,
+      "critic_steps": 1,
+      "clip": 8.0,
+      "gradient_clip": 5.0,
+      "torch_seed": 42,
+      "copula_seed": 1234
+    },
+    "Keziou_full": {
+      "fixed_updates": 30,
+      "batch_size": 4000,
+      "lr": 0.1,
+      "schedule_power": 0.0,
+      "dtype": "float32",
+      "minimum_saved_updates": 120
+    },
+    "Keziou_mini": {
+      "fixed_updates": 30,
+      "batch_size": 1024,
+      "lr": 1.0,
+      "schedule_power": 0.8,
+      "dtype": "float32",
+      "sampling": "Uniform subset without replacement within each update, resampled independently across updates using a dedicated torch generator seeded at 42. Full-data centering/scaling is fixed at setup; kernel bandwidths use the current subset. This is a distinct subsampled variant.",
+      "minimum_saved_updates": 120
+    }
+  },
+  "preprocessing": "The same standardized observations are supplied to all methods. External observed-data whitening is performed separately inside each timed call for all three methods, as in the historical family/profile benchmark. Both Keziou variants then apply their original internal centering/scaling once. No oracle whitening or source-based initialization.",
+  "initialization": "Identity after observed-data preprocessing. No FastICA/restarts. Same data and preprocessing as archived comparison.",
+  "reference": "Exact copula reference retained for all methods; Keziou increasing CDF and corresponding derivative applied after blocking.",
+  "budgets_seconds": [
+    4.1553913003299385,
+    8.310782600659877,
+    16.621565201319754
+  ],
+  "primary_budget_seconds": 8.310782600659877,
+  "budget_origin": "Existing R1/remaining/protocol/extended.json; not chosen from results of this campaign.",
+  "trajectory": "One final trajectory per method/case, until the maximum time budget and minimum update count both reached: DV1000, Keziou120. Primary fixed endpoints remain DV1000/Keziou30; Keziou60/120 are diagnostic, not automatically tested.",
+  "selection": "Last finite state completed at or before each time budget. No future-state interpolation and no SNR-based checkpoint. Sources are supplied to evaluation only after all endpoint decisions are fixed.",
+  "timing": "Same RTX2060, serial methods, fresh process per family; rotated order preserved. Independent full-size warmup per method. One PyTorch/BLAS thread, TF32 disabled. Same synchronized clock includes whitening, standardization, initialization, samples, bandwidths, reference score and updates; excludes extra recording, external metrics and I/O. Total wall and recording overhead recorded. The final budget-crossing update counts in total cost but cannot be selected at an earlier budget.",
+  "run_order": "Family, profile, seed; rotate method order by (profile_index*20+seed) modulo 3. The same frozen order is used on resume; completed fits are not recomputed.",
+  "metrics": [
+    "SNR_dB",
+    "Amari",
+    "abs_r",
+    "MSE_legacy",
+    "SIR_linear_dB",
+    "sigma_min_B",
+    "condition_B",
+    "condition_W"
+  ],
+  "SIR_definition": "After the historical correlation-based permutation, use the known linear gain W*A_eff: target is the diagonal gain times its source; interference is the sum of off-diagonal source contributions. Report the mean component power ratio in dB. With dependent sources this is a descriptive linear decomposition, not a general BSS-Eval claim.",
+  "alignment": "Historical sign/scale/permutation alignment retained for recovery metrics. Additionally report whether its required signs preserve the reference: Gaussian allows global reflection and permutation; AMH and Gumbel at these positive parameters allow permutation but not global reflection. This diagnostic never alters training or endpoint selection.",
+  "statistics": {
+    "paired_unit": "Seed within each family/profile cell. Across cells, any pooled inference first averages differences within the 20 seed groups.",
+    "primary": "Two-sided paired t tests for DV versus each Keziou variant on SNR and Amari, at the primary budget: 12 cells x 2 comparators x 2 metrics = 48 hypotheses, one Holm family.",
+    "secondary_budgets": "Other two budgets: 96 hypotheses in a separate explicitly secondary Holm family.",
+    "fixed_updates": "DV at 1000 versus full-batch Keziou at 30: 24 hypotheses, a distinct Holm family. Mini at 30 remains descriptive.",
+    "intervals": "Pointwise 95% t intervals of paired differences, explicitly not simultaneous intervals. Raw and Holm-adjusted p-values and every paired difference are exported.",
+    "direction": "Signed differences always DV minus comparator; positive favors DV for SNR, negative favors DV for Amari.",
+    "ties": {
+      "SNR_dB": 1e-10,
+      "Amari": 1e-12
+    },
+    "success_threshold": "SNR >= 30 dB, descriptive only.",
+    "failures": "Keep failed records and partial trajectories; no automatic retries or deletion. No invented replacement scores. Descriptive summaries disclose valid/failed counts. Tests require all 20 pairs. Missing hypotheses retain their family slot at p=1 for multiplicity calculation and are marked unavailable, not reported as tested.",
+    "pooled": "Family/global summaries are descriptive; no unplanned pooled significance tests. Do not count profiles sharing a seed as independent replicates."
+  },
+  "checks": "See validation.json: local CDF/derivative and sign checks, dense/blocked and mixed64 comparisons under identical conventions/settings, native DV parity, 18 local transfer fits. No old-score reproduction demanded for Keziou.",
+  "reproducibility": "Inherited original input hashes and new campaign manifest; settings freeze only after local validation. Original campaign and results remain unchanged.",
+  "resume": "STOP_AFTER_RUN stops before next fit. Any failed validation or fit stops whole campaign, saves error and marker. Existing results never overwritten; errors never retried automatically. Resolution requires user decision. No relock or skip-validation flag.",
+  "expected_cases": 240,
+  "expected_fits": 720,
+  "timed_compute_seconds_lower_estimate": 11967.526944950223,
+  "duration_limit": "Nominal minimum 3h19m28s timed final fits; plan 4-5h excluding first local validation. Local validation provisionally 5-15min; neither duration measured by this launcher. Keziou minimum 120 updates may extend timed fits. No automatic addition to current queue.",
+  "numerics": {
+    "query_block_rows": 256,
+    "separator_kernel_dtype": "float32",
+    "reference_score_dtype": "float64",
+    "label": "mixed32: separator/kernels float32; finite-difference target log-density score float64, cast back to float32",
+    "cdf": "Increasing marginal CDF; derivative converted consistently after installing blocked functions.",
+    "division_guard": "Same selected branch with safe denominator; no new positive floor",
+    "parameter_selection": "Keziou steps selected by mean development Amari on separate Kaggle data; fixed before local transfer and final fitting. No final-data tuning or adaptive precision.",
+    "CDF_orientation": "increasing, installed after blocked functions"
+  },
+  "validation_plan": "validation.json",
+  "transfer": {
+    "archive": "R1/exp8/kaggle_diagnostic_20261224/retour_kaggle_20261224/exp8_diagnostic_results.zip",
+    "rules": {
+      "historical": {
+        "lr": 1.0,
+        "power": 0.8
+      },
+      "constant_01": {
+        "lr": 0.1,
+        "power": 0.0
+      },
+      "constant_003": {
+        "lr": 0.03,
+        "power": 0.0
+      }
+    },
+    "selected_rules": {
+      "Keziou_full": "constant_01",
+      "Keziou_mini": "historical"
+    },
+    "scope": "18 fits, one existing Kaggle development seed and one profile across three families; not another 192-fit search. Stops on failed numerical parity or material increase in chosen-rule regret. No automatic new setting selection."
+  },
+  "validation_amendment_20261225": "2026-12-25: cross-environment mini-batch fixed30 reproduction replaced by same-environment archived-loop trajectory and metric checks at unchanged tolerances. Local and archived loops reproduce exactly on the failing Gaussian case (max B difference 0); both yield 18.239978 dB versus Kaggle 19.130614 dB. Exact random subsets were not archived on Kaggle, so the precise source of the environment difference is not established. Cross-environment differences remain recorded descriptively. Full-batch Kaggle checks, all primitive/precision checks, and the pre-existing time-transfer regret screen remain mandatory. No optimizer, settings, data or final outcomes changed."
+}

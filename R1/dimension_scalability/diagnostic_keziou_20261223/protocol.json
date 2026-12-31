@@ -1,0 +1,167 @@
+{
+  "name": "Keziou high-dimensional diagnostic, preparation 2026-12-23",
+  "purpose": "Bounded development study, then a separate transfer check. This is not the final comparison campaign.",
+  "N": 4000,
+  "dimensions": [
+    5,
+    10
+  ],
+  "families": [
+    "fgm",
+    "gumbel"
+  ],
+  "development_seeds": [
+    2312231001,
+    2312231002,
+    2312231003
+  ],
+  "check_seeds": [
+    2312231101,
+    2312231102,
+    2312231103
+  ],
+  "reserved_final_seeds": [
+    2312232000,
+    2312232001,
+    2312232002,
+    2312232003,
+    2312232004,
+    2312232005,
+    2312232006,
+    2312232007,
+    2312232008,
+    2312232009,
+    2312232010,
+    2312232011,
+    2312232012,
+    2312232013,
+    2312232014,
+    2312232015,
+    2312232016,
+    2312232017,
+    2312232018,
+    2312232019
+  ],
+  "data": {
+    "fgm": "Unmodified make_dependent_scenario_nd(N,D,seed,15,0.9/binomial(D,2)): original heterogeneous marginal library and rank generation.",
+    "gumbel": "Unmodified direct_sources(N,D,seed,'gumbel',0.5,'laplace_tanh'): population inverse marginal CDFs, alternating Laplace/tanh-normal.",
+    "mixing": "Original make_dense_mixing_matrix: diagonal entries 1+0.25U(-1,1), off-diagonal entries 0.45U(-1,1), condition number <15. No Gaussian mixing and no FastICA start.",
+    "pairing": "All settings reuse the saved bit-identical case within (family,D,seed). Cases are not nested across dimensions or families.",
+    "evaluation": "Recovery on fitting realizations, matching the main controlled benchmark. Check seeds are new datasets, not an independent test split within a fit.",
+    "sources": "Sources enter post-fit evaluation and development ranking only. The numerical update receives only mixtures, a prescribed copula and fixed settings."
+  },
+  "implementation": {
+    "device": "NVIDIA GeForce RTX 2060",
+    "dtype": "float64",
+    "query_block_rows": 256,
+    "batch": "All 4000 observations; no subsampling",
+    "cdf": "forward",
+    "cdf_justification": "Increasing marginal CDF for matching the forward generating copula, fixed independently of recovery scores. Historical survival convention retained in validation as a reflected diagnostic, not a candidate selected by SNR.",
+    "initialization": "Identity in Keziou's standardized observation coordinates; no whitening, multistart, row normalization or FastICA.",
+    "bandwidth": "Original marginal and copula rules recomputed every update, multiplied by the listed h/H factors. As in the original method, gradients treat bandwidths as fixed within an update.",
+    "gumbel_reference": "Reuse the existing exact multidimensional density and existing clipped finite-difference reference score from exp7/dependance_forte_q3.",
+    "fgm_reference": "Reuse original analytic pairwise FGM reference density and derivative."
+  },
+  "settings": [
+    {
+      "name": "lr003",
+      "lr": 0.03,
+      "power": 0,
+      "h": 1,
+      "H": 1
+    },
+    {
+      "name": "lr010",
+      "lr": 0.1,
+      "power": 0,
+      "h": 1,
+      "H": 1
+    },
+    {
+      "name": "lr001",
+      "lr": 0.01,
+      "power": 0,
+      "h": 1,
+      "H": 1
+    },
+    {
+      "name": "lr0003",
+      "lr": 0.003,
+      "power": 0,
+      "h": 1,
+      "H": 1
+    },
+    {
+      "name": "h_half",
+      "lr": 0.03,
+      "power": 0,
+      "h": 0.5,
+      "H": 1
+    },
+    {
+      "name": "h_double",
+      "lr": 0.03,
+      "power": 0,
+      "h": 2,
+      "H": 1
+    },
+    {
+      "name": "H_half",
+      "lr": 0.03,
+      "power": 0,
+      "h": 1,
+      "H": 0.5
+    },
+    {
+      "name": "H_double",
+      "lr": 0.03,
+      "power": 0,
+      "h": 1,
+      "H": 2
+    }
+  ],
+  "development_updates": 120,
+  "check_updates": 240,
+  "fixed_endpoints": [
+    0,
+    30,
+    60,
+    120,
+    240
+  ],
+  "time_endpoints_seconds": [
+    15,
+    30,
+    60,
+    120
+  ],
+  "selection": {
+    "reference_setting": "lr003",
+    "candidate": "One common setting for both families and both dimensions. Rank the eight settings by mean final Amari at update120 over all12 development cases. Tie-break by higher mean historical SNR, then setting name. No per-seed or per-dimension selection.",
+    "eligibility": "Require all12 finite, successful development results for each candidate. Technical failure stops the campaign for review, not an automatic exclusion of an inconvenient setting.",
+    "check": "Selected setting versus lr003 on all12 new check cases, to240 updates, with120 also reported. If the selected setting equals lr003, reuse the same check fit; do not duplicate training.",
+    "lock": "Write a non-overwritable selection_frozen.json before generating check data. Results from check seeds cannot trigger automatic retuning.",
+    "inference": "Development is descriptive. Check is a small descriptive transfer diagnostic, not a claim of superiority or the final20-seed confirmation. All source-optimal checkpoints, if inspected, are labelled retrospective and never used as outputs."
+  },
+  "execution": {
+    "development_fits": 96,
+    "maximum_check_fits": 24,
+    "maximum_total_fits": 120,
+    "worker_timeout_seconds": 1200,
+    "warmup_updates": 2,
+    "stop": "STOP_AFTER_RUN stops after saving the active fit. Any validation failure, Python error, nonfinite update, timeout or integrity mismatch stops the chain and preserves logs. No retry, relock or fallback.",
+    "isolation": "One numerical worker at a time; refuse other Python/Octave compute. Normal Windows desktop applications remain allowed.",
+    "clock": "Synchronized observation preprocessing, initialization and updates. Extra diagnostics, trajectory I/O, warmup and scoring excluded from fitting time but separately recorded; full worker wall time also reported."
+  },
+  "validation_tolerances": {
+    "blocked_gradient_atol": 1e-08,
+    "blocked_gradient_rtol": 5e-08,
+    "short_trajectory_atol": 1e-07,
+    "short_trajectory_rtol": 1e-08,
+    "frozen_bandwidth_fd_relative": 0.005,
+    "gumbel_bessel_logdensity_atol": 1e-08,
+    "fgm_native_gradient_atol": 1e-08,
+    "generating_identity_metric_amari": 1e-08
+  },
+  "limitations": "Small non-exhaustive one-factor grid: no joint h/H search and no claim to find globally optimal hyperparameters or a converged separator. Float64 choice fixed for this diagnostic, not evidence that float32 is unusable. No final confirmation, article edit or extra campaign is launched by this preparation."
+}

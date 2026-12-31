@@ -1,0 +1,95 @@
+{
+  "BCA.py": {
+    "url": "https://raw.githubusercontent.com/BariscanBozkurt/Biologically-Plausible-Correlative-Information-Maximization-for-Blind-Source-Separation/main/src/BCA.py",
+    "sha256": "e3b2f368842f6fd4011c8f5b527a434e133f4191c7b11dacc73dd3940b272c04"
+  },
+  "BSSbase.py": {
+    "url": "https://raw.githubusercontent.com/BariscanBozkurt/Biologically-Plausible-Correlative-Information-Maximization-for-Blind-Source-Separation/main/src/BSSbase.py",
+    "sha256": "ba74cb6b31e5551e3cb3b35c9a61cd297200bb072e50a1f864272d86da727431"
+  },
+  "bss_utils.py": {
+    "url": "https://raw.githubusercontent.com/BariscanBozkurt/Biologically-Plausible-Correlative-Information-Maximization-for-Blind-Source-Separation/main/src/bss_utils.py",
+    "sha256": "0de7dd08e623699d57772c01fcd7fc18c74d962c313b969f1ea26aef807744d1"
+  },
+  "dsp_utils.py": {
+    "url": "https://raw.githubusercontent.com/BariscanBozkurt/Biologically-Plausible-Correlative-Information-Maximization-for-Blind-Source-Separation/main/src/dsp_utils.py",
+    "sha256": "5c1703e6b466954e44a30f77bffefcffd6ecac7af54abb801ad255065f33d3a0"
+  },
+  "numba_utils.py": {
+    "url": "https://raw.githubusercontent.com/BariscanBozkurt/Biologically-Plausible-Correlative-Information-Maximization-for-Blind-Source-Separation/main/src/numba_utils.py",
+    "sha256": "ed1326234d24c6c3dab3b6d69869bfefa44d4ebbcdd4741cfadbf54aff280852"
+  },
+  "sobi.m": {
+    "url": "https://raw.githubusercontent.com/sccn/eeglab/develop/functions/sigprocfunc/sobi.m",
+    "sha256": "882bcb0e358e9ff90a29d78c78400da788b40cc5bf9500bdfe14afc78cfd130d"
+  },
+  "tca1_0.tar.gz": {
+    "url": "https://www.di.ens.fr/~fbach/tca/tca1_0.tar.gz",
+    "sha256": "2f483c5c9d0baac6cc59bbdde0db194daf5d7998f5e34f3adda0b04dc5efc533"
+  },
+  "gbica_author_bss3.ipynb": {
+    "url": "https://raw.githubusercontent.com/wiskott-lab/gradient-based-ica-GrICA/master/bss3.ipynb",
+    "sha256": "f2a46e5ca6d7779e4e8950206502364c908ee39c23f6a3cb9dab9b4e4a682822"
+  },
+  "gbica_author_power.py": {
+    "url": "https://raw.githubusercontent.com/wiskott-lab/gradient-based-ica-GrICA/master/tf_powersfa.py",
+    "sha256": "38e9d01e127797c062f57989b065309d23973b3e3a7d4a5f4c5a6b9b31f354f4"
+  },
+  "gbica_author_utils.py": {
+    "url": "https://raw.githubusercontent.com/wiskott-lab/gradient-based-ica-GrICA/master/gbica_utils.py",
+    "sha256": "c662a21550d669ab39673a10ddfad4bf016b15bd57b40d7fb875f8ea98467b9e"
+  },
+  "TCA_original_matlab_files": {
+    "utilities\\argmin.m": "1b28f25994c2cf305e3abe90329844d5db802ca9bc815a80a62f214e46ca5b5a",
+    "utilities\\assert.m": "87ea1b34fbfa1b324689181225f851eb7d3cdccd905d76bc23c786f362930033",
+    "utilities\\chol_gauss.m": "dc16327666d78dd35a28325c521fd679f6e468ceaff75a0cdf065958d66625b5",
+    "utilities\\chol_hermite.m": "24ab1d7bd7a8a0f19dd395c657eabae1e450c818949d2e0352b700068baeb7ec",
+    "utilities\\chol_poly.m": "682e87f5c960ff3f92e180272f1b32eb6d02f48b4f51fddb8f107b9a664bf1e1",
+    "utilities\\connected_components.m": "985aaf09ba781093a062982fd6d26c67862ae8969d501c79382e99cf2b62a98c",
+    "utilities\\generate_smoothingwin.m": "afb5e5ea109ca7ca1d9142aff3aebe1628fbf104292a88afcb489c99a87f7cc1",
+    "utilities\\ind2subv.m": "671c49bed983c05824ed776ceadac52c945753f58b7f8ca4d494de8c1aeee8f7",
+    "utilities\\isvector.m": "c3c8b4b6d31548f01bb407ac73cd5f59321cc521b8fd5b319c28eaed65f02cca",
+    "utilities\\jader.m": "ffcc502ea249914f36620201c1de614e2e82aac992d47e9e8ba4d917ea6d2c9b",
+    "utilities\\minimum_nonspanning_tree_edges.m": "e4cf1ccd6faea1236e108ea03a1a5b3ecccf1e666acfb77ad8e5d7efe3fb265b",
+    "utilities\\mysize.m": "913d2683f512c6befd5dd97804eb1005baba485194cd6f817ec2cd3a2b08de9b",
+    "utilities\\neighbors.m": "2872e446b7ed27100d2ac658858924b476a7ce9987053244d92a0a9da770d0a6",
+    "utilities\\normalize_tcaresult.m": "57cc4dce5fb3bf306385c2b9b2d4aaa5d551e94d68fec80c4286ca8087ade73b",
+    "utilities\\perf_ica.m": "756c1fcddb17d113db6191e30687ad81c9439f96a2125518385c830869844342",
+    "utilities\\rand_orth.m": "4560fab5d7dbc8052ec0b0faad24ff153008e1451c52290e08e251efcd00c371",
+    "utilities\\setdiag.m": "d4707d8cc37208e3dc3e82a69e5d4ebd87f316fc2f4f3d529b9e33dd9ea5dd88",
+    "utilities\\tree2adjmat.m": "c90b57163a51a8c382aa02c2c6bea77a265ef4494a6139f6292199d32a7a480f",
+    "contrasts\\contrast_tca.m": "8676ac8353d4fd73697aeffb51e2f1358367b82f26494c29a30989bf945c0124",
+    "contrasts\\contrast_tca_cum.m": "da5a70661c7bf0d093132f0575b07fefb9d2e2fc4c31bbc12f5d7affba1f30e5",
+    "contrasts\\contrast_tca_cum_multupdate.m": "78c6c0110a802db743fdba2138f01210067646d862768e095b11a72150bc807d",
+    "contrasts\\contrast_tca_cum_update.m": "0d8da367d935b616d55f7725ad5bc656a221415c5c3b4e29b4c8a8eb912fe7b5",
+    "contrasts\\contrast_tca_grad.m": "6279a686c5a09797dc9ad9dea125fdffd8ffe1651a23263c79bac2e567e2a421",
+    "contrasts\\contrast_tca_kde.m": "842acfa71ae5f7d2724f12eb9b85c85bf883c24b53ccf63d3cf5bd10c3b33506",
+    "contrasts\\contrast_tca_kde_multupdate.m": "4d1a58ab3d71bcd250092d5fcaff66258c1fa2b321140aa6e4228583135c9db3",
+    "contrasts\\contrast_tca_kde_update.m": "ad874ab3f0a123fc15cf06a8fb126cfe13346f3d6d5d6d088f72322c6d52d8a2",
+    "contrasts\\contrast_tca_kgv.m": "398c4f46e6b66e554c514a7860825ab5576cf8d4a74e65c8044789eb11fc0dd5",
+    "contrasts\\contrast_tca_kgv_multupdate.m": "937d8b69713527817ae217ba5fd31511cce5643680b4fd3487e9c860911f3319",
+    "contrasts\\contrast_tca_kgv_update.m": "5493ac0c17f1dc4f50601d0d4a6074faa5a2b401936eaa79f64767a9a76c3e0d",
+    "contrasts\\contrast_tca_multupdate.m": "5aaf7b7c83e4ecf7bbe70a98de96350b132b0b4d3dba5ffed1df4f87231268bb",
+    "contrasts\\contrast_tca_statio.m": "37ef2b17e3ff34ca12da3b5c89cc7fec8e6189b73fea1f5c9ca2d27786f748da",
+    "contrasts\\contrast_tca_statio_multupdate.m": "4c031c70921327f39d3b2a0e29c376e1a10d63b1e3b74a44de627c44d902818e",
+    "contrasts\\contrast_tca_update.m": "0accf3f4108e8f3557c7b0f56ede0479b8af2c7bceb0e08a582a99e49b6f445a",
+    "contrasts\\kdefft.m": "02cd4db42d895163a2fbb74454c82351cf823eca2167d7a52260ebeb73147b4e",
+    "contrasts\\kdefft2d.m": "66c7d610f779485504f8faaf198ee2a2a0e2b5642d10ba3ce87e5547c8bfb643",
+    "contrasts\\myperiodogram.m": "efd0c4d5430fa86180fb15086242762e75cf5bcf276c51fb568262d4182858c1",
+    "contrasts\\smooth_mat.m": "f91466f201f501a8b55e947afa07c6deb1db98dacad523a3b9f4c584dcabb9c6",
+    "contrasts\\spectral_density.m": "9e3f56f3303c11fa91d992648ce1e0a0db40a476f751a9350b716d7e27ff1630",
+    "contrasts\\subsample.m": "bab1a516005ab4d6e6ec13d81451913d923ab27a92383eaddee5915f87f29ab3",
+    "contrasts\\subsample_sd.m": "0bbcc7601fbaa1a50798d52877c26d092af445998027d6fbce98544391c7507c",
+    "optimization\\compute_empgrad.m": "79ff849826abae1eeeb62d4e768b556e19831250ecb464b9dcb3d18eea6448da",
+    "optimization\\conjugate_gradient.m": "294d8e553d031d7ce3751fa410e6e4a5246321b054d0369d2b5ff369f77e8c0f",
+    "optimization\\directionalfun.m": "ff5ff10007907b09d39fdf860dc6975e5e6d67d0d4539a0c1298ea107f32b284",
+    "optimization\\linesearch.m": "5f62b1c0ab59bcd78eeb2a96d7042054a21f81ae8b211ba5b8046ef624667f70",
+    "optimization\\linesearch_descent.m": "0e04ad60c5ec98fc6781cb7bf774e166029f0347330e85cb1cbe9deec45ad284",
+    "optimization\\orth_1D_exhaustive.m": "776f607fab6bea284fe1defc1af461099a05820e1b43e873435088b174e3a858",
+    "optimization\\orth_1D_localsearch.m": "c79140afad056b78a7ea0aaa97689f9447f9c8f798f05886f280d319120b7ada",
+    "optimization\\orth_tca.m": "8f9b714e48a241408366022d89169ae4f1882defe1699db02a0f5d4d25aa922f",
+    "optimization\\spheres_2D_exhaustive.m": "19cf3374962a6b25986b85e7cacac22e77ba7b63da2f1c2a71cf2121d95581be",
+    "optimization\\spheres_2D_localsearch.m": "3f3d19c3577977db8e6d25265fd74e74d1229d5623ac3fb8a736e962b7837da5",
+    "optimization\\sphere_tca.m": "176f44150371407a85664f9605a113d708ccac25ea750bab6ecac5538e8cc0ca"
+  }
+}

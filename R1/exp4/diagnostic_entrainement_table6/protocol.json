@@ -1,0 +1,38 @@
+{
+  "title": "Observed original DV training: FGM versus Gaussian, historical Table 6",
+  "date": "2026-12-20",
+  "status": "Exploratory, six instrumented runs on predetermined historical seeds; no performance tuning or replacement of published results.",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "targets": [
+    "FGM",
+    "Gaussian"
+  ],
+  "training": {
+    "epochs": 800,
+    "batch_size": 1024,
+    "hidden_dim": 128,
+    "learning_rate": 0.001,
+    "critic_steps": 1,
+    "output_clip": 8,
+    "milestone": 300,
+    "lr_gamma": 0.1,
+    "torch_seed": 42,
+    "copula_seed": 1234,
+    "initializer": "identity"
+  },
+  "implementation": "Call the ORIGINAL run_copula_dv function with S_np=None and original Exp12 arguments. An external Python line observer copies states/gradients; it neither alters original source nor substitutes algorithm operations. A short original-versus-observed run must give bitwise equal final separator and loss history, plus equal final Torch RNG states, for each family before execution.",
+  "data": "Exact sources, rank matching, diagonal-dominant mixing matrices, standardization and whitening from Table6; scenario digests checked. No alternative Gaussian mixing generator.",
+  "checkpoints": "Save B at every update. Save complete critic state at0,20,...,800, and final optimizer states. Record raw/clipped separator gradient, raw critic gradient norm, actual normalized step, condition number, minimum singular value, negative-score clipping and the pre-update minibatch DV criterion. Diagnostic scores computed AFTER the fit.",
+  "independent_data": "Reuse already generated and hashed independent diagnostic blocks from diagnostic_local_table6 for seeds0,1,2. First4 blocks (16000 samples) for fixed-critic DV assessment; all20 blocks (80000) for copula KL and recovery assessment. Same historical mixing and train-fitted preprocessing. No score affects training or checkpoint choice.",
+  "DV_assessment": "Original fixed saved critic and clipping. Four independent reference samples generated from separate fixed RNG streams and shared across checkpoints within a target. Rank-match to current positive marginals. Record mean and spread, positive/negative saturation and score ranges. This is a fixed-critic held-out DV value, not an optimized KL and not directly comparable between critics as a population objective.",
+  "KL_assessment": "Independent non-neural binned copula KL at10/20/30/40 bins, same verified integrated reference probabilities as diagnostic_local_table6. Record own target, true FGM and independence, each relative to its value at the true separator. No claim of equality with neural DV or exact population KL.",
+  "gradient_assessment": "At checkpoints0,100,200,300,400,600,800, eight independent diagnostic minibatches of1024 from independent observations, original shared-rank mechanism, frozen critic. Report unclipped separator gradient norms and variation, angular projections and sign variability. Separate NumPy RNG; no training follows these assessments. These gradients do not establish population bias or critic optimality.",
+  "historical_parity": "Compare final scores with archived individual Table6 values. If absolute SNR difference exceeds0.05dB or Amari difference exceeds0.0001, stop before further scientific fits and report the discrepancy; do not tune to recover it.",
+  "reporting": "Descriptive trajectories for all six runs; no significance claims from three seeds. Best SNR/epoch calculated only retrospectively as a diagnostic, never used to select returned weights. Keep failures and adverse results. Show final/peak SNR, loss and independent divergence trajectories, gradients, conditioning and clipping. Saved learning rates distinguish rate used from next rate.",
+  "timing": "CUDA synchronized at fit boundaries. Observer copying/synchronization and recording overhead is INCLUDED; these times are diagnostic costs, not replacement runtime benchmarks. CPU threads6, one GPU job only. No sleep while running, temporary Windows execution state restored on exit.",
+  "protection": "Freeze new code and protocol. Hash original files, manuscript and supplement, previous diagnostic code and reused data before/after. No original file modification, no relock, no result deletion. STOP_AFTER_RUN stops after the current complete fit. Error traceback retained and run stops."
+}

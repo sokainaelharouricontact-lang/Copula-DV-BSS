@@ -1,0 +1,6 @@
+theta,contrast,mean,wins
+0.9,CopulaDV(3200) - Keziou best iterate (oracle bound),-0.2293287415543997,12
+0.95,CopulaDV(3200) - Keziou best iterate (oracle bound),-6.599973178991982,7
+0.99,CopulaDV(3200) - Keziou best iterate (oracle bound),-0.21588446073067757,12
+0.995,CopulaDV(3200) - Keziou best iterate (oracle bound),-4.304621772960537,8
+0.999,CopulaDV(3200) - Keziou best iterate (oracle bound),-4.507426294006654,11

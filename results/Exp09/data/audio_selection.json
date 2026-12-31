@@ -1,0 +1,38 @@
+{
+  "url": "https://www.openslr.org/resources/12/dev-clean.tar.gz",
+  "license": "CC BY 4.0",
+  "md5": "42e2234ba48799c1f50f24a7926300a1",
+  "sha256": "76f87d090650617fca0cac8f88b9416e0ebf80350acb97b343a85fa903728ab3",
+  "calibration_speakers": [
+    84,
+    174,
+    251,
+    422
+  ],
+  "test_speakers": [
+    652,
+    777,
+    1272,
+    1462,
+    1673,
+    1919,
+    1988,
+    1993,
+    2035,
+    2078,
+    2086,
+    2277,
+    2412,
+    2428,
+    2803,
+    2902,
+    3000,
+    3081,
+    3170,
+    3536
+  ],
+  "selection": "numeric speaker IDs, consecutive disjoint pairs; utterances sorted by relative filename; first 10 seconds after concatenation",
+  "sample_rate_original": 16000,
+  "sample_rate_experiment": 8000,
+  "duration_seconds": 10
+}

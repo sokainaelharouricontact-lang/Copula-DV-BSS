@@ -1,0 +1,136 @@
+{
+  "name": "Exp5 V2: sample-size, memory and precision-time, failure-resilient",
+  "prepared_date": "2026-12-22",
+  "D": 2,
+  "theta": 0.9,
+  "sizes_control": [
+    1000,
+    2000,
+    5000,
+    7000
+  ],
+  "sizes_new": [
+    15000,
+    20000,
+    50000
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "dtype": "float32",
+  "query_block_rows": 256,
+  "cpu_threads": 1,
+  "required_gpu": "RTX 2060",
+  "data": "Unmodified Exp5 make_case, Exp2 source and diagonally dominant mixing generator. Identical data for both methods in each N/seed. Sizes are not nested; mixing can change with N because the same random stream generates sources first.",
+  "dv": {
+    "batch": 1024,
+    "hidden": 128,
+    "lr": 0.001,
+    "milestone": 300,
+    "critic_steps": 1,
+    "torch_seed": 42,
+    "copula_seed": 1234,
+    "initialization": "identity after original whitening",
+    "selection": "final iterate",
+    "updates_fixed": 800,
+    "updates_extended": 1600,
+    "record_every": 20
+  },
+  "keziou": {
+    "updates_fixed": 30,
+    "learning_rate": 1.0,
+    "schedule_power": 0.8,
+    "max_updates_matched": 10000,
+    "initialization": "identity",
+    "reference": "FGM theta 0.9",
+    "blocking": "All four quadratic temporary operations, query rows only, full N reference dimension; no subsampling, no change of CDF convention or bandwidth.",
+    "matched_time": "Continue until at least 30 updates and first completion beyond the DV1600 operational time. Preserve fixed30, last within DV800 and last within DV1600 separately. If DV1600 is unavailable, use DV800; if neither is available, still run fixed30. No best-SNR selection."
+  },
+  "timing": "Synchronized wall time on the same GPU; includes method-specific preprocessing, data transfer, initialization and fitting. Excludes source generation, imports, one common warm-up, extra state archival, external metrics and disk I/O. Native method times are secondary. Fixed-30 memory/time stored at step 30 even if the matched-time trajectory continues.",
+  "memory": "Fresh process per method/case, same tiny CUDA warm-up and empty_cache before reset. Record max_memory_allocated, max_memory_reserved, baseline allocation and CUDA free/total before fit. Peaks include method preprocessing and all input tensors; exclude external scoring. PyTorch counters exclude driver/context and Windows shared GPU memory. Process peak working set is separate, including imports/warm-up. No forced dense large-N OOM trials.",
+  "metrics": [
+    "SNR(dB)",
+    "Amari",
+    "MSE",
+    "|r|",
+    "method_seconds",
+    "peak_allocated_bytes",
+    "peak_reserved_bytes"
+  ],
+  "evaluation": "Fitting realizations, original metric functions. No source score enters fitting, checkpoint selection, stopping, block size or budget choices.",
+  "statistics": {
+    "fixed": "14 tests: 7 N x SNR/Amari, DV800 minus Keziou30",
+    "matched800": "14 tests: 7 N x SNR/Amari, DV800 minus Keziou within DV800 time",
+    "matched1600": "14 tests: 7 N x SNR/Amari, DV1600 minus Keziou within DV1600 time",
+    "extension": "7 tests: 7 N, DV1600 minus DV800 SNR",
+    "adjacent_N": "12 tests: 6 adjacent N x 2 methods, fixed-budget SNR; seeds paired but datasets not nested",
+    "curve_common_time": "16 SNR tests: 4 control N x budgets 2/4/8/16 s, last archived completed state within time, no extrapolation",
+    "incomplete": "Inferential p and pointwise t CI only for endpoints with all 20 valid paired seeds. Other pairs descriptive. Preserve every planned family slot; unavailable tests enter adjustment as 1 but are displayed NA. Failures never replaced by zero or low SNR.",
+    "time_to_accuracy": "First archived threshold crossing only, DV every20 vs Keziou everyupdate, no interpolation. Horizon DV1600; failures separate from nonattainment. Report counts and medians conditional on hitting. No confirmatory asymptotic scaling or Spearman test with failures assigned arbitrary ranks."
+  },
+  "validation": "Before run: GPU identity, foreign Python processes/nvidia-smi, protected hashes; compare four blocked primitives and composite gradient against dense original on N=257 (non-divisible block) in float32/64; compare 30-update blocked/instrumented and native dense trajectories at N=1000 seed0, and float32 versus float64 recovery. Gate: function rtol 5e-5/atol 5e-6 in float32 and 1e-9/1e-10 in float64; final W max difference 5e-4/1e-7; SNR32-vs64 <=0.05 dB on this control only. These are diagnostic tolerances, not universal equivalence guarantees. Additionally, compare instrumented DV800 and DV1600 separators and losses with unchanged native runs (N1000 seed0): W absolute difference <=1e-5, losses <=1e-4. Validation must pass before run; no relock.",
+  "failure": {
+    "policy": "Continue next method/case after case numerical/runtime/OOM error, crash or timeout, including N=50000. Keep full traceback/stdout, partial trace and valid endpoints. Never delete or retry an existing terminal result automatically.",
+    "fatal": "Stop for integrity mismatch, missing dependency/code or invalid environment. No automatic fix or protocol change.",
+    "worker_timeout_seconds": {
+      "dv": 300,
+      "keziou": 900
+    },
+    "timeout_scope": "Fresh worker wall time includes imports, warm-up, fitting, trace archives and final checks. Resource safeguard, not a method optimization budget. On timeout kill and wait only for owned worker; keep existing trace. Unfinished extended endpoint remains missing; completed fixed checkpoints remain usable.",
+    "resume": "Skip all completed terminal records, including failures. Interruptions without a result may resume with a new attempt path; all older partial logs remain. STOP_AFTER_RUN stops between method fits; user removes sentinel only when resuming."
+  },
+  "reuse": "Original sources and archived measurements inform the design and estimates. Old timings/peaks from dense or partially blocked implementations are not silently combined with new fully blocked measurements. Control N values are rerun for harmonized time and memory curves.",
+  "duration_estimation": {
+    "basis": "Exp2 N4000, Keziou partial blocks float32 30 updates mean 2.2183861099s; DV historical Exp5 around 9s at 800 updates",
+    "formula": "Keziou fixed30=2.2183861099*(N/4000)^2; pair=18+max(fixed30,18) seconds provisionally. DV1600 approx18s, all N/20 seeds, plus setup/archives/analysis. No measured pilot.",
+    "new_only_planning_hours": [
+      3,
+      5
+    ],
+    "all_sizes_planning_hours": [
+      3.5,
+      6
+    ]
+  },
+  "version": 3,
+  "supersedes_preparation": "V1 is preserved, unexecuted; this version adds trajectories and per-case failure handling.",
+  "curve_budgets_seconds": [
+    2,
+    4,
+    8,
+    16
+  ],
+  "accuracy_thresholds_db": [
+    25,
+    30,
+    35
+  ],
+  "integration": "Main section3.6 Table7 fixed800/fixed30; Figure1 precision-time and threshold counts; S5 includes all N, paired contrasts, missing/technical outcomes, memory scope and numerical gates. No manuscript changes before results exist.",
+  "amendment_20261222": "User explicitly requested Copula-DV in both campaigns. Already present here: retain 140 fresh DV and140 fresh Keziou fits. Add mandatory new-DV budget provenance and hash check; no duplicate DV fitting. Prior preparation preserved in preparation/amendment_paired_20261222/before.",
+  "expected_datasets": 140,
+  "expected_fits": {
+    "dv": 140,
+    "keziou": 140,
+    "total": 280
+  },
+  "paired_execution": "For every N/seed, execute fresh DV then fresh Keziou sequentially in independent processes on the same GPU. Keziou receives times only from the new paired DV result, whose SHA256 and matching dataset digest are saved. If DV failed before an endpoint, that matched comparison is missing; retain any completed endpoint and fixed30 Keziou. Never use old DV time as fallback. --max-cases counts paired datasets."
+}

@@ -1,0 +1,48 @@
+{
+  "name": "exp2_generation_control_table4_configuration",
+  "prepared_utc": "2026-12-18",
+  "question": "Reviewer 4, comment 1: does rank-rearrangement generation give Copula-DV BSS a structural advantage?",
+  "replaces_in_manuscript": "Supplementary Table S5 (generation diagnostic with normal mixing matrices). The old study folder is kept, not deleted.",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "N": 4000,
+  "D": 2,
+  "copula": "FGM, theta = 0.9 (Kendall tau = 0.2)",
+  "arms": {
+    "rank": "Archived Table 4 datasets, regenerated and checked bit for bit (sources, mixing matrix).",
+    "quantile": "Same FGM uniforms U and same mixing matrix; sources are population quantiles of the same marginals: Laplace(0,1), and tanh(0.8 G + 0.4 sin(2 pi 0.007 t + phase)) averaged over the historical time grid and phase. Both columns standardized as in the historical generator."
+  },
+  "mixing": "Historical near-diagonal generator of Table 4 (diagonal in [0.75, 1.25], off-diagonal in [-0.45, 0.45], cond < 15), identical in both arms.",
+  "preprocessing": "Channel standardization; whitening for Copula-DV BSS, as in Table 4.",
+  "methods": {
+    "CopulaDV": "Primary. Identity start, 800 updates, batch 1024, width 128, Adam 1e-3, milestone 300, torch seed 42, copula seed 1234, FGM target theta 0.9, final iterate.",
+    "Keziou30": "Torch float64, 30 full-batch updates, step 1/(k+1)^0.8, FGM target theta 0.9.",
+    "FastICA": "scikit-learn FastICA, random_state = seed, max_iter 2000, tol 1e-4, unit-variance whitening."
+  },
+  "reproduction_gate_dB": 0.05,
+  "reproduction_gate_rule": "Rank arm of Copula-DV must reproduce the archived Table 4 SNR within 0.05 dB for every seed, otherwise the campaign stops. Baseline differences are reported, not tuned.",
+  "primary_endpoint": "Paired SNR difference quantile minus rank for Copula-DV BSS: mean, 95% t interval, Holm over the three methods, and TOST with margin +/- 1 dB (90% interval).",
+  "secondary_endpoints": "Same paired difference for Keziou and FastICA; change of the Copula-DV gain over each baseline between arms (interaction); Amari index; Kendall tau of the sources in each arm.",
+  "selection": "None. Final iterates only; true sources used only for scoring.",
+  "estimated_duration_minutes": 15
+}
