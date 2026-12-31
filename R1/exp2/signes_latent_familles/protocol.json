@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "purpose": "Exp2: independent validation of sign-aware initialization on saved common-factor data and six copula families",
+  "latent_seeds": [1600001000,1600001001,1600001002,1600001003,1600001004,1600001005,1600001006,1600001007,1600001008,1600001009,1600001010,1600001011,1600001012,1600001013,1600001014,1600001015,1600001016,1600001017,1600001018,1600001019],
+  "latent": "Reuse exact nominal factor D2 data, mixing, whitening, calibration and all six historical method results. Never refit calibration. Additional independent OBSERVATION validation: original source generator stream 81, N=4000, original train affine transform. Saved original test reused only after selection; this is a paired follow-up, not a fresh confirmation.",
+  "families": ["fgm","gaussian","student_t4","clayton","gumbel","amh"],
+  "family_seed_base": 1820000000,
+  "repetitions": 20,
+  "family_kendall_tau": 0.2,
+  "family_parameters": "FGM=.9; Gaussian and Student-t(df4)=sin(pi*.2/2); Clayton=2*.2/(1-.2); Gumbel=1/(1-.2); AMH=root of existing exact Kendall tau formula. Frozen known targets isolate sign handling, not estimation robustness.",
+  "family_data": "Direct copula sampling with Laplace(0,1) and tanh(.8G+.4sin(Phi)) inverse CDF; frozen diagnostic_rank_init quantile table. Same mixing and repetition seed across families; family-specific independent RNG streams 200+10*family_index, +1 validation, +2 test. N=4000 each. Training mean and symmetric raw covariance whitening only. Test generated after selection is committed.",
+  "training": {"epochs":800,"hidden_dim":128,"batch_size":1024,"lr":0.001,"milestones":[300],"gamma":0.1,"torch_seed":"case seed","copula_seed":"case seed + 100000","return_best":false},
+  "initializers": ["fastica","jade"],
+  "initialization": "Same observation-only canonicalization as prior sign validation: normalize rows; first row largest loading positive; flip second row if output Kendall tau negative. In-memory AST substitution of the single original identity-initialization statement only. Original DV objective/network/optimizer/update loop untouched; identity equivalence tested before freeze.",
+  "signs": {"fgm":[[1,1],[-1,1]],"gaussian":[[1,1],[-1,1]],"student_t4":[[1,1],[-1,1]],"clayton":[[1,1],[-1,1],[1,-1],[-1,-1]],"gumbel":[[1,1],[-1,1],[1,-1],[-1,-1]],"amh":[[1,1],[-1,1],[1,-1],[-1,-1]],"beta":[[1,1],[-1,1],[1,-1],[-1,-1]]},
+  "permutations": "Parametric targets are exchangeable D2: native order only. Beta: both [0,1] and [1,0], four signs each; report signs-only native order and signs-plus-order separately. No refitting or rotation of target.",
+  "selection": "Primary KL on empirical copula 10x10 grid vs fixed target cell probabilities. Ranks/(N+1). Parametric analytic CDF or deterministic conditional quadrature; empirical beta exact mixture of beta-CDF increments. Probability floor 1e-15 only for numerical zero, normalized. Argmin stable declared candidate order. No source arrays, mixing or source SNR accepted by fit/selector. CDF distance secondary diagnostic only, never choose between criteria after seeing results.",
+  "report": "SNR mean/sample SD/min/median, >=30dB count (descriptive on latent), Amari mean, costs for all starts+initialization+target-grid+selection+calibration, paired gains and exploratory Student t 95% CI, all candidate metrics and a-posteriori best-SNR selection frequencies/regret; compare both native DV and identity DV; preserve all outcomes.",
+  "higher_dimensions": "Implement bounded coordinate search with caching and explicit known global-flip symmetry flag. First cheap observation-validation scoring of signed initializers, followed by at most K DV starts and validation selection. Validate combinatorics/budget using synthetic score fixtures only; no D5/D10 training, no claim of statistical validation or global optimality. Permutation handling remains separate.",
+  "expected_new_fits": {"latent_parametric":92,"latent_beta":320,"families":840,"total":1252},
+  "operational": "Serial fits, one CPU thread, RTX2060, Python3.10; transient sleep inhibition; append-only results; SHA256 lock and dependencies checked; stop on first execution error; no relock, retry-errors or old campaign restart. Reserved pilot seed 1899000000."
+}

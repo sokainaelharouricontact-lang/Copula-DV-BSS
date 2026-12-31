@@ -1,0 +1,23 @@
+{
+  "purpose": "Paired 2x2 reference-by-algorithm comparison, followed by fresh-seed confirmation",
+  "development_seeds": "Exact existing 1600001000..1600001019",
+  "confirmation_seed_base": 1830000000,
+  "confirmation_repetitions": 20,
+  "development_initializers": ["fastica","jade"],
+  "confirmation_initializers": ["fastica"],
+  "confirmation_scope": "Primary FastICA strategy only; JADE remains a development sensitivity analysis",
+  "reference_kinds": ["parametric","beta"],
+  "algorithms": ["DV","Keziou_adapted"],
+  "candidates": "Same four sign vectors and two orders from stage2 for both algorithms and both targets; identical effective B0 in observation coordinates",
+  "primary_selection": "KL30",
+  "selection_freeze_reason": "Chosen from phase1 development: lowest mean regret 3.910892 dB among predeclared non-neural criteria for beta/FastICA/eight candidates. Before examining stage2 harmonization results, before independent DV diagnostics, before ANY fresh confirmation data. No later criterion replacement.",
+  "sensitivity_criteria": ["KL10","KL20","CDF","MMD"],
+  "fresh_data": "Unchanged factor generator D2, Ntrain=Nvalidation=Ntest=4000, mixing stream10, training20, test21 generated only after durable selection, validation81; same original training standardization then symmetric whitening. New calibration fit30 N4000 and validation31 N2000; unchanged 7-family fitting and independent calibration-validation likelihood family choice. Beta uses all same4000 calibration ranks.",
+  "DV": "Original read-only 800 updates, previous.fit_dv, final iterate, frozen hyperparameters",
+  "Keziou": "Experimental initialization/time-budget adapter; original output KDE, bandwidth rules, lr1/k^.8, float64, no row normalization/gradient clipping/source selection. Parametric reference same finite-difference score as legacy. Beta reference exact stable mixture logdensity and analytic score at reflected survival coordinates.",
+  "time_budget": "For each seed/initializer/sign/order, common cap=max(actual DV-parametric fit seconds, actual DV-beta fit seconds), including each fit setup. Both Keziou targets use this same cap. Stop after first iteration crossing it; select LAST COMPLETED iterate <=cap. Save all iterates, times and overshoot. Also report secondary endpoint at the corresponding single DV-reference time. Max1000 iterations guard; no SNR/validation-based stopping. DV800 may consume less than common cap; disclose actual and allocated times, not claim identical elapsed.",
+  "cost_reporting": "Sum all candidate fits, overshoot, setup, initializer, calibration and selection. Report training actual and allocated separately. Historical120-step Keziou is contextual only, not matched factorial baseline.",
+  "expected": {"development_reused_DV":640,"development_new_Keziou":640,"confirmation_new_DV":320,"confirmation_new_Keziou":320},
+  "report": "Per-seed/all-candidate SNR, Amari, selection regret; paired Student-t95% CIs for beta-parametric within algorithm and DV-Keziou within reference, plus difference-of-differences interaction. Fresh20 primary confirmation separately from development; exploratory unadjusted intervals and SDs. No guaranteed winner or rewriting reviewer responses.",
+  "operational": "Serial stages only, error-stop, no retry/relock, previous files read-only, checkpoint append-only, temporary sleep prevention"
+}

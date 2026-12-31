@@ -12,7 +12,7 @@ Seven sample sizes × 20 seeds. Use fixed endpoints for Table 7. Table S18 uses 
 |---|---|
 | [7](tables/Table_7.csv) | Sample-size scalability at D=2 : 800 updates for Copula-DV BSS and 30 for Keziou. All entries are mean ± standard deviation over 20 paired seeds. Bold denotes the better mean recovery metric at each N . Timing details are given in Supplementary Section S5. |
 | [S18](tables/Table_S18.csv) | Matched-time recovery over 20 paired seeds. T is mean Copula-DV BSS time (s); SNR is mean ± standard deviation. Δ denotes Copula-DV BSS minus Keziou SNR, with pointwise 95% intervals. Adjusted p -values use separate 14-test Holm families for the two budgets. K is the median number of completed Keziou updates; W counts Copula-DV BSS wins. |
-| [S5_memory](tables/Table_S5_memory.csv) | Peak allocated memory (MiB) |
+| [S18a](tables/Table_S18a.csv) | Mean peak allocated PyTorch memory over 20 cases at each sample size. |
 
 ## Figures
 

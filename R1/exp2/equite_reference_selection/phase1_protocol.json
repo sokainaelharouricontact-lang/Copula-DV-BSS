@@ -1,0 +1,14 @@
+{
+  "scope": "First analyze saved common-factor D2 candidates. No new separator training in this phase.",
+  "seeds": "Original 1600001000 through 1600001019; all retained.",
+  "inputs": "Read-only signes_latent_familles outputs and complements_r4 nominal data/calibrations; SHA256 verified.",
+  "validation": "Exactly the saved 4000 mixed-observation validation rows, source stream81, same training affine map.",
+  "calibration_assessment": "New independent 4000 joint source realizations from original factor generator, stream82. Neither original calibration fit30, family-selection31, observations train20/validation81, nor test21. No refitting of any target. Evaluate all six saved parametric candidate fits plus frozen empirical beta.",
+  "criteria": {"KL_bins":[10,20,30],"CDF":"RMSE over 19x19 interior points (.05,.10,...,.95), target exact cell-integrated CDF","MMD":"Full biased V statistic on all 4000 pseudo-observations and 4000 independent target draws, Gaussian kernel mixture sigma .05,.1,.2,.4; float64, GPU tiled exact sum, checked against CPU formula"},
+  "MMD_sigmas": [0.05,0.1,0.2,0.4],
+  "target_sample_stream": 830,
+  "diagnostics": "Regret, per-seed Spearman(divergence,SNR), and true separating matrix divergence. Source metrics only after source-free scores/decisions are saved. True separator is excluded from practical candidate sets and oracle-best-available metrics.",
+  "criterion_choice": "Development comparisons only. No independent-validation claim on these 20 already-observed seeds. Any revised criterion must be frozen before new-seed confirmation.",
+  "next_steps": "After phase1, freeze separate small training stages: missing parametric candidates, near-true diagnostics, independently trained DV critics, experimental Keziou-Beta with density/gradient checks, harmonized 2x2 and time-matched checkpoints, new-seed confirmation. Do not launch a >1000-fit campaign directly.",
+  "numerics": "Use frozen target_grid implementation for KL/CDF; its documented 1e-15 cell floor is preserved. MMD full float64 no feature approximation. CPU threads1, RTX2060, no concurrent heavy jobs. Stop on execution error; preserve all outputs."
+}

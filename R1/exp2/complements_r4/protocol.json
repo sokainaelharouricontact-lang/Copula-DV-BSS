@@ -1,0 +1,136 @@
+{
+  "version": 1,
+  "title": "Exp2-R4: independently calibrated dependence, without copula-driven source generation",
+  "status_rule": "No scored campaign fits before successful smoke, timing pilot and SHA256 lock. Development checks use reserved seeds, never campaign recovery scores.",
+  "seed_base": 1600000000,
+  "seeds": 20,
+  "dimensions": [
+    2,
+    5
+  ],
+  "n_train": 4000,
+  "n_test": 4000,
+  "n_calibration_fit": 4000,
+  "n_calibration_validation": 2000,
+  "n_calibration_small": 1024,
+  "n_diagnostic": 2000,
+  "mechanisms": {
+    "factor": "s_j = a_j*z + e_j, z ~ Laplace(0,1/sqrt(2)); a=[0.6,0.9,0.7,1.0,0.8]. Independent unit-variance innovations: Laplace, uniform, t5, centered exponential, logistic.",
+    "amplitude": "s_j = exp(b_j*z-b_j^2)*e_j, z ~ N(0,1); b=[0.4,0.6,0.5,0.7,0.45]. Same independent unit-variance innovations. Shared amplitude, no rank rearrangement or copula sampler in source generator.",
+    "fgm_control": "D=2 only, exact FGM(theta=0.9) draws with population Laplace and uniform inverse CDFs. Explicit matched-model diagnostic, not physical evidence."
+  },
+  "calibration_regimes": {
+    "nominal": "4000 fit rows and 2000 independent validation rows; same mechanism parameters as train/test, different realizations.",
+    "small": "First 1024 rows of the nominal fit calibration, same 2000 validation rows. Only DV_param and DV_beta rerun; train/test/mixing identical to nominal.",
+    "shift": "Multiply a or b by 1.2 in calibration fit and validation only, keeping train/test nominal. Common calibration random numbers with nominal. Only DV_param and DV_beta rerun."
+  },
+  "parametric_reference": {
+    "families_D2": [
+      "independence",
+      "fgm",
+      "gaussian",
+      "student_t4",
+      "clayton",
+      "amh",
+      "gumbel"
+    ],
+    "families_D5": [
+      "independence",
+      "fgm",
+      "gaussian",
+      "student_t4",
+      "clayton"
+    ],
+    "fgm_control_families": [
+      "independence",
+      "fgm",
+      "gaussian",
+      "amh",
+      "gumbel"
+    ],
+    "fitting": "Maximum pseudo-likelihood on fit-only column ranks/(n+1), scalar bounded minimization. FGM pairwise conservative parameter range; Gaussian and t4 equicorrelation, t df fixed at 4; positive Clayton. Parameters fixed after fit.",
+    "selection": "Maximum mean copula log density on separately ranked validation calibration. Ties by declared family order. No separator outputs or recovery scores used. Also save AIC choice and all candidate scores, but AIC does not control DV_param.",
+    "refitting": false,
+    "interpretation": "D5 parametric set imposes restricted exchangeable dependence. Family recovery on FGM control is diagnostic. No claim that physical mechanisms provably lie outside every named family."
+  },
+  "empirical_reference": "Empirical beta copula: uniformly draw a calibration row i, then independent U_j ~ Beta(R_ij,n+1-R_ij), where R are integer column ranks. Fit-only calibration, no family search or validation tuning. Reference fixed before separation. New nonparametric-reference variant, not CODINE implementation.",
+  "mixing": "Dense iid N(0,1) square A, redraw only until cond2(A)<=15, maximum 10000 attempts. Independent mixing RNG; same A across methods and calibration regimes. No noise, no source normalization using test data.",
+  "preprocessing": "Train-only observation mean/std. FastICA, JADE and Keziou receive standardized observations. DV variants and DVICA receive train-only symmetric whitening of standardized observations, as existing Exp1. Apply the same fitted affine map to test observations. Save effective raw-observation W and offsets.",
+  "methods_main": [
+    "DV_param",
+    "DV_beta",
+    "Keziou_param120",
+    "DVICA8000",
+    "FastICA",
+    "JADE"
+  ],
+  "methods_fgm_extra": [
+    "DV_oracle_fgm",
+    "DV_calibrated_fgm"
+  ],
+  "methods_robustness": [
+    "DV_param",
+    "DV_beta"
+  ],
+  "training": {
+    "dv_epochs": 800,
+    "dvica_epochs": 8000,
+    "batch_size": 1024,
+    "hidden_dim": 128,
+    "learning_rate": 0.001,
+    "keziou_epochs": 120,
+    "keziou_learning_rate": 1.0,
+    "keziou_schedule_power": 0.8,
+    "device": "cuda",
+    "cpu_threads": 1,
+    "selection": "One identity initialization, final iterate only; no source arrays enter any fitting method. Same per-repetition torch seed for all DV variants; no hyperparameter, initialization or checkpoint selection from test data.",
+    "timing": "Sequential runs with CUDA synchronization. Save separator outer wall time, calibration time and per-method total including required reference estimation. Budgets differ by algorithm; no equal-time claim.",
+    "keziou_reference": "Unchanged local Keziou full-batch CUDA float64 kernel/update via a private module instance. Its Eq10 marginal convention is survival-valued. Evaluate c(1-u) and its derivative to represent the SAME lower-CDF calibrated target as DV. Explicit coordinate conversion, not a sign-selected alternative. New extension, not numerical reproduction certification of Keziou's paper."
+  },
+  "evaluation": {
+    "primary": "Mean test SNR_dB after Hungarian maximum absolute-correlation matching and scalar least-squares alignment, with test centering only for evaluation. Truth used after training solely for evaluation.",
+    "secondary": [
+      "Amari",
+      "cond_W",
+      "min_singular_W",
+      "test_abs_correlation",
+      "calibration-family counts",
+      "rank-space CDF discrepancy on separate diagnostic samples",
+      "pairwise Kendall tau for sources and absolute sources",
+      "errors and nonconvergence warnings",
+      "wall times"
+    ],
+    "statistics": "Report per-cell sample mean/std and median, 20 planned seeds, all failures; paired mean differences and two-sided Student-t 95% intervals on common successful seeds, with n_pairs. Exploratory intervals, no multiplicity-adjusted discovery claims. Never pool dimensions or mechanisms for the main conclusion.",
+    "prohibitions": "No seed replacement, no exclusion of weak scores or near-singular estimates, no test-based choice, no independent-source SIR formula on dependent data, no scientific interpretation generated automatically."
+  },
+  "expected_fits": {
+    "physical_nominal": 480,
+    "fgm_control": 160,
+    "small": 160,
+    "shift": 160,
+    "total": 960
+  },
+  "operations": "Never change existing studies. No --relock or automatic retry. Append timestamped logs; preserve errors. Resume skips both success and error records. STOP_AFTER_RUN stops after current fit. Two same exception types for a method create STOP_AFTER_RUN. No simultaneous heavy campaigns; temporary awake request only during run.",
+  "limitations": [
+    "Independent unseparated-source calibration is extra information: semi-blind, not fully blind, not proof of real-data availability.",
+    "Physically motivated synthetic mechanisms are not real measurements or CODINE data.",
+    "Known/estimated copula does not alone prove source identifiability; shared-factor models can be ambiguous.",
+    "Single initialization and fixed unequal budgets do not certify global optima; sign/order asymmetry can affect optimization.",
+    "Keziou shares the selected parametric target with DV_param. DV_beta has a different reference; its difference from Keziou cannot isolate optimizer quality.",
+    "Small-calibration study reduces fit sample size only; validation size stays fixed.",
+    "These are new mixtures/settings; historical SNR values are not paired controls."
+  ],
+  "references": [
+    "https://arxiv.org/abs/1607.04430",
+    "https://arxiv.org/html/2211.15353v3"
+  ],
+  "experiment_id": 2,
+  "reviewer_comment": "R4, point 1: oracle copula and generation mechanism",
+  "article_integration": {
+    "Exp2-A": "Independent copula calibration: oracle / known-family estimation / family selection / empirical reference, FGM control at D=2.",
+    "Exp2-B": "Additive common factor and shared heteroscedastic amplitude at D=2: generators do not use the reference rank-matching operation.",
+    "Exp2-C": "Sensitivity to calibration size and calibration shift.",
+    "D5": "Supplementary checks within Experiment 2; not assigned to Experiment 6.",
+    "existing_results": "Keep the original Experiment 2 benchmark and analyses. New mixtures/settings are extensions, not replacements or paired reruns of published tables."
+  }
+}

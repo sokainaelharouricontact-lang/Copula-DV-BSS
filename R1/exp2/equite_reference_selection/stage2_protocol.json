@@ -1,0 +1,15 @@
+{
+  "purpose": "Harmonize existing latent-factor candidates and diagnose reference/selection limitations before factorial training",
+  "data": "Exact saved 20 seeds 1600001000..1600001019, observations, mixing, calibration and validation stream81; no refit",
+  "initializers": ["fastica","jade"],
+  "signs": [[1,1],[-1,1],[1,-1],[-1,-1]],
+  "permutations": [[0,1],[1,0]],
+  "candidates": "Eight per initializer for BOTH references, including theoretical duplicates so numeric trajectories and search budgets match",
+  "training": "Read-only previous.fit_dv, unchanged 800 updates and final iterate, same seed for every candidate",
+  "expected": {"reused_DV":412,"new_DV_harmonization":228,"new_DV_oracle":40},
+  "oracle": "True separator in whitened coordinates, unit row norms, each row rotated +/-5 degrees with directions from seed stream841. Same B0 for both references; diagnostic only, excluded from selection",
+  "criteria": ["KL10","KL20","KL30","CDF","MMD"],
+  "independent_DV": "After harmonization, both targets, FastICA 8 candidates and true separator, three 800-update critics each:1080 fixed-B critics. Fit on independent observation stream83 N4000, evaluate on existing validation81 N4000. Original value-space architecture128, batch1024, Adam .001, milestone300 gamma .1, gradient clip5. Same critic restart seeds within case. Mean held-out final-critic score; never source SNR for candidate selection.",
+  "criterion_development": "All existing 20 seeds are development. Compare a fixed set of criteria including DV; freeze choice before new seeds. No claim of independent validation on these reused tests.",
+  "operational": "Serial stages, GPU RTX2060, threads1, append-only, error-stop, transient sleep inhibition, protected files read-only"
+}

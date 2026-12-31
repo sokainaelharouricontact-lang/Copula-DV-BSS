@@ -29,11 +29,11 @@ Exp04,S15,Reference distances from FGM(0.9); KL in nats. CDF RMSE is integrated;
 Exp04,S16,"Assumed FGM parameter: 20 paired seeds at D=2; SNR is mean ± standard deviation and Amari is the mean. Δ is true-parameter minus assumed-parameter SNR, with pointwise 95% intervals. Holm correction covers eight paired t-tests; W counts true-parameter wins.",results/Exp04/tables/Table_S16.csv
 Exp04,S17,"Reference estimation from recovered outputs and independence controls (D=2, 20 paired seeds). Δ is exact-minus-variant SNR; Holm correction retains the original seven-contrast family defined in Section S4.2. W counts exact-reference wins. Parameter entries are mean last estimates; the AIC row reports family-selection frequency.",results/Exp04/tables/Table_S17.csv
 Exp05,S18,"Matched-time recovery over 20 paired seeds. T is mean Copula-DV BSS time (s); SNR is mean ± standard deviation. Δ denotes Copula-DV BSS minus Keziou SNR, with pointwise 95% intervals. Adjusted p -values use separate 14-test Holm families for the two budgets. K is the median number of completed Keziou updates; W counts Copula-DV BSS wins.",results/Exp05/tables/Table_S18.csv
-Exp05,S5_memory,Peak allocated memory (MiB),results/Exp05/tables/Table_S5_memory.csv
+Exp05,S18a,Mean peak allocated PyTorch memory over 20 cases at each sample size.,results/Exp05/tables/Table_S18a.csv
 Exp06,S19,Copula-DV BSS recovery variability over 20 seeds. SNR summaries are in dB.,results/Exp06/tables/Table_S19.csv
 Exp06,S20,Copula-DV BSS minus full-sample Keziou: paired SNR gains and Holm-adjusted tests. W counts wins among 20 seeds.,results/Exp06/tables/Table_S20.csv
 Exp06,S21,"Fitting time (mean ± SD, seconds) and mean peak allocated GPU memory (MiB).",results/Exp06/tables/Table_S21.csv
-Exp07,S22,Keziou within the fitting time of Copula-DV BSS at 800 updates. SNR is mean ± standard deviation over 20 cases; Amari and elapsed time are means; update counts are medians. Fixed-update results are given in main-text Table 9.,results/Exp07/tables/Table_S22.csv
+Exp07,S22,Keziou within the fitting time of Copula-DV BSS at 800 updates. SNR is mean ± standard deviation over 20 cases; Amari and elapsed time are means; update counts are medians. Fixed-update results are given in Table 9 of the main manuscript.,results/Exp07/tables/Table_S22.csv
 Exp07,S23,"Paired Copula-DV BSS minus Keziou SNR differences (dB), pointwise 95% confidence intervals and Holm-adjusted p -values. W counts Copula-DV BSS wins among 20 cases.",results/Exp07/tables/Table_S23.csv
 Exp07,S24,"Copula-DV BSS continuation from 800 to 3200 updates, 20 paired cases. SNR is mean ± standard deviation; gain intervals are pointwise 95%; p -values use Holm correction over five levels. Time is the mean fitting time at 3200 updates.",results/Exp07/tables/Table_S24.csv
 Exp07,S25,"Keziou within the Copula-DV BSS 3200-update time, 20 paired cases. SNR is mean ± standard deviation; updates are medians. Differences are Copula-DV BSS minus Keziou, with pointwise 95% intervals and Holm correction over five levels. W counts Copula-DV BSS SNR wins.",results/Exp07/tables/Table_S25.csv
@@ -47,10 +47,10 @@ Exp08,S30,"Paired contrasts at 8.31 s: Copula-DV BSS minus Keziou, with pointwis
 Exp08,S31,Descriptive recovery at common time budgets over 240 cases: mean ± standard deviation and mean completed updates.,results/Exp08/tables/Table_S31.csv
 Exp09,S32,Unmodulated speech: mean ± standard deviation across ten pairs.,results/Exp09/tables/Table_S32.csv
 Exp09,S33,"Shared-gain speech: complementary mean recovery metrics; SI-SDR, SDR, SIR and SAR in dB.",results/Exp09/tables/Table_S33.csv
-Exp10,S10_updates,Update counts by dependence model,results/Exp10/tables/Table_S10_updates.csv
+Exp10,S33a,Completed Keziou updates at matched fitting times over 19 evaluation seeds.,results/Exp10/tables/Table_S33a.csv
 Exp10,S34_D3,Recovery and fitting costs at D=3; 19 paired seeds.,results/Exp10/tables/Table_S34_D3.csv
 Exp10,S34_D6,Recovery and fitting costs at D=6; 19 paired seeds. Continued.,results/Exp10/tables/Table_S34_D6.csv
 T1,T1.1,Signed-permutation symmetries of the non-independent bivariate reference copulas used in the article. P exchanges the two coordinates; positive componentwise scales are omitted because they always preserve a copula.,results/T1/tables/Table_T1.1.csv
-T1,T1_bounds,Reference error and calibration bounds,results/T1/tables/Table_T1_bounds.csv
+T1,T1.1a,Reference terms for 20 calibrated FGM parameters with η=δ=0.,results/T1/tables/Table_T1.1a.csv
 T1,T1.2,Archived final separators re-evaluated under the continuous population model. Means over the three predetermined cases; all KL entries are in nats. J_0 uses the true FGM reference and J_R the indicated target.,results/T1/tables/Table_T1.2.csv
-T2,T2_gradient,Mean gradient errors by batch size,results/T2/tables/Table_T2_gradient.csv
+T2,T2.1,Mean per-state gradient RMSE (nat/radian) by reference construction and batch size.,results/T2/tables/Table_T2.1.csv

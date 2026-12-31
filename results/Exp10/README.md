@@ -11,7 +11,7 @@ Use dependence_aware_evidence. For Tables 12 and S34 select fitting and exclude 
 | ID | Description |
 |---|---|
 | [12](tables/Table_12.csv) | Dependence-aware comparison: mean SNR ± standard deviation (dB), 19 paired seeds. |
-| [S10_updates](tables/Table_S10_updates.csv) | Update counts by dependence model |
+| [S33a](tables/Table_S33a.csv) | Completed Keziou updates at matched fitting times over 19 evaluation seeds. |
 | [S34_D3](tables/Table_S34_D3.csv) | Recovery and fitting costs at D=3; 19 paired seeds. |
 | [S34_D6](tables/Table_S34_D6.csv) | Recovery and fitting costs at D=6; 19 paired seeds. Continued. |
 

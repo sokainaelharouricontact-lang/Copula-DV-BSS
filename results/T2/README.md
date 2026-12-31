@@ -2,7 +2,7 @@
 
 [Repository](../../README.md) · [Response index](../../responses.md) · **2.2 · T2** 
 
-Use summary.csv and descent_checks.csv for Section 10. The fixed-critic error uses all 12 states. The comparison with the KL gradient excludes the three true-separator states. Each individual file records a specific seed and state. The input arrays and frozen critic states are in R1/exp2/diagnostic_rank_init.
+Use summary.csv and descent_checks.csv for Section T2.10. The fixed-critic error uses all 12 states. The comparison with the KL gradient excludes the three true-separator states. Each individual file records a specific seed and state. The input arrays and frozen critic states are in R1/exp2/diagnostic_rank_init.
 
 [Open the main records](summary.csv) · [Inputs and frozen states](../../R1/exp2/diagnostic_rank_init/)
 
@@ -10,7 +10,7 @@ Use summary.csv and descent_checks.csv for Section 10. The fixed-critic error us
 
 | ID | Description |
 |---|---|
-| [T2_gradient](tables/Table_T2_gradient.csv) | Mean gradient errors by batch size |
+| [T2.1](tables/Table_T2.1.csv) | Mean per-state gradient RMSE (nat/radian) by reference construction and batch size. |
 
 ## Figures
 

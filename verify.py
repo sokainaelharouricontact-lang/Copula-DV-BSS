@@ -66,7 +66,7 @@ def verify():
     frozen = read("T2/summary.csv", reference="shared_rank", batch=4096)
     off = [x for x in frozen if x["context"] != "true"]
     if len(off) != 9 or min(float(x["cosine_with_KL"]) for x in off) <= 0:
-        raise ValueError("Note T2, Section 10")
+        raise ValueError("Note T2, Section T2.10")
     if abs(mean(float(x["RMSE_vs_KL"]) for x in off) - .171736) > 1e-6:
         raise ValueError("Note T2, KL discrepancy")
     print("All selected numerical checks passed.")

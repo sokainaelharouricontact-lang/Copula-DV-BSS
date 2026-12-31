@@ -4,18 +4,18 @@ The identifiers follow the response letter. This index contains topic headings a
 
 | ID | Topic | Evidence |
 |---|---|---|
-| R1.T1 | Sufficient identifiability conditions | [T1](results/T1/) |
-| R1.T2 | Relation to second-order dependent-source separation | Literature or terminology only |
-| R1.T3 | Reference information and the meaning of blindness | [Exp04](results/Exp04/) |
-| R1.T4 | Definition of mini-batches | [Protocol](results/Protocol/) |
-| R1.T5 | Computational cost of divergence estimation | [Exp05](results/Exp05/) · [Exp02](results/Exp02/) |
-| R1.E1 | Critic architecture and dimension | [Exp03](results/Exp03/) |
-| R1.E2 | Source dimensions and generation mechanisms | [Exp01](results/Exp01/) · [Exp02](results/Exp02/) · [Exp06](results/Exp06/) · [Exp07](results/Exp07/) · [Exp10](results/Exp10/) |
-| R1.X1 | Definition of FGM | [Exp02](results/Exp02/) |
-| R1.X2 | Organization of the experiments | [Protocol](results/Protocol/) |
-| R1.X3 | Donsker--Varadhan terminology | Literature or terminology only |
-| R1.X4 | Consistent method name | [Protocol](results/Protocol/) |
-| R1.X5 | Redundant experimental displays | [Exp02](results/Exp02/) |
+| R1.1 | Sufficient identifiability conditions | [T1](results/T1/) |
+| R1.2 | Relation to second-order dependent-source separation | Literature or terminology only |
+| R1.3 | Reference information and the meaning of blindness | [Exp04](results/Exp04/) |
+| R1.4 | Definition of mini-batches | [Protocol](results/Protocol/) |
+| R1.5 | Computational cost of divergence estimation | [Exp05](results/Exp05/) · [Exp02](results/Exp02/) |
+| R1.6 | Critic architecture and dimension | [Exp03](results/Exp03/) |
+| R1.7 | Source dimensions and generation mechanisms | [Exp01](results/Exp01/) · [Exp02](results/Exp02/) · [Exp06](results/Exp06/) · [Exp07](results/Exp07/) · [Exp10](results/Exp10/) |
+| R1.8 | Definition of FGM | [Exp02](results/Exp02/) |
+| R1.9 | Organization of the experiments | [Protocol](results/Protocol/) |
+| R1.10 | Donsker--Varadhan terminology | Literature or terminology only |
+| R1.11 | Consistent method name | [Protocol](results/Protocol/) |
+| R1.12 | Redundant experimental displays | [Exp02](results/Exp02/) |
 | R2.1 | Identification beyond copula matching | [T1](results/T1/) · [Exp08](results/Exp08/) |
 | R2.2 | Invertibility and row normalization | [Exp03](results/Exp03/) · [T1](results/T1/) |
 | R2.3 | Finite-critic estimation and empirical reference construction | [T2](results/T2/) · [Exp03](results/Exp03/) |

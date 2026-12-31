@@ -11,7 +11,7 @@ The population directory contains the separator matrices and local and global gr
 | ID | Description |
 |---|---|
 | [T1.1](tables/Table_T1.1.csv) | Signed-permutation symmetries of the non-independent bivariate reference copulas used in the article. P exchanges the two coordinates; positive componentwise scales are omitted because they always preserve a copula. |
-| [T1_bounds](tables/Table_T1_bounds.csv) | Reference error and calibration bounds |
+| [T1.1a](tables/Table_T1.1a.csv) | Reference terms for 20 calibrated FGM parameters with η=δ=0. |
 | [T1.2](tables/Table_T1.2.csv) | Archived final separators re-evaluated under the continuous population model. Means over the three predetermined cases; all KL entries are in nats. J_0 uses the true FGM reference and J_R the indicated target. |
 
 ## Figures
